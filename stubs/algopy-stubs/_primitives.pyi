@@ -340,6 +340,7 @@ class FixedBytes(typing.Generic[_TBytesLength], BytesBacked, Reversible[Bytes]):
         e.g. `b"Hello " + Bytes(b"World")`."""
 
     def __iadd__(self, other: "FixedBytes[_TBytesLength_Arg] | Bytes | bytes") -> Bytes:
+        """Concatenate Bytes with another FixedBytes, Bytes or bytes literal"""
 
     # NOTE: __len__ is enforced to return int at runtime (not even a subtype is allowed)
     @property

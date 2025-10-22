@@ -570,6 +570,38 @@ BytesType: typing.Final[RuntimeType] = _SimpleType(
     name="algopy._primitives.Bytes",
     wtype=wtypes.bytes_wtype,
 )
+
+
+@attrs.frozen(order=False)
+class FixedBytesType(RuntimeType):
+    length: int
+    wtype: wtypes.BytesWType
+
+
+def _parameterise_fixed_bytes(
+    self: _GenericType[FixedBytesType],
+    args: _TypeArgs,
+    source_location: SourceLocation | None,
+) -> FixedBytesType:
+    try:
+        (length_t,) = args
+    except ValueError:
+        raise CodeError(
+            f"expected a single type parameter, got {len(args)} parameters", source_location
+        ) from None
+    length = _require_int_literal(self, length_t, source_location)
+    if length < 0:
+        raise CodeError("FixedBytes length should be non-negative", source_location)
+    name = f"{self.name}[{length_t.name}]"
+    wtype = wtypes.BytesWType(length=length)
+    return FixedBytesType(generic=self, name=name, length=length, wtype=wtype)
+
+
+GenericFixedBytesType: typing.Final = _GenericType(
+    name="algopy._primitives.FixedBytes",
+    parameterise=_parameterise_fixed_bytes,
+)
+
 StringType: typing.Final[RuntimeType] = _SimpleType(
     name="algopy._primitives.String",
     wtype=wtypes.string_wtype,
