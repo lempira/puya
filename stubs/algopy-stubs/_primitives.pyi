@@ -2,6 +2,8 @@
 import typing
 from collections.abc import Container, Iterator, Reversible
 
+# import typing_extensions
+
 class UInt64:
     """A 64-bit unsigned integer, one of the primary data types on the AVM"""
 
@@ -195,6 +197,9 @@ class UInt64:
     def __pos__(self) -> UInt64:
         """Supports unary + operator. Redundant given the type is unsigned"""
 
+# _TBytesLength = typing_extensions.TypeVar("_TBytesLength", bound=int | None, default=None)
+# class Bytes(typing.Generic[_TBytesLength], Reversible[Bytes]):
+
 class Bytes(Reversible[Bytes]):
     """A byte sequence, with a maximum length of 4096 bytes, one of the primary data types on the AVM"""
 
@@ -298,6 +303,96 @@ class BytesBacked(typing.Protocol):
     @property
     def bytes(self) -> Bytes:
         """Get the underlying Bytes"""
+
+_TBytesLength = typing.TypeVar("_TBytesLength", bound=int)
+
+class FixedBytes(typing.Generic[_TBytesLength], BytesBacked, Reversible[Bytes]):
+    """A statically-sized byte sequence, where the length is known at compile time.
+
+    Unlike `Bytes`, `FixedBytes` has a fixed length specified via a type parameter,
+    allowing for compile-time validation and more efficient operations on the AVM.
+
+    Example:
+        FixedBytes[typing.Literal[32]]  # A 32-byte fixed-size bytes value
+    """
+
+    __match_value__: bytes
+    __match_args__ = ("__match_value__",)
+
+    def __init__(self, value: bytes = b"", /):
+        """FixedBytes can be initialized with a Python bytes literal, or bytes variable
+        declared at the module level. The length must match the type parameter."""
+
+    @staticmethod
+    def from_base32(value: str, /) -> "FixedBytes[_TBytesLength]":
+        """Creates FixedBytes from a base32 encoded string e.g. `FixedBytes[Literal[32]].from_base32("74======")`"""
+
+    @staticmethod
+    def from_base64(value: str, /) -> "FixedBytes[_TBytesLength]":
+        """Creates FixedBytes from a base64 encoded string e.g. `FixedBytes[Literal[32]].from_base64("RkY=")`"""
+
+    @staticmethod
+    def from_hex(value: str, /) -> "FixedBytes[_TBytesLength]":
+        """Creates FixedBytes from a hex/octal encoded string e.g. `FixedBytes[Literal[32]].from_hex("FF")`"""
+
+    # NOTE: __len__ is enforced to return int at runtime (not even a subtype is allowed)
+    @property
+    def length(self) -> UInt64:
+        """Returns the length of the FixedBytes (known at compile time)"""
+
+    # truthiness
+    def __bool__(self) -> bool:
+        """Returns `True` if length of bytes is >0"""
+
+    def __getitem__(
+        self, index: UInt64 | int | slice[int | UInt64 | None, int | UInt64 | None, None]
+    ) -> Bytes:
+        """Returns a Bytes containing a single byte if indexed with UInt64 or int
+        otherwise the substring of bytes described by the slice"""
+
+    def __iter__(self) -> Iterator[Bytes]:
+        """FixedBytes can be iterated, yielding each consecutive byte"""
+
+    def __reversed__(self) -> Iterator[Bytes]:
+        """FixedBytes can be iterated in reverse, yield each preceding byte starting at the end"""
+
+    # mypy suggests due to Liskov below should be other: object
+    # need to consider ramifications here, ignoring it for now
+    def __eq__(self, other: "FixedBytes[_TBytesLength] | Bytes | bytes") -> bool:  # type: ignore[override]
+        """FixedBytes can be compared using the `==` operator with another FixedBytes, Bytes or bytes"""
+
+    def __ne__(self, other: "FixedBytes[_TBytesLength] | Bytes | bytes") -> bool:  # type: ignore[override]
+        """FixedBytes can be compared using the `!=` operator with another FixedBytes, Bytes or bytes"""
+
+    # bitwise operators
+    # &
+    def __and__(self, other: "FixedBytes[_TBytesLength] | Bytes | bytes") -> Bytes:
+        """FixedBytes can bitwise and with another FixedBytes, Bytes or bytes e.g. `FixedBytes(b"FF") & b"0F")`"""
+
+    def __iand__(self, other: "FixedBytes[_TBytesLength] | Bytes | bytes") -> Bytes:
+        """FixedBytes can bitwise and with another FixedBytes, Bytes or bytes e.g. `a &= FixedBytes(b"0F")`"""
+
+    # ^
+    def __xor__(self, other: "FixedBytes[_TBytesLength] | Bytes | bytes") -> Bytes:
+        """FixedBytes can bitwise xor with another FixedBytes, Bytes or bytes e.g. `FixedBytes(b"FF") ^ b"0F")`"""
+
+    def __ixor__(self, other: "FixedBytes[_TBytesLength] | Bytes | bytes") -> Bytes:
+        """FixedBytes can bitwise xor with another FixedBytes, Bytes or bytes e.g. `a ^= FixedBytes(b"0F")`"""
+
+    # |
+    def __or__(self, other: "FixedBytes[_TBytesLength] | Bytes | bytes") -> Bytes:
+        """FixedBytes can bitwise or with another FixedBytes, Bytes or bytes e.g. `FixedBytes(b"FF") | b"0F")`"""
+
+    def __ior__(self, other: "FixedBytes[_TBytesLength] | Bytes | bytes") -> Bytes:
+        """FixedBytes can bitwise or with another FixedBytes, Bytes or bytes e.g. `a |= FixedBytes(b"0F")`"""
+
+    # ~
+    def __invert__(self) -> "FixedBytes[_TBytesLength]":
+        """FixedBytes can be bitwise inverted e.g. `~FixedBytes(b"FF)`"""
+
+    def __contains__(self, other: Bytes | bytes) -> bool:
+        """Test whether another Bytes is a substring of this one.
+        Note this is expensive due to a lack of AVM support."""
 
 class String(BytesBacked, Container[String]):
     """A UTF-8 encoded string.
@@ -506,3 +601,8 @@ class BigUInt(BytesBacked):
 
     def __pos__(self) -> BigUInt:
         """Supports unary + operator. Redundant given the type is unsigned"""
+
+x = FixedBytes[typing.Literal[32]](b"")
+y = FixedBytes[typing.Literal[32]](b"")
+z = Bytes()
+a = x ^ y
