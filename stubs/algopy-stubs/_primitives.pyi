@@ -373,23 +373,47 @@ class FixedBytes(typing.Generic[_TBytesLength], BytesBacked, Reversible[Bytes]):
 
     # bitwise operators
     # &
+    @typing.overload
+    def __and__(self, other: "FixedBytes[_TBytesLength]") -> "FixedBytes[_TBytesLength]":  # type: ignore[overload-overlap]
+        """FixedBytes can bitwise and with another FixedBytes of the same length e.g. `FixedBytes(b"FF") & FixedBytes(b"0F")`"""
+    @typing.overload
     def __and__(self, other: "FixedBytes[_TBytesLength_Arg] | Bytes | bytes") -> Bytes:
         """FixedBytes can bitwise and with another FixedBytes, Bytes or bytes e.g. `FixedBytes(b"FF") & b"0F")`"""
 
+    @typing.overload
+    def __iand__(self, other: "FixedBytes[_TBytesLength]") -> "FixedBytes[_TBytesLength]":  # type: ignore[overload-overlap]
+        """FixedBytes can bitwise and with another FixedBytes of the same length e.g. `a &= FixedBytes(b"0F")`"""
+    @typing.overload
     def __iand__(self, other: "FixedBytes[_TBytesLength_Arg] | Bytes | bytes") -> Bytes:
         """FixedBytes can bitwise and with another FixedBytes, Bytes or bytes e.g. `a &= FixedBytes(b"0F")`"""
 
     # ^
+    @typing.overload
+    def __xor__(self, other: "FixedBytes[_TBytesLength]") -> "FixedBytes[_TBytesLength]":  # type: ignore[overload-overlap]
+        """FixedBytes can bitwise xor with another FixedBytes of the same length e.g. `FixedBytes(b"FF") ^ FixedBytes(b"0F")`"""
+    @typing.overload
     def __xor__(self, other: "FixedBytes[_TBytesLength_Arg] | Bytes | bytes") -> Bytes:
         """FixedBytes can bitwise xor with another FixedBytes, Bytes or bytes e.g. `FixedBytes(b"FF") ^ b"0F")`"""
 
+    @typing.overload
+    def __ixor__(self, other: "FixedBytes[_TBytesLength]") -> "FixedBytes[_TBytesLength]":  # type: ignore[overload-overlap]
+        """FixedBytes can bitwise xor with another FixedBytes of the same length e.g. `a ^= FixedBytes(b"0F")`"""
+    @typing.overload
     def __ixor__(self, other: "FixedBytes[_TBytesLength_Arg] | Bytes | bytes") -> Bytes:
         """FixedBytes can bitwise xor with another FixedBytes, Bytes or bytes e.g. `a ^= FixedBytes(b"0F")`"""
 
     # |
+    @typing.overload
+    def __or__(self, other: "FixedBytes[_TBytesLength]") -> "FixedBytes[_TBytesLength]":  # type: ignore[overload-overlap]
+        """FixedBytes can bitwise or with another FixedBytes of the same length e.g. `FixedBytes(b"FF") | FixedBytes(b"0F")`"""
+    @typing.overload
     def __or__(self, other: "FixedBytes[_TBytesLength_Arg] | Bytes | bytes") -> Bytes:
         """FixedBytes can bitwise or with another FixedBytes, Bytes or bytes e.g. `FixedBytes(b"FF") | b"0F")`"""
 
+    @typing.overload
+    def __ior__(self, other: "FixedBytes[_TBytesLength]") -> "FixedBytes[_TBytesLength]":  # type: ignore[overload-overlap]
+        """FixedBytes can bitwise or with another FixedBytes of the same length e.g. `a |= FixedBytes(b"0F")`"""
+    @typing.overload
     def __ior__(self, other: "FixedBytes[_TBytesLength_Arg] | Bytes | bytes") -> Bytes:
         """FixedBytes can bitwise or with another FixedBytes, Bytes or bytes e.g. `a |= FixedBytes(b"0F")`"""
 
