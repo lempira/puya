@@ -1,0 +1,223 @@
+#pragma version 11
+#pragma typetrack false
+
+// test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program() -> uint64:
+main:
+    intcblock 1
+    bytecblock 0xff 0x05 0x0f 0x00
+    b main_block@0
+
+main_block@0:
+    // fixed_bytes_ops/contract.py:10
+    // left=FixedBytes[typing.Literal[1]].from_hex("FF"),
+    bytec_0 // 0xff
+    len
+    intc_0 // 1
+    ==
+    assert // Length must be {fixedType.length}
+    bytec_0 // 0xff
+    // fixed_bytes_ops/contract.py:11
+    // right=Bytes.from_hex("0F"),
+    bytec_2 // 0x0f
+    // fixed_bytes_ops/contract.py:12
+    // concat=Bytes.from_hex("FF0F"),
+    pushbytes 0xff0f
+    // fixed_bytes_ops/contract.py:13
+    // bitwise_or=Bytes.from_hex("FF"),
+    bytec_0 // 0xff
+    // fixed_bytes_ops/contract.py:14
+    // bitwise_xor=Bytes.from_hex("F0"),
+    pushbytes 0xf0
+    // fixed_bytes_ops/contract.py:15
+    // bitwise_and=Bytes.from_hex("0F"),
+    bytec_2 // 0x0f
+    // fixed_bytes_ops/contract.py:9-16
+    // do_some_ops(
+    //     left=FixedBytes[typing.Literal[1]].from_hex("FF"),
+    //     right=Bytes.from_hex("0F"),
+    //     concat=Bytes.from_hex("FF0F"),
+    //     bitwise_or=Bytes.from_hex("FF"),
+    //     bitwise_xor=Bytes.from_hex("F0"),
+    //     bitwise_and=Bytes.from_hex("0F"),
+    // )
+    callsub do_some_ops
+    // fixed_bytes_ops/contract.py:17
+    // do_augmented_assignment_ops(Bytes.from_hex("FF"))
+    bytec_0 // 0xff
+    callsub do_augmented_assignment_ops
+    // fixed_bytes_ops/contract.py:18
+    // return True
+    intc_0 // 1
+    return
+
+
+// test_cases.fixed_bytes_ops.contract.do_some_ops(left: bytes, right: bytes, concat: bytes, bitwise_or: bytes, bitwise_xor: bytes, bitwise_and: bytes) -> void:
+do_some_ops:
+    // fixed_bytes_ops/contract.py:24-33
+    // @subroutine
+    // def do_some_ops(
+    //     *,
+    //     left: FixedBytes[typing.Literal[1]],
+    //     right: Bytes,
+    //     concat: Bytes,
+    //     bitwise_or: Bytes,
+    //     bitwise_xor: Bytes,
+    //     bitwise_and: Bytes,
+    // ) -> None:
+    proto 6 0
+    b do_some_ops_block@0
+
+do_some_ops_block@0:
+    // fixed_bytes_ops/contract.py:34
+    // result = left + right
+    frame_dig -6
+    len
+    intc_0 // 1
+    ==
+    assert // Length must be {fixedType.length}
+    frame_dig -6
+    frame_dig -5
+    concat
+    // fixed_bytes_ops/contract.py:35
+    // assert result == concat
+    frame_dig -4
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:36
+    // result = left | right
+    frame_dig -6
+    len
+    intc_0 // 1
+    ==
+    assert // Length must be {fixedType.length}
+    frame_dig -6
+    frame_dig -5
+    b|
+    // fixed_bytes_ops/contract.py:37
+    // assert result == bitwise_or
+    frame_dig -3
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:38
+    // result = left ^ right
+    frame_dig -6
+    len
+    intc_0 // 1
+    ==
+    assert // Length must be {fixedType.length}
+    frame_dig -6
+    frame_dig -5
+    b^
+    // fixed_bytes_ops/contract.py:39
+    // assert result == bitwise_xor
+    frame_dig -2
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:40
+    // result = left & right
+    frame_dig -6
+    len
+    intc_0 // 1
+    ==
+    assert // Length must be {fixedType.length}
+    frame_dig -6
+    frame_dig -5
+    b&
+    // fixed_bytes_ops/contract.py:41
+    // assert result == bitwise_and
+    frame_dig -1
+    ==
+    assert
+    retsub
+
+
+// test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops(seed: bytes) -> void:
+do_augmented_assignment_ops:
+    // fixed_bytes_ops/contract.py:44-45
+    // @subroutine
+    // def do_augmented_assignment_ops(seed: Bytes) -> None:
+    proto 1 0
+    b do_augmented_assignment_ops_block@0
+
+do_augmented_assignment_ops_block@0:
+    // fixed_bytes_ops/contract.py:46
+    // seed &= Bytes.from_hex("00")
+    frame_dig -1
+    bytec_3 // 0x00
+    b&
+    dup
+    frame_bury -1
+    // fixed_bytes_ops/contract.py:48
+    // assert seed == Bytes.from_hex("00")
+    bytec_3 // 0x00
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:52
+    // seed |= five
+    frame_dig -1
+    // fixed_bytes_ops/contract.py:50
+    // five = Bytes.from_hex("05")
+    bytec_1 // 0x05
+    // fixed_bytes_ops/contract.py:52
+    // seed |= five
+    b|
+    dup
+    frame_bury -1
+    // fixed_bytes_ops/contract.py:50
+    // five = Bytes.from_hex("05")
+    bytec_1 // 0x05
+    // fixed_bytes_ops/contract.py:54
+    // assert seed == five
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:58
+    // seed ^= sixteen
+    frame_dig -1
+    // fixed_bytes_ops/contract.py:56
+    // sixteen = Bytes.from_hex("10")
+    pushbytes 0x10
+    // fixed_bytes_ops/contract.py:58
+    // seed ^= sixteen
+    b^
+    dup
+    frame_bury -1
+    // fixed_bytes_ops/contract.py:60
+    // assert seed == Bytes.from_hex("15")
+    pushbytes 0x15
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:62
+    // seed ^= five
+    frame_dig -1
+    // fixed_bytes_ops/contract.py:50
+    // five = Bytes.from_hex("05")
+    bytec_1 // 0x05
+    // fixed_bytes_ops/contract.py:62
+    // seed ^= five
+    b^
+    dup
+    frame_bury -1
+    // fixed_bytes_ops/contract.py:56
+    // sixteen = Bytes.from_hex("10")
+    pushbytes 0x10
+    // fixed_bytes_ops/contract.py:64
+    // assert seed == sixteen
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:66
+    // seed += five
+    frame_dig -1
+    // fixed_bytes_ops/contract.py:50
+    // five = Bytes.from_hex("05")
+    bytec_1 // 0x05
+    // fixed_bytes_ops/contract.py:66
+    // seed += five
+    concat
+    dup
+    frame_bury -1
+    // fixed_bytes_ops/contract.py:68
+    // assert seed == Bytes.from_hex("1005")
+    pushbytes 0x1005
+    ==
+    assert
+    retsub

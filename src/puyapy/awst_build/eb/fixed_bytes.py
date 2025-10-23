@@ -3,6 +3,7 @@ import typing
 from collections.abc import Sequence
 
 from puya import algo_constants, log, utils
+from puya.awst import wtypes
 from puya.awst.nodes import (
     BytesAugmentedAssignment,
     BytesBinaryOperation,
@@ -12,12 +13,18 @@ from puya.awst.nodes import (
     BytesUnaryOperation,
     BytesUnaryOperator,
     CallArg,
+    CheckedMaybe,
     Expression,
     IndexExpression,
     IntersectionSliceExpression,
+    NumericComparison,
+    NumericComparisonExpression,
     PuyaLibCall,
     PuyaLibFunction,
+    ReinterpretCast,
     Statement,
+    TupleExpression,
+    UInt64Constant,
 )
 from puya.errors import CodeError
 from puya.parse import SourceLocation
@@ -68,22 +75,27 @@ class FixedBytesGenericTypeBuilder(GenericTypeBuilder):
         )
 
 
-class FixedBytesTypeBuilder(BytesBackedTypeBuilder[pytypes.FixedBytesType]):
+class FixedBytesTypeBuilder(BytesBackedTypeBuilder[pytypes.PyType]):
     """Handles parameterized FixedBytes types like FixedBytes[Literal[32]]."""
 
-    def __init__(self, typ: pytypes.FixedBytesType, location: SourceLocation):
+    def __init__(self, typ: pytypes.PyType, location: SourceLocation):
+        assert isinstance(typ, pytypes.FixedBytesType)
+        assert typ.length >= 0
         super().__init__(typ, location)
 
     @typing.override
     def try_convert_literal(
         self, literal: LiteralBuilder, location: SourceLocation
     ) -> InstanceBuilder | None:
+        pytype = self.produces()
+        assert isinstance(pytype, pytypes.FixedBytesType)
+
         match literal.value:
             case bytes(literal_value):
-                if len(literal_value) != self.produces().length:
+                if len(literal_value) != pytype.length:
                     logger.error(
                         f"bytes constant length {len(literal_value)} does not match "
-                        f"FixedBytes[{self.produces().length}] length",
+                        f"FixedBytes[{pytype.length}] length",
                         location=literal.source_location,
                     )
                 if len(literal_value) > algo_constants.MAX_BYTES_LENGTH:
@@ -94,7 +106,7 @@ class FixedBytesTypeBuilder(BytesBackedTypeBuilder[pytypes.FixedBytesType]):
                 expr = BytesConstant(
                     value=literal_value, encoding=BytesEncoding.unknown, source_location=location
                 )
-                return FixedBytesExpressionBuilder(expr, self.produces())
+                return FixedBytesExpressionBuilder(expr, pytype)
         return None
 
     @typing.override
@@ -107,34 +119,30 @@ class FixedBytesTypeBuilder(BytesBackedTypeBuilder[pytypes.FixedBytesType]):
     ) -> InstanceBuilder:
         arg = expect.at_most_one_arg(args, location)
         pytype = self.produces()
+
         match arg:
             case InstanceBuilder(pytype=pytypes.BytesLiteralType):
                 return arg.resolve_literal(FixedBytesTypeBuilder(pytype, location))
             case None:
-                # Create empty fixed bytes with the specified length
                 value = BytesConstant(
-                    value=b"\x00" * pytype.length,
-                    encoding=BytesEncoding.unknown,
-                    source_location=location,
+                    value=b"", encoding=BytesEncoding.unknown, source_location=location
                 )
                 return FixedBytesExpressionBuilder(value, pytype)
             case other:
-                return expect.not_this_type(
-                    other, default=expect.default_dummy_value(pytype)
-                )
+                return expect.not_this_type(other, default=expect.default_dummy_value(pytype))
 
     @typing.override
     def member_access(self, name: str, location: SourceLocation) -> NodeBuilder:
         """Handle type-level member access like FixedBytes[32].from_hex()"""
+        pytype = self.produces()
         match name:
             case "from_base32":
-                return _FromEncodedStr(location, BytesEncoding.base32, self.produces())
+                return _FromEncodedStr(location, BytesEncoding.base32, pytype)
             case "from_base64":
-                return _FromEncodedStr(location, BytesEncoding.base64, self.produces())
+                return _FromEncodedStr(location, BytesEncoding.base64, pytype)
             case "from_hex":
-                return _FromEncodedStr(location, BytesEncoding.base16, self.produces())
+                return _FromEncodedStr(location, BytesEncoding.base16, pytype)
             case _:
-                # Delegate to BytesBackedTypeBuilder for from_bytes
                 return super().member_access(name, location)
 
 
@@ -143,11 +151,13 @@ class _FromEncodedStr(FunctionBuilder):
         self,
         location: SourceLocation,
         encoding: typing.Literal[BytesEncoding.base16, BytesEncoding.base32, BytesEncoding.base64],
-        pytype: pytypes.FixedBytesType,
+        pytype: pytypes.PyType,
     ):
+        assert isinstance(pytype, pytypes.FixedBytesType)
+
         super().__init__(location=location)
         self.encoding = encoding
-        self.pytype = pytype
+        self.result_pytype = pytype
 
     @typing.override
     def call(
@@ -185,10 +195,10 @@ class _FromEncodedStr(FunctionBuilder):
                         typing.assert_never(self.encoding)
 
                 # Validate length matches the FixedBytes type
-                if len(bytes_value) != self.pytype.length:
+                if len(bytes_value) != self.result_pytype.length:
                     logger.error(
                         f"decoded bytes length {len(bytes_value)} does not match "
-                        f"FixedBytes[{self.pytype.length}] length",
+                        f"FixedBytes[{self.result_pytype.length}] length",
                         location=arg.source_location,
                     )
 
@@ -197,15 +207,40 @@ class _FromEncodedStr(FunctionBuilder):
                     value=bytes_value,
                     encoding=self.encoding,
                 )
-                return FixedBytesExpressionBuilder(expr, self.pytype)
-        return dummy_value(self.pytype, location)
+                return FixedBytesExpressionBuilder(expr, self.result_pytype)
+        return dummy_value(self.result_pytype, location)
 
 
 class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.FixedBytesType]):
     """Handles runtime operations on FixedBytes instances."""
 
-    def __init__(self, expr: Expression, pytype: pytypes.FixedBytesType):
-        super().__init__(pytype, expr)
+    def __init__(self, expr: Expression, pytype: pytypes.PyType):
+        assert isinstance(pytype, pytypes.FixedBytesType)
+        fixed_bytes_expr = CheckedMaybe(
+            expr=TupleExpression(
+                items=[
+                    ReinterpretCast(
+                        expr=expr,
+                        wtype=pytype.wtype,
+                        source_location=expr.source_location,
+                    ),
+                    NumericComparisonExpression(
+                        source_location=expr.source_location,
+                        operator=NumericComparison.eq,
+                        lhs=intrinsic_factory.bytes_len(expr=expr, loc=expr.source_location),
+                        rhs=UInt64Constant(
+                            value=pytype.length, source_location=expr.source_location
+                        ),
+                    ),
+                ],
+                source_location=expr.source_location,
+                wtype=wtypes.WTuple(
+                    types=[pytype.wtype, wtypes.bool_wtype], source_location=expr.source_location
+                ),
+            ),
+            comment="Length must be {fixedType.length}",
+        )
+        super().__init__(pytype, fixed_bytes_expr)
 
     @typing.override
     def to_bytes(self, location: SourceLocation) -> Expression:
@@ -308,6 +343,7 @@ class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.F
             )
         else:
             from puyapy.awst_build.eb.bytes import BytesTypeBuilder
+
             other = other.resolve_literal(converter=BytesTypeBuilder(other.source_location))
         return compare_bytes(self=self, op=op, other=other, source_location=location)
 
@@ -331,9 +367,12 @@ class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.F
             )
         else:
             from puyapy.awst_build.eb.bytes import BytesTypeBuilder
+
             other = other.resolve_literal(converter=BytesTypeBuilder(other.source_location))
 
-        if not (pytypes.BytesType <= other.pytype or isinstance(other.pytype, pytypes.FixedBytesType)):
+        if not (
+            pytypes.BytesType <= other.pytype or isinstance(other.pytype, pytypes.FixedBytesType)
+        ):
             return NotImplemented  # type: ignore[no-any-return]
 
         lhs = self.resolve()

@@ -398,21 +398,27 @@ debug: Sealing block@4
 debug: Terminated block@4
 debug: Building IR for function test_cases.fixed_bytes_ops.contract.do_some_ops
 debug: Sealing block@0
+fixed_bytes_ops/contract.py:34:14 debug: encountered already materialized expression (left), reusing result: left#0
+fixed_bytes_ops/contract.py:36:14 debug: encountered already materialized expression (left), reusing result: left#0
+fixed_bytes_ops/contract.py:38:14 debug: encountered already materialized expression (left), reusing result: left#0
+fixed_bytes_ops/contract.py:40:14 debug: encountered already materialized expression (left), reusing result: left#0
 debug: Terminated block@0
 debug: Building IR for function test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops
 debug: Sealing block@0
 debug: Terminated block@0
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: Sealing block@0
+fixed_bytes_ops/contract.py:10:18 debug: encountered already materialized expression (hex<"FF">), reusing result: 0xff
 debug: Terminated block@0
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.clear_state_program
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
 debug: Sealing block@0
 debug: Terminated block@0
 debug: Building IR for function algopy._contract.Contract.__init__
 debug: Sealing block@0
 debug: Terminated block@0
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: Sealing block@0
+fixed_bytes_ops/contract.py:10:18 debug: encountered already materialized expression (hex<"FF">), reusing result: 0xff
 debug: Terminated block@0
 debug: removing unused subroutine _puya_lib.util.ensure_budget
 debug: removing unused subroutine _puya_lib.bytes_.is_substring
@@ -428,10 +434,10 @@ debug: removing unused subroutine _puya_lib.arc4.dynamic_array_replace_dynamic_e
 debug: removing unused subroutine _puya_lib.arc4.static_array_replace_dynamic_element
 debug: removing unused subroutine _puya_lib.arc4.static_array_replace_byte_length_head
 debug: removing unused subroutine _puya_lib.arc4.recalculate_head_for_elements_with_byte_length_head
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.clear_state_program
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
 debug: removing unused subroutine algopy._contract.Contract.__init__
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.clear_state_program
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
 debug: Sealing block@0
 debug: Terminated block@0
 debug: removing unused subroutine _puya_lib.util.ensure_budget
@@ -450,12 +456,12 @@ debug: removing unused subroutine _puya_lib.arc4.static_array_replace_byte_lengt
 debug: removing unused subroutine _puya_lib.arc4.recalculate_head_for_elements_with_byte_length_head
 debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.do_some_ops
 debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.clear_state_program
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
 debug: removing unused subroutine algopy._contract.Contract.__init__
-debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps at level 0
+debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 0
 debug: Begin optimization pass 1/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
@@ -479,7 +485,7 @@ debug: Removing unused variable sixteen#0
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
 debug: Begin optimization pass 2/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
@@ -501,9 +507,9 @@ debug: Optimizer: Remove Unused Variables
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
 debug: No optimizations performed in pass 2, ending loop
-debug: optimizing clear program of test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps at level 0
+debug: optimizing clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 0
 debug: Begin optimization pass 1/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.clear_state_program
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
@@ -511,11 +517,11 @@ debug: Optimizer: Remove Unused Variables
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
 debug: No optimizations performed in pass 1, ending loop
-debug: lowering array IR nodes in approval program of test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps
-debug: lowering array IR nodes in clear program of test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps
-debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps at level 0
+debug: lowering array IR nodes in approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
+debug: lowering array IR nodes in clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
+debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 0
 debug: Begin optimization pass 1/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
@@ -537,9 +543,9 @@ debug: Optimizer: Remove Unused Variables
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
 debug: No optimizations performed in pass 1, ending loop
-debug: optimizing clear program of test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps at level 0
+debug: optimizing clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 0
 debug: Begin optimization pass 1/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.clear_state_program
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
@@ -547,20 +553,20 @@ debug: Optimizer: Remove Unused Variables
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
 debug: No optimizations performed in pass 1, ending loop
-debug: removing local static slots in approval program of test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps
-fixed_bytes_ops/contract.py:5:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program, []
-fixed_bytes_ops/contract.py:21:2 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.do_some_ops, []
-fixed_bytes_ops/contract.py:41:2 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops, []
+debug: removing local static slots in approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
+fixed_bytes_ops/contract.py:8:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program, []
+fixed_bytes_ops/contract.py:24:2 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.do_some_ops, []
+fixed_bytes_ops/contract.py:44:2 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops, []
 debug: Slot allocation not required
-debug: removing local static slots in clear program of test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps
-fixed_bytes_ops/contract.py:17:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.clear_state_program, []
+debug: removing local static slots in clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
+fixed_bytes_ops/contract.py:20:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program, []
 debug: Slot allocation not required
-debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: Converting to CSSA
 debug: Removing Phi nodes
-debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program using strategy 'root_operand'
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program using strategy 'root_operand'
 debug: Coalescing resulted in 0 replacement/s
-debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: Performing post-SSA optimizations at level 0
 debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.do_some_ops
 debug: Converting to CSSA
@@ -578,39 +584,59 @@ debug: Coalescing seed#0 with [seed#1, seed#2, seed#3, seed#4, seed#5]
 debug: Coalescing resulted in 14 replacement/s
 debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops
 debug: Performing post-SSA optimizations at level 0
-debug: Output IR to fixed_bytes_ops/out_unoptimized/BiguintFixedBytesBinaryOps.ir/BiguintFixedBytesBinaryOps.approval.400.destructured.ir
-debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.clear_state_program
+debug: Output IR to fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.ir/FixedBytesBinaryOps.approval.400.destructured.ir
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
 debug: Converting to CSSA
 debug: Removing Phi nodes
-debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.clear_state_program using strategy 'root_operand'
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program using strategy 'root_operand'
 debug: Coalescing resulted in 0 replacement/s
-debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.clear_state_program
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
 debug: Performing post-SSA optimizations at level 0
-debug: Output IR to fixed_bytes_ops/out_unoptimized/BiguintFixedBytesBinaryOps.ir/BiguintFixedBytesBinaryOps.clear.400.destructured.ir
-debug: Inserted do_some_ops_block@0.ops[3]: 'l-store-copy tmp%0#0 0'
-debug: Replaced do_some_ops_block@0.ops[5]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
-debug: Inserted do_some_ops_block@0.ops[6]: 'l-store-copy result#0 0'
-debug: Replaced do_some_ops_block@0.ops[8]: 'v-load result#0' with 'l-load result#0'
-debug: Inserted do_some_ops_block@0.ops[11]: 'l-store-copy tmp%1#0 0'
-debug: Replaced do_some_ops_block@0.ops[13]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
-debug: Inserted do_some_ops_block@0.ops[18]: 'l-store-copy tmp%2#0 0'
-debug: Replaced do_some_ops_block@0.ops[20]: 'v-load tmp%2#0' with 'l-load tmp%2#0'
-debug: Inserted do_some_ops_block@0.ops[21]: 'l-store-copy result#0 0'
-debug: Replaced do_some_ops_block@0.ops[23]: 'v-load result#0' with 'l-load result#0'
-debug: Inserted do_some_ops_block@0.ops[26]: 'l-store-copy tmp%3#0 0'
-debug: Replaced do_some_ops_block@0.ops[28]: 'v-load tmp%3#0' with 'l-load tmp%3#0'
-debug: Inserted do_some_ops_block@0.ops[33]: 'l-store-copy tmp%4#0 0'
-debug: Replaced do_some_ops_block@0.ops[35]: 'v-load tmp%4#0' with 'l-load tmp%4#0'
-debug: Inserted do_some_ops_block@0.ops[36]: 'l-store-copy result#0 0'
-debug: Replaced do_some_ops_block@0.ops[38]: 'v-load result#0' with 'l-load result#0'
-debug: Inserted do_some_ops_block@0.ops[41]: 'l-store-copy tmp%5#0 0'
-debug: Replaced do_some_ops_block@0.ops[43]: 'v-load tmp%5#0' with 'l-load tmp%5#0'
-debug: Inserted do_some_ops_block@0.ops[48]: 'l-store-copy tmp%6#0 0'
-debug: Replaced do_some_ops_block@0.ops[50]: 'v-load tmp%6#0' with 'l-load tmp%6#0'
-debug: Inserted do_some_ops_block@0.ops[51]: 'l-store-copy result#0 0'
-debug: Replaced do_some_ops_block@0.ops[53]: 'v-load result#0' with 'l-load result#0'
-debug: Inserted do_some_ops_block@0.ops[56]: 'l-store-copy tmp%7#0 0'
-debug: Replaced do_some_ops_block@0.ops[58]: 'v-load tmp%7#0' with 'l-load tmp%7#0'
+debug: Output IR to fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.ir/FixedBytesBinaryOps.clear.400.destructured.ir
+debug: Inserted main_block@0.ops[2]: 'l-store-copy tmp%0#0 0'
+debug: Replaced main_block@0.ops[4]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
+debug: Inserted main_block@0.ops[7]: 'l-store-copy tmp%1#0 0'
+debug: Replaced main_block@0.ops[9]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
+debug: Inserted do_some_ops_block@0.ops[2]: 'l-store-copy tmp%0#0 0'
+debug: Replaced do_some_ops_block@0.ops[4]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
+debug: Inserted do_some_ops_block@0.ops[7]: 'l-store-copy tmp%1#0 0'
+debug: Replaced do_some_ops_block@0.ops[9]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
+debug: Inserted do_some_ops_block@0.ops[14]: 'l-store-copy tmp%2#0 0'
+debug: Replaced do_some_ops_block@0.ops[16]: 'v-load tmp%2#0' with 'l-load tmp%2#0'
+debug: Inserted do_some_ops_block@0.ops[17]: 'l-store-copy result#0 0'
+debug: Replaced do_some_ops_block@0.ops[19]: 'v-load result#0' with 'l-load result#0'
+debug: Inserted do_some_ops_block@0.ops[22]: 'l-store-copy tmp%3#0 0'
+debug: Replaced do_some_ops_block@0.ops[24]: 'v-load tmp%3#0' with 'l-load tmp%3#0'
+debug: Inserted do_some_ops_block@0.ops[28]: 'l-store-copy tmp%4#0 0'
+debug: Replaced do_some_ops_block@0.ops[30]: 'v-load tmp%4#0' with 'l-load tmp%4#0'
+debug: Inserted do_some_ops_block@0.ops[33]: 'l-store-copy tmp%5#0 0'
+debug: Replaced do_some_ops_block@0.ops[35]: 'v-load tmp%5#0' with 'l-load tmp%5#0'
+debug: Inserted do_some_ops_block@0.ops[40]: 'l-store-copy tmp%6#0 0'
+debug: Replaced do_some_ops_block@0.ops[42]: 'v-load tmp%6#0' with 'l-load tmp%6#0'
+debug: Inserted do_some_ops_block@0.ops[43]: 'l-store-copy result#0 0'
+debug: Replaced do_some_ops_block@0.ops[45]: 'v-load result#0' with 'l-load result#0'
+debug: Inserted do_some_ops_block@0.ops[48]: 'l-store-copy tmp%7#0 0'
+debug: Replaced do_some_ops_block@0.ops[50]: 'v-load tmp%7#0' with 'l-load tmp%7#0'
+debug: Inserted do_some_ops_block@0.ops[54]: 'l-store-copy tmp%8#0 0'
+debug: Replaced do_some_ops_block@0.ops[56]: 'v-load tmp%8#0' with 'l-load tmp%8#0'
+debug: Inserted do_some_ops_block@0.ops[59]: 'l-store-copy tmp%9#0 0'
+debug: Replaced do_some_ops_block@0.ops[61]: 'v-load tmp%9#0' with 'l-load tmp%9#0'
+debug: Inserted do_some_ops_block@0.ops[66]: 'l-store-copy tmp%10#0 0'
+debug: Replaced do_some_ops_block@0.ops[68]: 'v-load tmp%10#0' with 'l-load tmp%10#0'
+debug: Inserted do_some_ops_block@0.ops[69]: 'l-store-copy result#0 0'
+debug: Replaced do_some_ops_block@0.ops[71]: 'v-load result#0' with 'l-load result#0'
+debug: Inserted do_some_ops_block@0.ops[74]: 'l-store-copy tmp%11#0 0'
+debug: Replaced do_some_ops_block@0.ops[76]: 'v-load tmp%11#0' with 'l-load tmp%11#0'
+debug: Inserted do_some_ops_block@0.ops[80]: 'l-store-copy tmp%12#0 0'
+debug: Replaced do_some_ops_block@0.ops[82]: 'v-load tmp%12#0' with 'l-load tmp%12#0'
+debug: Inserted do_some_ops_block@0.ops[85]: 'l-store-copy tmp%13#0 0'
+debug: Replaced do_some_ops_block@0.ops[87]: 'v-load tmp%13#0' with 'l-load tmp%13#0'
+debug: Inserted do_some_ops_block@0.ops[92]: 'l-store-copy tmp%14#0 0'
+debug: Replaced do_some_ops_block@0.ops[94]: 'v-load tmp%14#0' with 'l-load tmp%14#0'
+debug: Inserted do_some_ops_block@0.ops[95]: 'l-store-copy result#0 0'
+debug: Replaced do_some_ops_block@0.ops[97]: 'v-load result#0' with 'l-load result#0'
+debug: Inserted do_some_ops_block@0.ops[100]: 'l-store-copy tmp%15#0 0'
+debug: Replaced do_some_ops_block@0.ops[102]: 'v-load tmp%15#0' with 'l-load tmp%15#0'
 debug: Inserted do_augmented_assignment_ops_block@0.ops[3]: 'l-store-copy tmp%0#0 0'
 debug: Replaced do_augmented_assignment_ops_block@0.ops[5]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
 debug: Inserted do_augmented_assignment_ops_block@0.ops[10]: 'l-store-copy tmp%1#0 0'
@@ -631,15 +657,15 @@ debug: Inserted do_augmented_assignment_ops_block@0.ops[59]: 'l-store-copy tmp%8
 debug: Replaced do_augmented_assignment_ops_block@0.ops[61]: 'v-load tmp%8#0' with 'l-load tmp%8#0'
 debug: Inserted do_augmented_assignment_ops_block@0.ops[66]: 'l-store-copy tmp%9#0 0'
 debug: Replaced do_augmented_assignment_ops_block@0.ops[68]: 'v-load tmp%9#0' with 'l-load tmp%9#0'
-fixed_bytes_ops/contract.py:5:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program() -> uint64:
-fixed_bytes_ops/contract.py:21:2 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.do_some_ops(left: bytes, right: bytes, concat: bytes, bitwise_or: bytes, bitwise_xor: bytes, bitwise_and: bytes) -> void:
-fixed_bytes_ops/contract.py:41:2 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops(seed: bytes) -> void:
-fixed_bytes_ops/contract.py:17:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.clear_state_program() -> uint64:
-info: Writing fixed_bytes_ops/out_unoptimized/BiguintFixedBytesBinaryOps.approval.teal
-info: Writing fixed_bytes_ops/out_unoptimized/BiguintFixedBytesBinaryOps.clear.teal
-info: Writing fixed_bytes_ops/out_unoptimized/BiguintFixedBytesBinaryOps.approval.bin
-info: Writing fixed_bytes_ops/out_unoptimized/BiguintFixedBytesBinaryOps.clear.bin
-info: Writing fixed_bytes_ops/out_unoptimized/BiguintFixedBytesBinaryOps.approval.stats.txt
-info: Writing fixed_bytes_ops/out_unoptimized/BiguintFixedBytesBinaryOps.clear.stats.txt
-info: Writing fixed_bytes_ops/out_unoptimized/BiguintFixedBytesBinaryOps.approval.puya.map
-info: Writing fixed_bytes_ops/out_unoptimized/BiguintFixedBytesBinaryOps.clear.puya.map
+fixed_bytes_ops/contract.py:8:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program() -> uint64:
+fixed_bytes_ops/contract.py:24:2 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.do_some_ops(left: bytes, right: bytes, concat: bytes, bitwise_or: bytes, bitwise_xor: bytes, bitwise_and: bytes) -> void:
+fixed_bytes_ops/contract.py:44:2 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops(seed: bytes) -> void:
+fixed_bytes_ops/contract.py:20:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program() -> uint64:
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.approval.teal
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.clear.teal
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.approval.bin
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.clear.bin
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.approval.stats.txt
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.clear.stats.txt
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.approval.puya.map
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.clear.puya.map

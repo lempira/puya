@@ -1,17 +1,17 @@
-contract BiguintFixedBytesBinaryOps
+contract FixedBytesBinaryOps
 {
   method_resolution_order: (
     algopy._contract.Contract,
   )
   
-  subroutine test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.approval_program(): bool
+  subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program(): bool
   {
-    test_cases.fixed_bytes_ops.contract.do_some_ops(left=hex<"FF">, right=hex<"0F">, concat=hex<"FF0F">, bitwise_or=hex<"FF">, bitwise_xor=hex<"F0">, bitwise_and=hex<"0F">)
+    test_cases.fixed_bytes_ops.contract.do_some_ops(left=checked_maybe((reinterpret_cast<bytes[1]>(hex<"FF">), len(hex<"FF">) == 1u)), right=hex<"0F">, concat=hex<"FF0F">, bitwise_or=hex<"FF">, bitwise_xor=hex<"F0">, bitwise_and=hex<"0F">)
     test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops(hex<"FF">)
     return true
   }
   
-  subroutine test_cases.fixed_bytes_ops.contract.BiguintFixedBytesBinaryOps.clear_state_program(): bool
+  subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program(): bool
   {
     return true
   }
@@ -21,15 +21,15 @@ contract BiguintFixedBytesBinaryOps
   }
 }
 
-subroutine do_some_ops(left: bytes, right: bytes, concat: bytes, bitwise_or: bytes, bitwise_xor: bytes, bitwise_and: bytes): void
+subroutine do_some_ops(left: bytes[1], right: bytes, concat: bytes, bitwise_or: bytes, bitwise_xor: bytes, bitwise_and: bytes): void
 {
-  result: bytes = left + right
+  result: bytes = checked_maybe((reinterpret_cast<bytes[1]>(left), len(left) == 1u)) + right
   assert(result == concat)
-  result: bytes = left | right
+  result: bytes = checked_maybe((reinterpret_cast<bytes[1]>(left), len(left) == 1u)) | right
   assert(result == bitwise_or)
-  result: bytes = left ^ right
+  result: bytes = checked_maybe((reinterpret_cast<bytes[1]>(left), len(left) == 1u)) ^ right
   assert(result == bitwise_xor)
-  result: bytes = left & right
+  result: bytes = checked_maybe((reinterpret_cast<bytes[1]>(left), len(left) == 1u)) & right
   assert(result == bitwise_and)
 }
 
