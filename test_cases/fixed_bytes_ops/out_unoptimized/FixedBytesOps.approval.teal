@@ -1,0 +1,852 @@
+#pragma version 11
+#pragma typetrack false
+
+// test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program() -> uint64:
+main:
+    intcblock 1 0 2 4
+    bytecblock 0xabcd 0xff 0x0f 0xabcd1234 0xabcdef 0xf0 0x1234 0xcd12 0xffff
+    b main_block@0
+
+main_block@0:
+    // fixed_bytes_ops/contract.py:9-10
+    // # Test basic binary operations
+    // test_binary_ops()
+    callsub test_binary_ops
+    // fixed_bytes_ops/contract.py:12-13
+    // # Test augmented assignment operations
+    // test_augmented_assignment()
+    callsub test_augmented_assignment
+    // fixed_bytes_ops/contract.py:15-16
+    // # Test unary operations
+    // test_unary_ops()
+    callsub test_unary_ops
+    // fixed_bytes_ops/contract.py:18-19
+    // # Test comparison operations
+    // test_comparison_ops()
+    callsub test_comparison_ops
+    // fixed_bytes_ops/contract.py:21-22
+    // # Test sequence operations
+    // test_sequence_ops()
+    callsub test_sequence_ops
+    // fixed_bytes_ops/contract.py:24-25
+    // # Test construction and conversion
+    // test_construction()
+    callsub test_construction
+    // fixed_bytes_ops/contract.py:27-28
+    // # Test iteration
+    // test_iteration()
+    callsub test_iteration
+    // fixed_bytes_ops/contract.py:30
+    // return True
+    intc_0 // 1
+    return
+
+
+// _puya_lib.bytes_.is_substring(item: bytes, sequence: bytes) -> uint64:
+is_substring:
+    proto 2 1
+    b is_substring_block@0
+
+is_substring_block@0:
+    intc_1 // 0
+    b is_substring_while_top@1
+
+is_substring_while_top@1:
+    frame_dig -2
+    len
+    frame_dig 0
+    +
+    frame_dig -1
+    len
+    <=
+    bz is_substring_after_while@5
+    b is_substring_while_body@2
+
+is_substring_while_body@2:
+    frame_dig -2
+    len
+    frame_dig 0
+    dup
+    cover 2
+    +
+    frame_dig -1
+    uncover 2
+    uncover 2
+    substring3
+    frame_dig -2
+    ==
+    bz is_substring_after_if_else@4
+    b is_substring_if_body@3
+
+is_substring_if_body@3:
+    intc_0 // 1
+    uncover 1
+    retsub
+
+is_substring_after_if_else@4:
+    frame_dig 0
+    intc_0 // 1
+    +
+    frame_bury 0
+    b is_substring_while_top@1
+
+is_substring_after_while@5:
+    intc_1 // 0
+    uncover 1
+    retsub
+
+
+// test_cases.fixed_bytes_ops.contract.test_binary_ops() -> void:
+test_binary_ops:
+    b test_binary_ops_block@0
+
+test_binary_ops_block@0:
+    // fixed_bytes_ops/contract.py:39
+    // left = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:40
+    // right = FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    // fixed_bytes_ops/contract.py:42-43
+    // # Bitwise OR
+    // result = left | right
+    b|
+    // fixed_bytes_ops/contract.py:44
+    // assert result == FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:40
+    // right = FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    // fixed_bytes_ops/contract.py:39
+    // left = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:46-47
+    // # Reverse bitwise OR
+    // result = right | left
+    b|
+    // fixed_bytes_ops/contract.py:48
+    // assert result == FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:39
+    // left = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:40
+    // right = FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    // fixed_bytes_ops/contract.py:50-51
+    // # Bitwise XOR
+    // result = left ^ right
+    b^
+    // fixed_bytes_ops/contract.py:52
+    // assert result == FixedBytes[typing.Literal[1]].from_hex("F0")
+    bytec 5 // 0xf0
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:40
+    // right = FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    // fixed_bytes_ops/contract.py:39
+    // left = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:54-55
+    // # Reverse bitwise XOR
+    // result = right ^ left
+    b^
+    // fixed_bytes_ops/contract.py:56
+    // assert result == FixedBytes[typing.Literal[1]].from_hex("F0")
+    bytec 5 // 0xf0
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:39
+    // left = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:40
+    // right = FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    // fixed_bytes_ops/contract.py:58-59
+    // # Bitwise AND
+    // result = left & right
+    b&
+    // fixed_bytes_ops/contract.py:60
+    // assert result == FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:40
+    // right = FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    // fixed_bytes_ops/contract.py:39
+    // left = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:62-63
+    // # Reverse bitwise AND
+    // result = right & left
+    b&
+    // fixed_bytes_ops/contract.py:64
+    // assert result == FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:39
+    // left = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:40
+    // right = FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    // fixed_bytes_ops/contract.py:66-67
+    // # Concatenation (returns Bytes)
+    // concat_result = left + right
+    concat
+    // fixed_bytes_ops/contract.py:68
+    // assert concat_result == Bytes.from_hex("FF0F")
+    pushbytes 0xff0f
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:40
+    // right = FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    // fixed_bytes_ops/contract.py:39
+    // left = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:70-71
+    // # Reverse concatenation
+    // concat_result = right + left
+    concat
+    // fixed_bytes_ops/contract.py:72
+    // assert concat_result == Bytes.from_hex("0FFF")
+    pushbytes 0x0fff
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:39
+    // left = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:74-75
+    // # Mixed operations with Bytes
+    // mixed_result = left | Bytes.from_hex("0F")
+    bytec_2 // 0x0f
+    b|
+    // fixed_bytes_ops/contract.py:76
+    // assert mixed_result == Bytes.from_hex("FF")
+    bytec_1 // 0xff
+    ==
+    assert
+    retsub
+
+
+// test_cases.fixed_bytes_ops.contract.test_augmented_assignment() -> void:
+test_augmented_assignment:
+    b test_augmented_assignment_block@0
+
+test_augmented_assignment_block@0:
+    // fixed_bytes_ops/contract.py:82-83
+    // # Test |=
+    // val1 = FixedBytes[typing.Literal[1]].from_hex("F0")
+    bytec 5 // 0xf0
+    // fixed_bytes_ops/contract.py:84
+    // val1 |= FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    b|
+    // fixed_bytes_ops/contract.py:85
+    // assert val1 == Bytes.from_hex("FF")
+    bytec_1 // 0xff
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:87-88
+    // # Test &=
+    // val2 = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:89
+    // val2 &= FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    b&
+    // fixed_bytes_ops/contract.py:90
+    // assert val2 == Bytes.from_hex("0F")
+    bytec_2 // 0x0f
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:92-93
+    // # Test ^=
+    // val3 = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:94
+    // val3 ^= FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    b^
+    // fixed_bytes_ops/contract.py:95
+    // assert val3 == Bytes.from_hex("F0")
+    bytec 5 // 0xf0
+    ==
+    assert
+    retsub
+
+
+// test_cases.fixed_bytes_ops.contract.test_unary_ops() -> void:
+test_unary_ops:
+    b test_unary_ops_block@0
+
+test_unary_ops_block@0:
+    // fixed_bytes_ops/contract.py:101
+    // val = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:103-104
+    // # Bitwise invert
+    // inverted = ~val
+    b~
+    // fixed_bytes_ops/contract.py:105
+    // assert inverted == FixedBytes[typing.Literal[1]].from_hex("00")
+    pushbytes 0x00
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:107
+    // val2 = FixedBytes[typing.Literal[1]].from_hex("0F")
+    bytec_2 // 0x0f
+    // fixed_bytes_ops/contract.py:108
+    // inverted2 = ~val2
+    b~
+    // fixed_bytes_ops/contract.py:109
+    // assert inverted2 == FixedBytes[typing.Literal[1]].from_hex("F0")
+    bytec 5 // 0xf0
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:101
+    // val = FixedBytes[typing.Literal[1]].from_hex("FF")
+    bytec_1 // 0xff
+    // fixed_bytes_ops/contract.py:111-112
+    // # Boolean evaluation (non-empty is True)
+    // if val:
+    len
+    intc_1 // 0
+    !=
+    bz test_unary_ops_else_body@2
+    b test_unary_ops_if_body@1
+
+test_unary_ops_if_body@1:
+    b test_unary_ops_after_if_else@3
+
+test_unary_ops_after_if_else@3:
+    retsub
+
+test_unary_ops_else_body@2:
+    // fixed_bytes_ops/contract.py:115
+    // assert False, "Non-zero FixedBytes should be truthy"
+    err // Non-zero FixedBytes should be truthy
+
+
+// test_cases.fixed_bytes_ops.contract.test_comparison_ops() -> void:
+test_comparison_ops:
+    b test_comparison_ops_block@0
+
+test_comparison_ops_block@0:
+    // fixed_bytes_ops/contract.py:121
+    // val1 = FixedBytes[typing.Literal[2]].from_hex("ABCD")
+    bytec_0 // 0xabcd
+    // fixed_bytes_ops/contract.py:122
+    // val2 = FixedBytes[typing.Literal[2]].from_hex("ABCD")
+    bytec_0 // 0xabcd
+    // fixed_bytes_ops/contract.py:125-126
+    // # Equality
+    // assert val1 == val2
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:121
+    // val1 = FixedBytes[typing.Literal[2]].from_hex("ABCD")
+    bytec_0 // 0xabcd
+    // fixed_bytes_ops/contract.py:127
+    // assert val1 == Bytes.from_hex("ABCD")
+    bytec_0 // 0xabcd
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:121
+    // val1 = FixedBytes[typing.Literal[2]].from_hex("ABCD")
+    bytec_0 // 0xabcd
+    // fixed_bytes_ops/contract.py:128
+    // assert val1 == b"\xab\xcd"
+    bytec_0 // 0xabcd
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:121
+    // val1 = FixedBytes[typing.Literal[2]].from_hex("ABCD")
+    bytec_0 // 0xabcd
+    // fixed_bytes_ops/contract.py:123
+    // val3 = FixedBytes[typing.Literal[2]].from_hex("1234")
+    bytec 6 // 0x1234
+    // fixed_bytes_ops/contract.py:130-131
+    // # Inequality
+    // assert val1 != val3
+    !=
+    assert
+    // fixed_bytes_ops/contract.py:121
+    // val1 = FixedBytes[typing.Literal[2]].from_hex("ABCD")
+    bytec_0 // 0xabcd
+    // fixed_bytes_ops/contract.py:132
+    // assert val1 != Bytes.from_hex("1234")
+    bytec 6 // 0x1234
+    !=
+    assert
+    // fixed_bytes_ops/contract.py:121
+    // val1 = FixedBytes[typing.Literal[2]].from_hex("ABCD")
+    bytec_0 // 0xabcd
+    // fixed_bytes_ops/contract.py:133
+    // assert val1 != b"\x12\x34"
+    bytec 6 // 0x1234
+    !=
+    assert
+    retsub
+
+
+// test_cases.fixed_bytes_ops.contract.test_sequence_ops() -> void:
+test_sequence_ops:
+    // fixed_bytes_ops/contract.py:136-137
+    // @subroutine
+    // def test_sequence_ops() -> None:
+    proto 0 0
+    pushbytes ""
+    b test_sequence_ops_block@0
+
+test_sequence_ops_block@0:
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:141-142
+    // # Length property
+    // assert val.length == UInt64(4)
+    len
+    intc_3 // 4
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:144-145
+    // # Indexing (returns Bytes)
+    // first_byte = val[0]
+    intc_1 // 0
+    intc_0 // 1
+    extract3
+    // fixed_bytes_ops/contract.py:146
+    // assert first_byte == Bytes.from_hex("AB")
+    pushbytes 0xab
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:148
+    // last_byte = val[3]
+    pushint 3 // 3
+    intc_0 // 1
+    extract3
+    // fixed_bytes_ops/contract.py:149
+    // assert last_byte == Bytes.from_hex("34")
+    pushbytes 0x34
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:151-152
+    // # Slicing (returns Bytes)
+    // slice_result = val[1:3]
+    len
+    intc_0 // 1
+    dig 1
+    >=
+    intc_0 // 1
+    dig 2
+    uncover 2
+    select
+    cover 1
+    pushint 3 // 3
+    dig 1
+    >=
+    pushint 3 // 3
+    uncover 2
+    uncover 2
+    select
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:151-152
+    // # Slicing (returns Bytes)
+    // slice_result = val[1:3]
+    uncover 2
+    uncover 2
+    substring3
+    // fixed_bytes_ops/contract.py:153
+    // assert slice_result == Bytes.from_hex("CD12")
+    bytec 7 // 0xcd12
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:155
+    // slice_result = val[:2]
+    len
+    intc_2 // 2
+    dig 1
+    >=
+    intc_2 // 2
+    uncover 2
+    uncover 2
+    select
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:155
+    // slice_result = val[:2]
+    intc_1 // 0
+    uncover 2
+    substring3
+    // fixed_bytes_ops/contract.py:156
+    // assert slice_result == Bytes.from_hex("ABCD")
+    bytec_0 // 0xabcd
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:158
+    // slice_result = val[2:]
+    len
+    intc_2 // 2
+    dig 1
+    >=
+    intc_2 // 2
+    dig 2
+    uncover 2
+    select
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:158
+    // slice_result = val[2:]
+    uncover 1
+    uncover 2
+    substring3
+    // fixed_bytes_ops/contract.py:159
+    // assert slice_result == Bytes.from_hex("1234")
+    bytec 6 // 0x1234
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:161-162
+    // # Iteration
+    // count = UInt64(0)
+    intc_1 // 0
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:163
+    // for _byte in val:
+    len
+    intc_1 // 0
+    b test_sequence_ops_for_header@1
+
+test_sequence_ops_for_header@1:
+    // fixed_bytes_ops/contract.py:163
+    // for _byte in val:
+    frame_dig 3
+    frame_dig 2
+    <
+    bz test_sequence_ops_after_for@4
+    b test_sequence_ops_for_body@2
+
+test_sequence_ops_for_body@2:
+    // fixed_bytes_ops/contract.py:164
+    // count += 1
+    frame_dig 1
+    intc_0 // 1
+    +
+    frame_bury 1
+    b test_sequence_ops_for_footer@3
+
+test_sequence_ops_for_footer@3:
+    frame_dig 3
+    intc_0 // 1
+    +
+    frame_bury 3
+    b test_sequence_ops_for_header@1
+
+test_sequence_ops_after_for@4:
+    // fixed_bytes_ops/contract.py:165
+    // assert count == 4
+    frame_dig 1
+    intc_3 // 4
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:167-168
+    // # Reverse iteration
+    // count = UInt64(0)
+    intc_1 // 0
+    frame_bury 1
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:169
+    // for _byte in reversed(val):
+    len
+    frame_bury 0
+    b test_sequence_ops_for_header@5
+
+test_sequence_ops_for_header@5:
+    // fixed_bytes_ops/contract.py:169
+    // for _byte in reversed(val):
+    frame_dig 0
+    intc_1 // 0
+    >
+    bz test_sequence_ops_after_for@8
+    b test_sequence_ops_for_body@6
+
+test_sequence_ops_for_body@6:
+    frame_dig 0
+    intc_0 // 1
+    -
+    frame_bury 0
+    // fixed_bytes_ops/contract.py:170
+    // count += 1
+    frame_dig 1
+    intc_0 // 1
+    +
+    frame_bury 1
+    b test_sequence_ops_for_footer@7
+
+test_sequence_ops_for_footer@7:
+    b test_sequence_ops_for_header@5
+
+test_sequence_ops_after_for@8:
+    // fixed_bytes_ops/contract.py:171
+    // assert count == 4
+    frame_dig 1
+    intc_3 // 4
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:173-174
+    // # Contains (substring check) with Bytes
+    // assert Bytes.from_hex("CD12") in val
+    bytec 7 // 0xcd12
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:173-174
+    // # Contains (substring check) with Bytes
+    // assert Bytes.from_hex("CD12") in val
+    callsub is_substring
+    assert
+    // fixed_bytes_ops/contract.py:175
+    // assert Bytes.from_hex("FFFF") not in val
+    bytec 8 // 0xffff
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:175
+    // assert Bytes.from_hex("FFFF") not in val
+    callsub is_substring
+    !
+    assert
+    // fixed_bytes_ops/contract.py:177-178
+    // # Contains with FixedBytes
+    // assert FixedBytes[typing.Literal[2]].from_hex("CD12") in val
+    bytec 7 // 0xcd12
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:177-178
+    // # Contains with FixedBytes
+    // assert FixedBytes[typing.Literal[2]].from_hex("CD12") in val
+    callsub is_substring
+    assert
+    // fixed_bytes_ops/contract.py:179
+    // assert FixedBytes[typing.Literal[2]].from_hex("FFFF") not in val
+    bytec 8 // 0xffff
+    // fixed_bytes_ops/contract.py:139
+    // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+    bytec_3 // 0xabcd1234
+    // fixed_bytes_ops/contract.py:179
+    // assert FixedBytes[typing.Literal[2]].from_hex("FFFF") not in val
+    callsub is_substring
+    !
+    assert
+    retsub
+
+
+// test_cases.fixed_bytes_ops.contract.test_construction() -> void:
+test_construction:
+    b test_construction_block@0
+
+test_construction_block@0:
+    // fixed_bytes_ops/contract.py:185-186
+    // # from_hex
+    // hex_val = FixedBytes[typing.Literal[2]].from_hex("ABCD")
+    bytec_0 // 0xabcd
+    // fixed_bytes_ops/contract.py:187
+    // assert hex_val == b"\xab\xcd"
+    bytec_0 // 0xabcd
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:189-190
+    // # from_base64
+    // base64_val = FixedBytes[typing.Literal[2]].from_base64("q80=")  # "ABCD" in base64
+    bytec_0 // base64(q80=)
+    // fixed_bytes_ops/contract.py:191
+    // assert base64_val == b"\xab\xcd"
+    bytec_0 // 0xabcd
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:193-194
+    // # from_base32
+    // base32_val = FixedBytes[typing.Literal[2]].from_base32("VPGQ====")  # "ABCD" in base32
+    bytec_0 // base32(VPGQ)
+    // fixed_bytes_ops/contract.py:195
+    // assert base32_val == b"\xab\xcd"
+    bytec_0 // 0xabcd
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:197-198
+    // # Direct initialization
+    // direct_val = FixedBytes[typing.Literal[2]](b"\xab\xcd")
+    bytec_0 // 0xabcd
+    len
+    intc_2 // 2
+    ==
+    assert // Length must be {fixedType.length}
+    bytec_0 // 0xabcd
+    // fixed_bytes_ops/contract.py:199
+    // assert direct_val == Bytes(b"\xab\xcd")
+    bytec_0 // 0xabcd
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:185-186
+    // # from_hex
+    // hex_val = FixedBytes[typing.Literal[2]].from_hex("ABCD")
+    bytec_0 // 0xabcd
+    // fixed_bytes_ops/contract.py:203
+    // assert bytes_val == Bytes.from_hex("ABCD")
+    bytec_0 // 0xabcd
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:205-206
+    // # from_bytes class method (from BytesBacked)
+    // from_bytes_val = FixedBytes[typing.Literal[2]].from_bytes(Bytes.from_hex("ABCD"))
+    bytec_0 // 0xabcd
+    // fixed_bytes_ops/contract.py:207
+    // assert from_bytes_val == b"\xab\xcd"
+    bytec_0 // 0xabcd
+    ==
+    assert
+    retsub
+
+
+// test_cases.fixed_bytes_ops.contract.test_iteration() -> void:
+test_iteration:
+    // fixed_bytes_ops/contract.py:210-211
+    // @subroutine
+    // def test_iteration() -> None:
+    proto 0 0
+    b test_iteration_block@0
+
+test_iteration_block@0:
+    // fixed_bytes_ops/contract.py:212-213
+    // # from_hex
+    // val = FixedBytes[typing.Literal[3]].from_hex("ABCDEF")
+    bytec 4 // 0xabcdef
+    // fixed_bytes_ops/contract.py:215
+    // for idx, byte in uenumerate(val):
+    len
+    intc_1 // 0
+    b test_iteration_for_header@1
+
+test_iteration_for_header@1:
+    // fixed_bytes_ops/contract.py:215
+    // for idx, byte in uenumerate(val):
+    frame_dig 1
+    frame_dig 0
+    <
+    bz test_iteration_after_for@4
+    b test_iteration_for_body@2
+
+test_iteration_for_body@2:
+    // fixed_bytes_ops/contract.py:212-213
+    // # from_hex
+    // val = FixedBytes[typing.Literal[3]].from_hex("ABCDEF")
+    bytec 4 // 0xabcdef
+    // fixed_bytes_ops/contract.py:215
+    // for idx, byte in uenumerate(val):
+    frame_dig 1
+    dup
+    cover 2
+    intc_0 // 1
+    extract3
+    cover 1
+    // fixed_bytes_ops/contract.py:212-213
+    // # from_hex
+    // val = FixedBytes[typing.Literal[3]].from_hex("ABCDEF")
+    bytec 4 // 0xabcdef
+    // fixed_bytes_ops/contract.py:216
+    // assert byte == val[idx]
+    dig 1
+    intc_0 // 1
+    extract3
+    dig 2
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:217
+    // assert FixedBytes[typing.Literal[1]](byte) == val[idx]
+    dig 1
+    cover 1
+    dig 2
+    len
+    intc_0 // 1
+    ==
+    assert // Length must be {fixedType.length}
+    // fixed_bytes_ops/contract.py:212-213
+    // # from_hex
+    // val = FixedBytes[typing.Literal[3]].from_hex("ABCDEF")
+    bytec 4 // 0xabcdef
+    // fixed_bytes_ops/contract.py:217
+    // assert FixedBytes[typing.Literal[1]](byte) == val[idx]
+    uncover 1
+    intc_0 // 1
+    extract3
+    ==
+    assert
+    // fixed_bytes_ops/contract.py:219
+    // assert byte in val
+    dup
+    // fixed_bytes_ops/contract.py:212-213
+    // # from_hex
+    // val = FixedBytes[typing.Literal[3]].from_hex("ABCDEF")
+    bytec 4 // 0xabcdef
+    // fixed_bytes_ops/contract.py:219
+    // assert byte in val
+    callsub is_substring
+    assert
+    // fixed_bytes_ops/contract.py:220
+    // assert FixedBytes[typing.Literal[1]](byte) in val
+    dup
+    len
+    intc_0 // 1
+    ==
+    assert // Length must be {fixedType.length}
+    // fixed_bytes_ops/contract.py:212-213
+    // # from_hex
+    // val = FixedBytes[typing.Literal[3]].from_hex("ABCDEF")
+    bytec 4 // 0xabcdef
+    // fixed_bytes_ops/contract.py:220
+    // assert FixedBytes[typing.Literal[1]](byte) in val
+    callsub is_substring
+    assert
+    b test_iteration_for_footer@3
+
+test_iteration_for_footer@3:
+    frame_dig 1
+    intc_0 // 1
+    +
+    frame_bury 1
+    b test_iteration_for_header@1
+
+test_iteration_after_for@4:
+    retsub

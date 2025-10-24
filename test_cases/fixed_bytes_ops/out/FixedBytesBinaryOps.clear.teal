@@ -1,9 +1,0 @@
-#pragma version 11
-#pragma typetrack false
-
-// test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program() -> uint64:
-main:
-    // fixed_bytes_ops/contract.py:20
-    // return True
-    pushint 1 // 1
-    return

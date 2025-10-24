@@ -1,0 +1,230 @@
+// Op                                                                       Stack (out)
+// test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program() -> uint64:
+subroutine main:
+    declare uint64 idx#0, reverse_index_internal%1#1
+    main_block@0:                                                           (𝕗) idx#0,reverse_index_internal%1#1 |
+        // fixed_bytes_ops/contract.py:162
+        // count = UInt64(0)
+        int 0                                                               (𝕗) idx#0,reverse_index_internal%1#1 | count#0
+        f-store count#0                                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0 |
+        int 0                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0 | item_index_internal%0#0
+        f-store item_index_internal%0#0                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        b main_for_header@13                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+
+    main_for_header@13:                                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:163
+        // for _byte in val:
+        f-load item_index_internal%0#0                                      (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | item_index_internal%0#0
+        int 4                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | item_index_internal%0#0,4
+        <                                                                   (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | continue_looping%0#0
+        bz main_after_for@16 ; b main_for_body@14                           (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+
+    main_for_body@14:                                                       (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:164
+        // count += 1
+        f-load count#0                                                      (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | count#0
+        int 1                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | count#0,1
+        +                                                                   (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | count#0
+        f-store count#0                                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        f-load item_index_internal%0#0                                      (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | item_index_internal%0#0
+        int 1                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | item_index_internal%0#0,1
+        +                                                                   (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | item_index_internal%0#0
+        f-store item_index_internal%0#0                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        b main_for_header@13                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+
+    main_after_for@16:                                                      (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:165
+        // assert count == 4
+        f-load count#0                                                      (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | count#0
+        int 4                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | count#0,4
+        ==                                                                  (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | tmp%11#1
+        assert                                                              (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:168
+        // count = UInt64(0)
+        int 0                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | count#0
+        f-store count#0                                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:169
+        // for _byte in reversed(val):
+        int 4                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | reverse_index_internal%1#1
+        f-store reverse_index_internal%1#1                                  (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        b main_for_header@17                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+
+    main_for_header@17:                                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:169
+        // for _byte in reversed(val):
+        f-load reverse_index_internal%1#1                                   (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | reverse_index_internal%1#1
+        bz main_after_for@20 ; b main_for_body@18                           (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+
+    main_for_body@18:                                                       (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        f-load reverse_index_internal%1#1                                   (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | reverse_index_internal%1#1
+        int 1                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | reverse_index_internal%1#1,1
+        -                                                                   (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | reverse_index_internal%1#1
+        f-store reverse_index_internal%1#1                                  (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:170
+        // count += 1
+        f-load count#0                                                      (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | count#0
+        int 1                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | count#0,1
+        +                                                                   (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | count#0
+        f-store count#0                                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        b main_for_header@17                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+
+    main_after_for@20:                                                      (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:171
+        // assert count == 4
+        f-load count#0                                                      (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | count#0
+        int 4                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | count#0,4
+        ==                                                                  (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | tmp%13#1
+        assert                                                              (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:174
+        // assert Bytes.from_hex("CD12") in val
+        byte 0xcd12                                                         (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | 0xcd12
+        // fixed_bytes_ops/contract.py:139
+        // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+        byte 0xabcd1234                                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | 0xcd12,0xabcd1234
+        // fixed_bytes_ops/contract.py:174
+        // assert Bytes.from_hex("CD12") in val
+        callsub is_substring                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | tmp%14#1
+        assert                                                              (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:175
+        // assert Bytes.from_hex("FFFF") not in val
+        byte 0xffff                                                         (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | 0xffff
+        // fixed_bytes_ops/contract.py:139
+        // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+        byte 0xabcd1234                                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | 0xffff,0xabcd1234
+        // fixed_bytes_ops/contract.py:175
+        // assert Bytes.from_hex("FFFF") not in val
+        callsub is_substring                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | tmp%15#1
+        !                                                                   (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | tmp%16#1
+        assert                                                              (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:178
+        // assert FixedBytes[typing.Literal[2]].from_hex("CD12") in val
+        byte 0xcd12                                                         (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | 0xcd12
+        // fixed_bytes_ops/contract.py:139
+        // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+        byte 0xabcd1234                                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | 0xcd12,0xabcd1234
+        // fixed_bytes_ops/contract.py:178
+        // assert FixedBytes[typing.Literal[2]].from_hex("CD12") in val
+        callsub is_substring                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | tmp%17#1
+        assert                                                              (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:179
+        // assert FixedBytes[typing.Literal[2]].from_hex("FFFF") not in val
+        byte 0xffff                                                         (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | 0xffff
+        // fixed_bytes_ops/contract.py:139
+        // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+        byte 0xabcd1234                                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | 0xffff,0xabcd1234
+        // fixed_bytes_ops/contract.py:179
+        // assert FixedBytes[typing.Literal[2]].from_hex("FFFF") not in val
+        callsub is_substring                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | tmp%18#0
+        !                                                                   (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | tmp%19#0
+        assert                                                              (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        int 0                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0
+        f-store idx#0                                                       (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        b main_for_header@25                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+
+    main_for_header@25:                                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:215
+        // for idx, byte in uenumerate(val):
+        f-load idx#0                                                        (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0
+        int 3                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,3
+        <                                                                   (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | continue_looping%0#0
+        bz main_after_for@28 ; b main_for_body@26                           (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+
+    main_for_body@26:                                                       (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:213
+        // val = FixedBytes[typing.Literal[3]].from_hex("ABCDEF")
+        byte 0xabcdef                                                       (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | 0xabcdef
+        // fixed_bytes_ops/contract.py:215
+        // for idx, byte in uenumerate(val):
+        f-load idx#0                                                        (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | 0xabcdef,idx#0
+        l-store-copy idx#0 1                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,0xabcdef,idx#0 (copy)
+        int 1                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,0xabcdef,idx#0 (copy),1
+        extract3                                                            (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,byte#0
+        // fixed_bytes_ops/contract.py:217
+        // assert FixedBytes[typing.Literal[1]](byte) == val[idx]
+        l-load-copy byte#0 0                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,byte#0,byte#0 (copy)
+        len                                                                 (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,byte#0,tmp%1#6
+        int 1                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,byte#0,tmp%1#6,1
+        ==                                                                  (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,byte#0,tmp%2#6
+        assert // Length must be {fixedType.length}                         (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,byte#0
+        // fixed_bytes_ops/contract.py:219
+        // assert byte in val
+        l-load-copy byte#0 0                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,byte#0,byte#0 (copy)
+        // fixed_bytes_ops/contract.py:213
+        // val = FixedBytes[typing.Literal[3]].from_hex("ABCDEF")
+        byte 0xabcdef                                                       (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,byte#0,byte#0 (copy),0xabcdef
+        // fixed_bytes_ops/contract.py:219
+        // assert byte in val
+        callsub is_substring                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,byte#0,tmp%4#6
+        assert                                                              (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,byte#0
+        // fixed_bytes_ops/contract.py:220
+        // assert FixedBytes[typing.Literal[1]](byte) in val
+        l-load byte#0 0                                                     (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,byte#0
+        // fixed_bytes_ops/contract.py:213
+        // val = FixedBytes[typing.Literal[3]].from_hex("ABCDEF")
+        byte 0xabcdef                                                       (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,byte#0,0xabcdef
+        // fixed_bytes_ops/contract.py:220
+        // assert FixedBytes[typing.Literal[1]](byte) in val
+        callsub is_substring                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,tmp%7#3
+        assert                                                              (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0
+        l-load idx#0 0                                                      (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0
+        int 1                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0,1
+        +                                                                   (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | idx#0
+        f-store idx#0                                                       (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        b main_for_header@25                                                (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+
+    main_after_for@28:                                                      (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+        // fixed_bytes_ops/contract.py:30
+        // return True
+        int 1                                                               (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 | 1
+        return                                                              (𝕗) idx#0,reverse_index_internal%1#1,count#0,item_index_internal%0#0 |
+
+
+// _puya_lib.bytes_.is_substring(item: bytes, sequence: bytes) -> uint64:
+subroutine is_substring:
+    declare uint64 tmp%1#0
+    is_substring_block@0:                                                   (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0 |
+        int 0                                                               (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0 | start#0
+        f-store start#0                                                     (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 |
+        b is_substring_while_top@1                                          (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 |
+
+    is_substring_while_top@1:                                               (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 |
+        p-load item#0                                                       (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | item#0 (copy)
+        len                                                                 (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%0#0
+        f-load start#0                                                      (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%0#0,start#0
+        l-load tmp%0#0 1                                                    (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | start#0,tmp%0#0
+        +                                                                   (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%1#0
+        l-store-copy tmp%1#0 0                                              (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%1#0,tmp%1#0
+        f-store tmp%1#0                                                     (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%1#0
+        p-load sequence#0                                                   (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%1#0,sequence#0 (copy)
+        len                                                                 (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%1#0,tmp%2#0
+        l-load tmp%1#0 1                                                    (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%2#0,tmp%1#0
+        l-load tmp%2#0 1                                                    (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%1#0,tmp%2#0
+        <=                                                                  (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%3#0
+        bz is_substring_after_while@5 ; b is_substring_while_body@2         (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 |
+
+    is_substring_while_body@2:                                              (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 |
+        p-load sequence#0                                                   (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | sequence#0 (copy)
+        f-load start#0                                                      (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | sequence#0 (copy),start#0
+        f-load tmp%1#0                                                      (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | sequence#0 (copy),start#0,tmp%1#0
+        substring3                                                          (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%6#0
+        p-load item#0                                                       (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%6#0,item#0 (copy)
+        l-load tmp%6#0 1                                                    (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | item#0 (copy),tmp%6#0
+        ==                                                                  (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | tmp%7#0
+        bz is_substring_after_if_else@4 ; b is_substring_if_body@3          (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 |
+
+    is_substring_if_body@3:                                                 (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 |
+        int 1                                                               (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | 1
+        retsub                                                              1
+
+    is_substring_after_if_else@4:                                           (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 |
+        f-load start#0                                                      (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | start#0
+        int 1                                                               (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | start#0,1
+        +                                                                   (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | start#0
+        f-store start#0                                                     (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 |
+        b is_substring_while_top@1                                          (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 |
+
+    is_substring_after_while@5:                                             (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 |
+        int 0                                                               (𝕡) item#0,sequence#0 | (𝕗) tmp%1#0,start#0 | 0
+        retsub                                                              0
+
+

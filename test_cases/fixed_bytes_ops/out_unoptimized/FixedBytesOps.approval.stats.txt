@@ -1,0 +1,10 @@
+total_bytes = 634
+total_ops = 406
+constant_bytes = 206
+constant_ops = 137
+control_flow_bytes = 138
+control_flow_ops = 46
+stack_bytes = 124
+stack_ops = 64
+other_bytes = 165
+other_ops = 159

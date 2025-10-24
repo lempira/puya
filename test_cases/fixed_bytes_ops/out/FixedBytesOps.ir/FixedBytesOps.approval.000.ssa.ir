@@ -1,0 +1,293 @@
+main test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program:
+    block@0: // L8
+        test_cases.fixed_bytes_ops.contract.test_binary_ops()
+        test_cases.fixed_bytes_ops.contract.test_augmented_assignment()
+        test_cases.fixed_bytes_ops.contract.test_unary_ops()
+        test_cases.fixed_bytes_ops.contract.test_comparison_ops()
+        test_cases.fixed_bytes_ops.contract.test_sequence_ops()
+        test_cases.fixed_bytes_ops.contract.test_construction()
+        test_cases.fixed_bytes_ops.contract.test_iteration()
+        return 1u
+
+subroutine _puya_lib.bytes_.is_substring(item: bytes, sequence: bytes) -> bool:
+    block@0: // L5
+        let start#0: uint64 = 0u
+        goto block@1
+    block@1: // while_top_L13
+        let start#1: uint64 = φ(start#0 <- block@0, start#2 <- block@4)
+        let tmp%0#0: uint64 = (len item#0)
+        let tmp%1#0: uint64 = (+ start#1 tmp%0#0)
+        let tmp%2#0: uint64 = (len sequence#0)
+        let tmp%3#0: bool = (<= tmp%1#0 tmp%2#0)
+        goto tmp%3#0 ? block@2 : block@5
+    block@2: // while_body_L14
+        let tmp%4#0: uint64 = (len item#0)
+        let tmp%5#0: uint64 = (+ start#1 tmp%4#0)
+        let tmp%6#0: bytes = (substring3 sequence#0 start#1 tmp%5#0)
+        let tmp%7#0: bool = (== item#0 tmp%6#0)
+        goto tmp%7#0 ? block@3 : block@4
+    block@3: // if_body_L15
+        return 1u
+    block@4: // after_if_else_L14
+        let tmp%8#0: uint64 = (+ start#1 1u)
+        let start#2: uint64 = tmp%8#0
+        goto block@1
+    block@5: // after_while_L13
+        return 0u
+
+subroutine test_cases.fixed_bytes_ops.contract.test_binary_ops() -> void:
+    block@0: // L36
+        let left#0: bytes[1] = 0xff
+        let right#0: bytes[1] = 0x0f
+        let tmp%0#0: bytes = (b| left#0 right#0)
+        let result#0: bytes[1] = tmp%0#0
+        let tmp%1#0: bool = (== result#0 0xff)
+        (assert tmp%1#0)
+        let tmp%2#0: bytes = (b| right#0 left#0)
+        let result#1: bytes[1] = tmp%2#0
+        let tmp%3#0: bool = (== result#1 0xff)
+        (assert tmp%3#0)
+        let tmp%4#0: bytes = (b^ left#0 right#0)
+        let result#2: bytes[1] = tmp%4#0
+        let tmp%5#0: bool = (== result#2 0xf0)
+        (assert tmp%5#0)
+        let tmp%6#0: bytes = (b^ right#0 left#0)
+        let result#3: bytes[1] = tmp%6#0
+        let tmp%7#0: bool = (== result#3 0xf0)
+        (assert tmp%7#0)
+        let tmp%8#0: bytes = (b& left#0 right#0)
+        let result#4: bytes[1] = tmp%8#0
+        let tmp%9#0: bool = (== result#4 0x0f)
+        (assert tmp%9#0)
+        let tmp%10#0: bytes = (b& right#0 left#0)
+        let result#5: bytes[1] = tmp%10#0
+        let tmp%11#0: bool = (== result#5 0x0f)
+        (assert tmp%11#0)
+        let tmp%12#0: bytes = (concat left#0 right#0)
+        let concat_result#0: bytes = tmp%12#0
+        let tmp%13#0: bool = (== concat_result#0 0xff0f)
+        (assert tmp%13#0)
+        let tmp%14#0: bytes = (concat right#0 left#0)
+        let concat_result#1: bytes = tmp%14#0
+        let tmp%15#0: bool = (== concat_result#1 0x0fff)
+        (assert tmp%15#0)
+        let tmp%16#0: bytes = (b| left#0 0x0f)
+        let mixed_result#0: bytes = tmp%16#0
+        let tmp%17#0: bool = (== mixed_result#0 0xff)
+        (assert tmp%17#0)
+        return 
+
+subroutine test_cases.fixed_bytes_ops.contract.test_augmented_assignment() -> void:
+    block@0: // L79
+        let val1#0: bytes[1] = 0xf0
+        let tmp%0#0: bytes = (b| val1#0 0x0f)
+        let val1#1: bytes[1] = tmp%0#0
+        let tmp%1#0: bool = (== val1#1 0xff)
+        (assert tmp%1#0)
+        let val2#0: bytes[1] = 0xff
+        let tmp%2#0: bytes = (b& val2#0 0x0f)
+        let val2#1: bytes[1] = tmp%2#0
+        let tmp%3#0: bool = (== val2#1 0x0f)
+        (assert tmp%3#0)
+        let val3#0: bytes[1] = 0xff
+        let tmp%4#0: bytes = (b^ val3#0 0x0f)
+        let val3#1: bytes[1] = tmp%4#0
+        let tmp%5#0: bool = (== val3#1 0xf0)
+        (assert tmp%5#0)
+        return 
+
+subroutine test_cases.fixed_bytes_ops.contract.test_unary_ops() -> void:
+    block@0: // L98
+        let val#0: bytes[1] = 0xff
+        let tmp%0#0: bytes = (b~ val#0)
+        let inverted#0: bytes[1] = tmp%0#0
+        let tmp%1#0: bool = (== inverted#0 0x00)
+        (assert tmp%1#0)
+        let val2#0: bytes[1] = 0x0f
+        let tmp%2#0: bytes = (b~ val2#0)
+        let inverted2#0: bytes[1] = tmp%2#0
+        let tmp%3#0: bool = (== inverted2#0 0xf0)
+        (assert tmp%3#0)
+        let tmp%4#0: uint64 = (len val#0)
+        let tmp%5#0: bool = (!= tmp%4#0 0u)
+        goto tmp%5#0 ? block@1 : block@2
+    block@1: // if_body_L113
+        goto block@3
+    block@2: // else_body_L115
+        fail // Non-zero FixedBytes should be truthy
+    block@3: // after_if_else_L112
+        return 
+
+subroutine test_cases.fixed_bytes_ops.contract.test_comparison_ops() -> void:
+    block@0: // L118
+        let val1#0: bytes[2] = 0xabcd
+        let val2#0: bytes[2] = 0xabcd
+        let val3#0: bytes[2] = 0x1234
+        let tmp%0#0: bool = (== val1#0 val2#0)
+        (assert tmp%0#0)
+        let tmp%1#0: bool = (== val1#0 0xabcd)
+        (assert tmp%1#0)
+        let tmp%2#0: bool = (== val1#0 0xabcd)
+        (assert tmp%2#0)
+        let tmp%3#0: bool = (!= val1#0 val3#0)
+        (assert tmp%3#0)
+        let tmp%4#0: bool = (!= val1#0 0x1234)
+        (assert tmp%4#0)
+        let tmp%5#0: bool = (!= val1#0 0x1234)
+        (assert tmp%5#0)
+        return 
+
+subroutine test_cases.fixed_bytes_ops.contract.test_sequence_ops() -> void:
+    block@0: // L136
+        let val#0: bytes[4] = 0xabcd1234
+        let tmp%0#0: uint64 = (len val#0)
+        let tmp%1#0: bool = (== tmp%0#0 4u)
+        (assert tmp%1#0)
+        let extract%0#0: bytes = (extract3 val#0 0u 1u)
+        let first_byte#0: bytes = extract%0#0
+        let tmp%2#0: bool = (== first_byte#0 0xab)
+        (assert tmp%2#0)
+        let extract%1#0: bytes = (extract3 val#0 3u 1u)
+        let last_byte#0: bytes = extract%1#0
+        let tmp%3#0: bool = (== last_byte#0 0x34)
+        (assert tmp%3#0)
+        let length%0#0: uint64 = (len val#0)
+        let is_out_of_bounds%0#0: bool = (>= 1u length%0#0)
+        let bounded_index%0#0: uint64 = (select 1u length%0#0 is_out_of_bounds%0#0)
+        let is_out_of_bounds%1#0: bool = (>= 3u length%0#0)
+        let bounded_index%1#0: uint64 = (select 3u length%0#0 is_out_of_bounds%1#0)
+        let tmp%4#0: bytes = (substring3 val#0 bounded_index%0#0 bounded_index%1#0)
+        let slice_result#0: bytes = tmp%4#0
+        let tmp%5#0: bool = (== slice_result#0 0xcd12)
+        (assert tmp%5#0)
+        let length%1#0: uint64 = (len val#0)
+        let is_out_of_bounds%2#0: bool = (>= 2u length%1#0)
+        let bounded_index%2#0: uint64 = (select 2u length%1#0 is_out_of_bounds%2#0)
+        let tmp%6#0: bytes = (substring3 val#0 0u bounded_index%2#0)
+        let slice_result#1: bytes = tmp%6#0
+        let tmp%7#0: bool = (== slice_result#1 0xabcd)
+        (assert tmp%7#0)
+        let length%2#0: uint64 = (len val#0)
+        let is_out_of_bounds%3#0: bool = (>= 2u length%2#0)
+        let bounded_index%3#0: uint64 = (select 2u length%2#0 is_out_of_bounds%3#0)
+        let tmp%8#0: bytes = (substring3 val#0 bounded_index%3#0 length%2#0)
+        let slice_result#2: bytes = tmp%8#0
+        let tmp%9#0: bool = (== slice_result#2 0x1234)
+        (assert tmp%9#0)
+        let count#0: uint64 = 0u
+        let bytes_length%0#0: uint64 = (len val#0)
+        let item_index_internal%0#0: uint64 = 0u
+        let reverse_index_internal%0#0: uint64 = bytes_length%0#0
+        goto block@1
+    block@1: // for_header_L163
+        let item_index_internal%0#1: uint64 = φ(item_index_internal%0#0 <- block@0, item_index_internal%0#2 <- block@3)
+        let count#1: uint64 = φ(count#0 <- block@0, count#2 <- block@3)
+        let continue_looping%0#0: bool = (< item_index_internal%0#1 bytes_length%0#0)
+        goto continue_looping%0#0 ? block@2 : block@4
+    block@2: // for_body_L164
+        let _byte#0: bytes = (extract3 val#0 item_index_internal%0#1 1u)
+        let tmp%10#0: uint64 = (+ count#1 1u)
+        let count#2: uint64 = tmp%10#0
+        goto block@3
+    block@3: // for_footer_L163
+        let item_index_internal%0#2: uint64 = (+ item_index_internal%0#1 1u)
+        goto block@1
+    block@4: // after_for_L163
+        let tmp%11#0: bool = (== count#1 4u)
+        (assert tmp%11#0)
+        let count#3: uint64 = 0u
+        let bytes_length%1#0: uint64 = (len val#0)
+        let item_index_internal%1#0: uint64 = 0u
+        let reverse_index_internal%1#0: uint64 = bytes_length%1#0
+        goto block@5
+    block@5: // for_header_L169
+        let reverse_index_internal%1#1: uint64 = φ(reverse_index_internal%1#0 <- block@4, reverse_index_internal%1#2 <- block@7)
+        let count#4: uint64 = φ(count#3 <- block@4, count#5 <- block@7)
+        let continue_looping%1#0: bool = (> reverse_index_internal%1#1 0u)
+        goto continue_looping%1#0 ? block@6 : block@8
+    block@6: // for_body_L170
+        let reverse_index_internal%1#2: uint64 = (- reverse_index_internal%1#1 1u)
+        let _byte#1: bytes = (extract3 val#0 reverse_index_internal%1#2 1u)
+        let tmp%12#0: uint64 = (+ count#4 1u)
+        let count#5: uint64 = tmp%12#0
+        goto block@7
+    block@7: // for_footer_L169
+        goto block@5
+    block@8: // after_for_L169
+        let tmp%13#0: bool = (== count#4 4u)
+        (assert tmp%13#0)
+        let tmp%14#0: bool = _puya_lib.bytes_.is_substring(0xcd12, val#0)
+        (assert tmp%14#0)
+        let tmp%15#0: bool = _puya_lib.bytes_.is_substring(0xffff, val#0)
+        let tmp%16#0: bool = (! tmp%15#0)
+        (assert tmp%16#0)
+        let tmp%17#0: bool = _puya_lib.bytes_.is_substring(0xcd12, val#0)
+        (assert tmp%17#0)
+        let tmp%18#0: bool = _puya_lib.bytes_.is_substring(0xffff, val#0)
+        let tmp%19#0: bool = (! tmp%18#0)
+        (assert tmp%19#0)
+        return 
+
+subroutine test_cases.fixed_bytes_ops.contract.test_construction() -> void:
+    block@0: // L182
+        let hex_val#0: bytes[2] = 0xabcd
+        let tmp%0#0: bool = (== hex_val#0 0xabcd)
+        (assert tmp%0#0)
+        let base64_val#0: bytes[2] = q80=
+        let tmp%1#0: bool = (== base64_val#0 0xabcd)
+        (assert tmp%1#0)
+        let base32_val#0: bytes[2] = VPGQ
+        let tmp%2#0: bool = (== base32_val#0 0xabcd)
+        (assert tmp%2#0)
+        let tmp%3#0: uint64 = (len 0xabcd)
+        let tmp%4#0: bool = (== tmp%3#0 2u)
+        (assert tmp%4#0) // Length must be {fixedType.length}
+        let direct_val#0: bytes[2] = 0xabcd
+        let tmp%5#0: bool = (== direct_val#0 0xabcd)
+        (assert tmp%5#0)
+        let bytes_val#0: bytes = hex_val#0
+        let tmp%6#0: bool = (== bytes_val#0 0xabcd)
+        (assert tmp%6#0)
+        let from_bytes_val#0: bytes[2] = 0xabcd
+        let tmp%7#0: bool = (== from_bytes_val#0 0xabcd)
+        (assert tmp%7#0)
+        return 
+
+subroutine test_cases.fixed_bytes_ops.contract.test_iteration() -> void:
+    block@0: // L210
+        let val#0: bytes[3] = 0xabcdef
+        let bytes_length%0#0: uint64 = (len val#0)
+        let item_index_internal%0#0: uint64 = 0u
+        let reverse_index_internal%0#0: uint64 = bytes_length%0#0
+        goto block@1
+    block@1: // for_header_L215
+        let item_index_internal%0#1: uint64 = φ(item_index_internal%0#0 <- block@0, item_index_internal%0#2 <- block@3)
+        let continue_looping%0#0: bool = (< item_index_internal%0#1 bytes_length%0#0)
+        goto continue_looping%0#0 ? block@2 : block@4
+    block@2: // for_body_L216
+        let byte#0: bytes = (extract3 val#0 item_index_internal%0#1 1u)
+        let idx#0: uint64 = item_index_internal%0#1
+        let extract%0#0: bytes = (extract3 val#0 idx#0 1u)
+        let tmp%0#0: bool = (== byte#0 extract%0#0)
+        (assert tmp%0#0)
+        let reinterpret_bytes[1]%0#0: bytes[1] = byte#0
+        let tmp%1#0: uint64 = (len byte#0)
+        let tmp%2#0: bool = (== tmp%1#0 1u)
+        (assert tmp%2#0) // Length must be {fixedType.length}
+        let extract%1#0: bytes = (extract3 val#0 idx#0 1u)
+        let tmp%3#0: bool = (== reinterpret_bytes[1]%0#0 extract%1#0)
+        (assert tmp%3#0)
+        let tmp%4#0: bool = _puya_lib.bytes_.is_substring(byte#0, val#0)
+        (assert tmp%4#0)
+        let reinterpret_bytes[1]%1#0: bytes[1] = byte#0
+        let tmp%5#0: uint64 = (len byte#0)
+        let tmp%6#0: bool = (== tmp%5#0 1u)
+        (assert tmp%6#0) // Length must be {fixedType.length}
+        let tmp%7#0: bool = _puya_lib.bytes_.is_substring(reinterpret_bytes[1]%1#0, val#0)
+        (assert tmp%7#0)
+        goto block@3
+    block@3: // for_footer_L215
+        let item_index_internal%0#2: uint64 = (+ item_index_internal%0#1 1u)
+        goto block@1
+    block@4: // after_for_L215
+        return 

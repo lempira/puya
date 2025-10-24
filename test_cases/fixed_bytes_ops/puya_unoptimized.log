@@ -396,19 +396,135 @@ debug: Added array_head_and_tail#0 to Phi node: let array_head_and_tail#1: bytes
 debug: Added array_head_and_tail#2 to Phi node: let array_head_and_tail#1: bytes = φ(array_head_and_tail#0 <- block@0, array_head_and_tail#2 <- block@3) in block@3
 debug: Sealing block@4
 debug: Terminated block@4
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.do_some_ops
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_binary_ops
 debug: Sealing block@0
 debug: Terminated block@0
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_augmented_assignment
 debug: Sealing block@0
 debug: Terminated block@0
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_unary_ops
+debug: Sealing block@0
+debug: Terminated block@0
+debug: Sealing block@1
+debug: Terminated block@1
+debug: Sealing block@2
+debug: Terminated block@2
+debug: Sealing block@3
+debug: Terminated block@3
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_comparison_ops
+debug: Sealing block@0
+debug: Terminated block@0
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_sequence_ops
+debug: Sealing block@0
+debug: Terminated block@0
+debug: Looking for 'item_index_internal%0' in an unsealed block creating an incomplete Phi: block@1
+debug: Created Phi assignment: let item_index_internal%0#1: uint64 = undefined while trying to resolve 'item_index_internal%0' in block@1
+debug: Terminated block@1
+debug: Sealing block@2
+debug: Looking for 'count' in an unsealed block creating an incomplete Phi: block@1
+debug: Created Phi assignment: let count#1: uint64 = undefined while trying to resolve 'count' in block@1
+debug: Terminated block@2
+debug: Sealing block@3
+debug: Terminated block@3
+debug: Sealing block@1
+debug: Added item_index_internal%0#0 to Phi node: let item_index_internal%0#1: uint64 = φ(item_index_internal%0#0 <- block@0) in block@0
+debug: Added item_index_internal%0#2 to Phi node: let item_index_internal%0#1: uint64 = φ(item_index_internal%0#0 <- block@0, item_index_internal%0#2 <- block@3) in block@3
+debug: Added count#0 to Phi node: let count#1: uint64 = φ(count#0 <- block@0) in block@0
+debug: Added count#2 to Phi node: let count#1: uint64 = φ(count#0 <- block@0, count#2 <- block@3) in block@3
+debug: Sealing block@4
+debug: Created Phi assignment: let val#1: bytes[4] = undefined while trying to resolve 'val' in block@1
+debug: Added val#0 to Phi node: let val#1: bytes[4] = φ(val#0 <- block@0) in block@0
+debug: Added val#1 to Phi node: let val#1: bytes[4] = φ(val#0 <- block@0, val#1 <- block@3) in block@3
+debug: Replacing trivial Phi node: let val#1: bytes[4] = φ(val#0 <- block@0, val#1 <- block@3) (val#1) with val#0
+debug: Deleting Phi assignment: let val#1: bytes[4] = φ(val#0 <- block@0, val#1 <- block@3)
+debug: Replaced trivial Phi node: let val#1: bytes[4] = φ(val#0 <- block@0, val#1 <- block@3) (val#1) with val#0 in current definition for 3 blocks
+debug: Terminated block@4
+debug: Looking for 'item_index_internal%1' in an unsealed block creating an incomplete Phi: block@5
+debug: Created Phi assignment: let item_index_internal%1#1: uint64 = undefined while trying to resolve 'item_index_internal%1' in block@5
+debug: Looking for 'reverse_index_internal%1' in an unsealed block creating an incomplete Phi: block@5
+debug: Created Phi assignment: let reverse_index_internal%1#1: uint64 = undefined while trying to resolve 'reverse_index_internal%1' in block@5
+debug: Terminated block@5
+debug: Sealing block@6
+debug: Looking for 'count' in an unsealed block creating an incomplete Phi: block@5
+debug: Created Phi assignment: let count#4: uint64 = undefined while trying to resolve 'count' in block@5
+debug: Terminated block@6
+debug: Sealing block@7
+debug: Terminated block@7
+debug: Sealing block@5
+debug: Added item_index_internal%1#0 to Phi node: let item_index_internal%1#1: uint64 = φ(item_index_internal%1#0 <- block@4) in block@4
+debug: Added item_index_internal%1#1 to Phi node: let item_index_internal%1#1: uint64 = φ(item_index_internal%1#0 <- block@4, item_index_internal%1#1 <- block@7) in block@7
+debug: Replacing trivial Phi node: let item_index_internal%1#1: uint64 = φ(item_index_internal%1#0 <- block@4, item_index_internal%1#1 <- block@7) (item_index_internal%1#1) with item_index_internal%1#0
+debug: Deleting Phi assignment: let item_index_internal%1#1: uint64 = φ(item_index_internal%1#0 <- block@4, item_index_internal%1#1 <- block@7)
+debug: Replaced trivial Phi node: let item_index_internal%1#1: uint64 = φ(item_index_internal%1#0 <- block@4, item_index_internal%1#1 <- block@7) (item_index_internal%1#1) with item_index_internal%1#0 in current definition for 3 blocks
+debug: Added reverse_index_internal%1#0 to Phi node: let reverse_index_internal%1#1: uint64 = φ(reverse_index_internal%1#0 <- block@4) in block@4
+debug: Added reverse_index_internal%1#2 to Phi node: let reverse_index_internal%1#1: uint64 = φ(reverse_index_internal%1#0 <- block@4, reverse_index_internal%1#2 <- block@7) in block@7
+debug: Added count#3 to Phi node: let count#4: uint64 = φ(count#3 <- block@4) in block@4
+debug: Added count#5 to Phi node: let count#4: uint64 = φ(count#3 <- block@4, count#5 <- block@7) in block@7
+debug: Sealing block@8
+debug: Created Phi assignment: let val#2: bytes[4] = undefined while trying to resolve 'val' in block@5
+debug: Added val#0 to Phi node: let val#2: bytes[4] = φ(val#0 <- block@4) in block@4
+debug: Added val#2 to Phi node: let val#2: bytes[4] = φ(val#0 <- block@4, val#2 <- block@7) in block@7
+debug: Replacing trivial Phi node: let val#2: bytes[4] = φ(val#0 <- block@4, val#2 <- block@7) (val#2) with val#0
+debug: Deleting Phi assignment: let val#2: bytes[4] = φ(val#0 <- block@4, val#2 <- block@7)
+debug: Replaced trivial Phi node: let val#2: bytes[4] = φ(val#0 <- block@4, val#2 <- block@7) (val#2) with val#0 in current definition for 3 blocks
+debug: Terminated block@8
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_construction
+debug: Sealing block@0
+fixed_bytes_ops/contract.py:198:48 debug: encountered already materialized expression (hex<"ABCD">), reusing result: 0xabcd
+debug: Terminated block@0
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_iteration
+debug: Sealing block@0
+debug: Terminated block@0
+debug: Looking for 'item_index_internal%0' in an unsealed block creating an incomplete Phi: block@1
+debug: Created Phi assignment: let item_index_internal%0#1: uint64 = undefined while trying to resolve 'item_index_internal%0' in block@1
+debug: Terminated block@1
+debug: Sealing block@2
+debug: Looking for 'val' in an unsealed block creating an incomplete Phi: block@1
+debug: Created Phi assignment: let val#1: bytes[3] = undefined while trying to resolve 'val' in block@1
+fixed_bytes_ops/contract.py:217:46 debug: encountered already materialized expression (byte), reusing result: byte#0
+fixed_bytes_ops/contract.py:220:46 debug: encountered already materialized expression (byte), reusing result: byte#0
+debug: Terminated block@2
+debug: Sealing block@3
+debug: Terminated block@3
+debug: Sealing block@1
+debug: Added item_index_internal%0#0 to Phi node: let item_index_internal%0#1: uint64 = φ(item_index_internal%0#0 <- block@0) in block@0
+debug: Added item_index_internal%0#2 to Phi node: let item_index_internal%0#1: uint64 = φ(item_index_internal%0#0 <- block@0, item_index_internal%0#2 <- block@3) in block@3
+debug: Added val#0 to Phi node: let val#1: bytes[3] = φ(val#0 <- block@0) in block@0
+debug: Added val#1 to Phi node: let val#1: bytes[3] = φ(val#0 <- block@0, val#1 <- block@3) in block@3
+debug: Replacing trivial Phi node: let val#1: bytes[3] = φ(val#0 <- block@0, val#1 <- block@3) (val#1) with val#0
+debug: Deleting Phi assignment: let val#1: bytes[3] = φ(val#0 <- block@0, val#1 <- block@3)
+debug: Replaced trivial Phi node: let val#1: bytes[3] = φ(val#0 <- block@0, val#1 <- block@3) (val#1) with val#0 in current definition for 3 blocks
+debug: Sealing block@4
+debug: Terminated block@4
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: Sealing block@0
+debug: Terminated block@0
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
 debug: Sealing block@0
 debug: Terminated block@0
 debug: Building IR for function algopy._contract.Contract.__init__
 debug: Sealing block@0
 debug: Terminated block@0
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: Sealing block@0
+debug: Terminated block@0
+debug: removing unused subroutine _puya_lib.util.ensure_budget
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_bit
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_fixed_size
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_byte_length_head
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_dynamic_element
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_concat_bits
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_concat_byte_length_head
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_concat_dynamic_element
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_replace_byte_length_head
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_replace_dynamic_element
+debug: removing unused subroutine _puya_lib.arc4.static_array_replace_dynamic_element
+debug: removing unused subroutine _puya_lib.arc4.static_array_replace_byte_length_head
+debug: removing unused subroutine _puya_lib.arc4.recalculate_head_for_elements_with_byte_length_head
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
+debug: removing unused subroutine algopy._contract.Contract.__init__
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
 debug: Sealing block@0
 debug: Terminated block@0
 debug: removing unused subroutine _puya_lib.util.ensure_budget
@@ -425,40 +541,172 @@ debug: removing unused subroutine _puya_lib.arc4.dynamic_array_replace_dynamic_e
 debug: removing unused subroutine _puya_lib.arc4.static_array_replace_dynamic_element
 debug: removing unused subroutine _puya_lib.arc4.static_array_replace_byte_length_head
 debug: removing unused subroutine _puya_lib.arc4.recalculate_head_for_elements_with_byte_length_head
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_binary_ops
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_augmented_assignment
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_unary_ops
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_comparison_ops
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_sequence_ops
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_construction
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_iteration
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
 debug: removing unused subroutine algopy._contract.Contract.__init__
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
-debug: Sealing block@0
-debug: Terminated block@0
-debug: removing unused subroutine _puya_lib.util.ensure_budget
-debug: removing unused subroutine _puya_lib.bytes_.is_substring
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_bit
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_fixed_size
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_byte_length_head
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_dynamic_element
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_concat_bits
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_concat_byte_length_head
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_concat_dynamic_element
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_replace_byte_length_head
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_replace_dynamic_element
-debug: removing unused subroutine _puya_lib.arc4.static_array_replace_dynamic_element
-debug: removing unused subroutine _puya_lib.arc4.static_array_replace_byte_length_head
-debug: removing unused subroutine _puya_lib.arc4.recalculate_head_for_elements_with_byte_length_head
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.do_some_ops
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
-debug: removing unused subroutine algopy._contract.Contract.__init__
-debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 0
+debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.FixedBytesOps at level 0
 debug: Begin optimization pass 1/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
 debug: Optimizer: Remove Unused Variables
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.do_some_ops
+debug: Optimizing subroutine _puya_lib.bytes_.is_substring
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_binary_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable left#0
+debug: Removing unused variable right#0
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_augmented_assignment
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable val1#0
+debug: Removing unused variable val2#0
+debug: Removing unused variable val3#0
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_unary_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable val#0
+debug: Removing unused variable val2#0
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_comparison_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable val1#0
+debug: Removing unused variable val2#0
+debug: Removing unused variable val3#0
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_sequence_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable val#0
+debug: Removing unused variable reverse_index_internal%0#0
+debug: Removing unused variable _byte#0
+debug: Removing unused variable item_index_internal%1#0
+debug: Removing unused variable _byte#1
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_construction
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable hex_val#0
+debug: Removing unused variable base64_val#0
+debug: Removing unused variable base32_val#0
+debug: Removing unused variable direct_val#0
+debug: Removing unused variable bytes_val#0
+debug: Removing unused variable from_bytes_val#0
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_iteration
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable val#0
+debug: Removing unused variable reverse_index_internal%0#0
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Begin optimization pass 2/100
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine _puya_lib.bytes_.is_substring
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_binary_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_augmented_assignment
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_unary_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_comparison_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_sequence_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_construction
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_iteration
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: No optimizations performed in pass 2, ending loop
+debug: optimizing clear program of test_cases.fixed_bytes_ops.contract.FixedBytesOps at level 0
+debug: Begin optimization pass 1/100
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
@@ -466,9 +714,67 @@ debug: Optimizer: Remove Unused Variables
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
 debug: No optimizations performed in pass 1, ending loop
-debug: optimizing clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 0
+debug: lowering array IR nodes in approval program of test_cases.fixed_bytes_ops.contract.FixedBytesOps
+debug: lowering array IR nodes in clear program of test_cases.fixed_bytes_ops.contract.FixedBytesOps
+debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.FixedBytesOps at level 0
 debug: Begin optimization pass 1/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine _puya_lib.bytes_.is_substring
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_binary_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_augmented_assignment
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_unary_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_comparison_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_sequence_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_construction
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_iteration
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
@@ -476,18 +782,9 @@ debug: Optimizer: Remove Unused Variables
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
 debug: No optimizations performed in pass 1, ending loop
-debug: lowering array IR nodes in approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
-debug: lowering array IR nodes in clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
-debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 0
+debug: optimizing clear program of test_cases.fixed_bytes_ops.contract.FixedBytesOps at level 0
 debug: Begin optimization pass 1/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
-debug: Optimizer: Perform Subroutine Inlining
-debug: Optimizer: Split Parallel Copies
-debug: Optimizer: Constant Replacer
-debug: Optimizer: Remove Unused Variables
-debug: Optimizer: Inner Txn Field Replacer
-debug: Optimizer: Replace Compiled References
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.do_some_ops
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
@@ -495,79 +792,395 @@ debug: Optimizer: Remove Unused Variables
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
 debug: No optimizations performed in pass 1, ending loop
-debug: optimizing clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 0
-debug: Begin optimization pass 1/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
-debug: Optimizer: Perform Subroutine Inlining
-debug: Optimizer: Split Parallel Copies
-debug: Optimizer: Constant Replacer
-debug: Optimizer: Remove Unused Variables
-debug: Optimizer: Inner Txn Field Replacer
-debug: Optimizer: Replace Compiled References
-debug: No optimizations performed in pass 1, ending loop
-debug: removing local static slots in approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
-fixed_bytes_ops/contract.py:8:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program, []
-fixed_bytes_ops/contract.py:23:2 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.do_some_ops, []
+debug: removing local static slots in approval program of test_cases.fixed_bytes_ops.contract.FixedBytesOps
+fixed_bytes_ops/contract.py:8:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program, []
+debug: auto reserving slots in _puya_lib.bytes_.is_substring, []
+fixed_bytes_ops/contract.py:36:2 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.test_binary_ops, []
+fixed_bytes_ops/contract.py:79:2 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.test_augmented_assignment, []
+fixed_bytes_ops/contract.py:98:2 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.test_unary_ops, []
+fixed_bytes_ops/contract.py:118:2 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.test_comparison_ops, []
+fixed_bytes_ops/contract.py:136:2 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.test_sequence_ops, []
+fixed_bytes_ops/contract.py:182:2 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.test_construction, []
+fixed_bytes_ops/contract.py:210:2 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.test_iteration, []
 debug: Slot allocation not required
-debug: removing local static slots in clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
-fixed_bytes_ops/contract.py:19:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program, []
+debug: removing local static slots in clear program of test_cases.fixed_bytes_ops.contract.FixedBytesOps
+fixed_bytes_ops/contract.py:32:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program, []
 debug: Slot allocation not required
-debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
 debug: Converting to CSSA
 debug: Removing Phi nodes
-debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program using strategy 'root_operand'
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program using strategy 'root_operand'
 debug: Coalescing resulted in 0 replacement/s
-debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
 debug: Performing post-SSA optimizations at level 0
-debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.do_some_ops
+debug: Performing SSA IR destructuring for _puya_lib.bytes_.is_substring
 debug: Converting to CSSA
 debug: Removing Phi nodes
-debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.do_some_ops using strategy 'root_operand'
-debug: Coalescing result#0 with [result#1, result#2]
-debug: Coalescing resulted in 4 replacement/s
-debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.do_some_ops
+debug: Coalescing local variables in _puya_lib.bytes_.is_substring using strategy 'root_operand'
+debug: Coalescing start#0 with [start#1, start#2]
+debug: Coalescing resulted in 8 replacement/s
+debug: Sequentializing parallel copies in _puya_lib.bytes_.is_substring
 debug: Performing post-SSA optimizations at level 0
-debug: Output IR to fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.ir/FixedBytesBinaryOps.approval.400.destructured.ir
-debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.test_binary_ops
 debug: Converting to CSSA
 debug: Removing Phi nodes
-debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program using strategy 'root_operand'
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.test_binary_ops using strategy 'root_operand'
+debug: Coalescing result#0 with [result#1, result#2, result#3, result#4, result#5]
+debug: Coalescing concat_result#0 with [concat_result#1]
+debug: Coalescing resulted in 12 replacement/s
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.test_binary_ops
+debug: Performing post-SSA optimizations at level 0
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.test_augmented_assignment
+debug: Converting to CSSA
+debug: Removing Phi nodes
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.test_augmented_assignment using strategy 'root_operand'
 debug: Coalescing resulted in 0 replacement/s
-debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.test_augmented_assignment
 debug: Performing post-SSA optimizations at level 0
-debug: Output IR to fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.ir/FixedBytesBinaryOps.clear.400.destructured.ir
-debug: Inserted do_some_ops_block@0.ops[3]: 'l-store-copy tmp%0#0 0'
-debug: Replaced do_some_ops_block@0.ops[5]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
-debug: Inserted do_some_ops_block@0.ops[6]: 'l-store-copy concat_result#0 0'
-debug: Replaced do_some_ops_block@0.ops[8]: 'v-load concat_result#0' with 'l-load concat_result#0'
-debug: Inserted do_some_ops_block@0.ops[11]: 'l-store-copy tmp%1#0 0'
-debug: Replaced do_some_ops_block@0.ops[13]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
-debug: Inserted do_some_ops_block@0.ops[18]: 'l-store-copy tmp%2#0 0'
-debug: Replaced do_some_ops_block@0.ops[20]: 'v-load tmp%2#0' with 'l-load tmp%2#0'
-debug: Inserted do_some_ops_block@0.ops[21]: 'l-store-copy result#0 0'
-debug: Replaced do_some_ops_block@0.ops[23]: 'v-load result#0' with 'l-load result#0'
-debug: Inserted do_some_ops_block@0.ops[26]: 'l-store-copy tmp%3#0 0'
-debug: Replaced do_some_ops_block@0.ops[28]: 'v-load tmp%3#0' with 'l-load tmp%3#0'
-debug: Inserted do_some_ops_block@0.ops[33]: 'l-store-copy tmp%4#0 0'
-debug: Replaced do_some_ops_block@0.ops[35]: 'v-load tmp%4#0' with 'l-load tmp%4#0'
-debug: Inserted do_some_ops_block@0.ops[36]: 'l-store-copy result#0 0'
-debug: Replaced do_some_ops_block@0.ops[38]: 'v-load result#0' with 'l-load result#0'
-debug: Inserted do_some_ops_block@0.ops[41]: 'l-store-copy tmp%5#0 0'
-debug: Replaced do_some_ops_block@0.ops[43]: 'v-load tmp%5#0' with 'l-load tmp%5#0'
-debug: Inserted do_some_ops_block@0.ops[48]: 'l-store-copy tmp%6#0 0'
-debug: Replaced do_some_ops_block@0.ops[50]: 'v-load tmp%6#0' with 'l-load tmp%6#0'
-debug: Inserted do_some_ops_block@0.ops[51]: 'l-store-copy result#0 0'
-debug: Replaced do_some_ops_block@0.ops[53]: 'v-load result#0' with 'l-load result#0'
-debug: Inserted do_some_ops_block@0.ops[56]: 'l-store-copy tmp%7#0 0'
-debug: Replaced do_some_ops_block@0.ops[58]: 'v-load tmp%7#0' with 'l-load tmp%7#0'
-fixed_bytes_ops/contract.py:8:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program() -> uint64:
-fixed_bytes_ops/contract.py:23:2 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.do_some_ops(left: bytes, right: bytes, concat: bytes, bitwise_or: bytes, bitwise_xor: bytes, bitwise_and: bytes) -> void:
-fixed_bytes_ops/contract.py:19:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program() -> uint64:
-info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.approval.teal
-info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.clear.teal
-info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.approval.bin
-info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.clear.bin
-info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.approval.stats.txt
-info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.clear.stats.txt
-info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.approval.puya.map
-info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesBinaryOps.clear.puya.map
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.test_unary_ops
+debug: Converting to CSSA
+debug: Removing Phi nodes
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.test_unary_ops using strategy 'root_operand'
+debug: Coalescing resulted in 0 replacement/s
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.test_unary_ops
+debug: Performing post-SSA optimizations at level 0
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.test_comparison_ops
+debug: Converting to CSSA
+debug: Removing Phi nodes
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.test_comparison_ops using strategy 'root_operand'
+debug: Coalescing resulted in 0 replacement/s
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.test_comparison_ops
+debug: Performing post-SSA optimizations at level 0
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.test_sequence_ops
+debug: Converting to CSSA
+debug: Removing Phi nodes
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.test_sequence_ops using strategy 'root_operand'
+debug: Coalescing slice_result#0 with [slice_result#1, slice_result#2]
+debug: Coalescing count#0 with [count#1, count#2, count#3, count#4, count#5]
+debug: Coalescing item_index_internal%0#0 with [item_index_internal%0#1, item_index_internal%0#2]
+debug: Coalescing reverse_index_internal%1#0 with [reverse_index_internal%1#1, reverse_index_internal%1#2]
+debug: Coalescing resulted in 30 replacement/s
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.test_sequence_ops
+debug: Performing post-SSA optimizations at level 0
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.test_construction
+debug: Converting to CSSA
+debug: Removing Phi nodes
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.test_construction using strategy 'root_operand'
+debug: Coalescing resulted in 0 replacement/s
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.test_construction
+debug: Performing post-SSA optimizations at level 0
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.test_iteration
+debug: Converting to CSSA
+debug: Removing Phi nodes
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.test_iteration using strategy 'root_operand'
+debug: Coalescing item_index_internal%0#0 with [item_index_internal%0#1, item_index_internal%0#2]
+debug: Coalescing resulted in 8 replacement/s
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.test_iteration
+debug: Performing post-SSA optimizations at level 0
+debug: Output IR to fixed_bytes_ops/out_unoptimized/FixedBytesOps.ir/FixedBytesOps.approval.400.destructured.ir
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
+debug: Converting to CSSA
+debug: Removing Phi nodes
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program using strategy 'root_operand'
+debug: Coalescing resulted in 0 replacement/s
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
+debug: Performing post-SSA optimizations at level 0
+debug: Output IR to fixed_bytes_ops/out_unoptimized/FixedBytesOps.ir/FixedBytesOps.clear.400.destructured.ir
+debug: Inserted is_substring_while_top@1.ops[13]: 'l-store-copy tmp%3#0 0'
+debug: Replaced is_substring_while_top@1.ops[15]: 'v-load tmp%3#0' with 'l-load tmp%3#0'
+debug: Inserted is_substring_while_top@1.ops[2]: 'l-store-copy tmp%0#0 0'
+debug: Replaced is_substring_while_top@1.ops[5]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
+debug: Inserted is_substring_while_top@1.ops[10]: 'l-store-copy tmp%2#0 0'
+debug: Replaced is_substring_while_top@1.ops[13]: 'v-load tmp%2#0' with 'l-load tmp%2#0'
+debug: Inserted is_substring_while_top@1.ops[7]: 'l-store-copy tmp%1#0 0'
+debug: Replaced is_substring_while_top@1.ops[13]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
+debug: Inserted is_substring_while_body@2.ops[15]: 'l-store-copy tmp%7#0 0'
+debug: Replaced is_substring_while_body@2.ops[17]: 'v-load tmp%7#0' with 'l-load tmp%7#0'
+debug: Inserted is_substring_while_body@2.ops[2]: 'l-store-copy tmp%4#0 0'
+debug: Replaced is_substring_while_body@2.ops[5]: 'v-load tmp%4#0' with 'l-load tmp%4#0'
+debug: Inserted is_substring_while_body@2.ops[12]: 'l-store-copy tmp%6#0 0'
+debug: Replaced is_substring_while_body@2.ops[15]: 'v-load tmp%6#0' with 'l-load tmp%6#0'
+debug: Inserted is_substring_while_body@2.ops[7]: 'l-store-copy tmp%5#0 0'
+debug: Replaced is_substring_while_body@2.ops[11]: 'v-load tmp%5#0' with 'l-load tmp%5#0'
+debug: Inserted is_substring_while_body@2.ops[5]: 'l-store-copy start#0 1'
+debug: Replaced is_substring_while_body@2.ops[11]: 'v-load start#0' with 'l-load start#0'
+debug: Inserted is_substring_after_if_else@4.ops[3]: 'l-store-copy tmp%8#0 0'
+debug: Replaced is_substring_after_if_else@4.ops[5]: 'v-load tmp%8#0' with 'l-load tmp%8#0'
+debug: Inserted test_binary_ops_block@0.ops[3]: 'l-store-copy tmp%0#0 0'
+debug: Replaced test_binary_ops_block@0.ops[5]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
+debug: Inserted test_binary_ops_block@0.ops[6]: 'l-store-copy result#0 0'
+debug: Replaced test_binary_ops_block@0.ops[8]: 'v-load result#0' with 'l-load result#0'
+debug: Inserted test_binary_ops_block@0.ops[11]: 'l-store-copy tmp%1#0 0'
+debug: Replaced test_binary_ops_block@0.ops[13]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
+debug: Inserted test_binary_ops_block@0.ops[18]: 'l-store-copy tmp%2#0 0'
+debug: Replaced test_binary_ops_block@0.ops[20]: 'v-load tmp%2#0' with 'l-load tmp%2#0'
+debug: Inserted test_binary_ops_block@0.ops[21]: 'l-store-copy result#0 0'
+debug: Replaced test_binary_ops_block@0.ops[23]: 'v-load result#0' with 'l-load result#0'
+debug: Inserted test_binary_ops_block@0.ops[26]: 'l-store-copy tmp%3#0 0'
+debug: Replaced test_binary_ops_block@0.ops[28]: 'v-load tmp%3#0' with 'l-load tmp%3#0'
+debug: Inserted test_binary_ops_block@0.ops[33]: 'l-store-copy tmp%4#0 0'
+debug: Replaced test_binary_ops_block@0.ops[35]: 'v-load tmp%4#0' with 'l-load tmp%4#0'
+debug: Inserted test_binary_ops_block@0.ops[36]: 'l-store-copy result#0 0'
+debug: Replaced test_binary_ops_block@0.ops[38]: 'v-load result#0' with 'l-load result#0'
+debug: Inserted test_binary_ops_block@0.ops[41]: 'l-store-copy tmp%5#0 0'
+debug: Replaced test_binary_ops_block@0.ops[43]: 'v-load tmp%5#0' with 'l-load tmp%5#0'
+debug: Inserted test_binary_ops_block@0.ops[48]: 'l-store-copy tmp%6#0 0'
+debug: Replaced test_binary_ops_block@0.ops[50]: 'v-load tmp%6#0' with 'l-load tmp%6#0'
+debug: Inserted test_binary_ops_block@0.ops[51]: 'l-store-copy result#0 0'
+debug: Replaced test_binary_ops_block@0.ops[53]: 'v-load result#0' with 'l-load result#0'
+debug: Inserted test_binary_ops_block@0.ops[56]: 'l-store-copy tmp%7#0 0'
+debug: Replaced test_binary_ops_block@0.ops[58]: 'v-load tmp%7#0' with 'l-load tmp%7#0'
+debug: Inserted test_binary_ops_block@0.ops[63]: 'l-store-copy tmp%8#0 0'
+debug: Replaced test_binary_ops_block@0.ops[65]: 'v-load tmp%8#0' with 'l-load tmp%8#0'
+debug: Inserted test_binary_ops_block@0.ops[66]: 'l-store-copy result#0 0'
+debug: Replaced test_binary_ops_block@0.ops[68]: 'v-load result#0' with 'l-load result#0'
+debug: Inserted test_binary_ops_block@0.ops[71]: 'l-store-copy tmp%9#0 0'
+debug: Replaced test_binary_ops_block@0.ops[73]: 'v-load tmp%9#0' with 'l-load tmp%9#0'
+debug: Inserted test_binary_ops_block@0.ops[78]: 'l-store-copy tmp%10#0 0'
+debug: Replaced test_binary_ops_block@0.ops[80]: 'v-load tmp%10#0' with 'l-load tmp%10#0'
+debug: Inserted test_binary_ops_block@0.ops[81]: 'l-store-copy result#0 0'
+debug: Replaced test_binary_ops_block@0.ops[83]: 'v-load result#0' with 'l-load result#0'
+debug: Inserted test_binary_ops_block@0.ops[86]: 'l-store-copy tmp%11#0 0'
+debug: Replaced test_binary_ops_block@0.ops[88]: 'v-load tmp%11#0' with 'l-load tmp%11#0'
+debug: Inserted test_binary_ops_block@0.ops[93]: 'l-store-copy tmp%12#0 0'
+debug: Replaced test_binary_ops_block@0.ops[95]: 'v-load tmp%12#0' with 'l-load tmp%12#0'
+debug: Inserted test_binary_ops_block@0.ops[96]: 'l-store-copy concat_result#0 0'
+debug: Replaced test_binary_ops_block@0.ops[98]: 'v-load concat_result#0' with 'l-load concat_result#0'
+debug: Inserted test_binary_ops_block@0.ops[101]: 'l-store-copy tmp%13#0 0'
+debug: Replaced test_binary_ops_block@0.ops[103]: 'v-load tmp%13#0' with 'l-load tmp%13#0'
+debug: Inserted test_binary_ops_block@0.ops[108]: 'l-store-copy tmp%14#0 0'
+debug: Replaced test_binary_ops_block@0.ops[110]: 'v-load tmp%14#0' with 'l-load tmp%14#0'
+debug: Inserted test_binary_ops_block@0.ops[111]: 'l-store-copy concat_result#0 0'
+debug: Replaced test_binary_ops_block@0.ops[113]: 'v-load concat_result#0' with 'l-load concat_result#0'
+debug: Inserted test_binary_ops_block@0.ops[116]: 'l-store-copy tmp%15#0 0'
+debug: Replaced test_binary_ops_block@0.ops[118]: 'v-load tmp%15#0' with 'l-load tmp%15#0'
+debug: Inserted test_binary_ops_block@0.ops[123]: 'l-store-copy tmp%16#0 0'
+debug: Replaced test_binary_ops_block@0.ops[125]: 'v-load tmp%16#0' with 'l-load tmp%16#0'
+debug: Inserted test_binary_ops_block@0.ops[126]: 'l-store-copy mixed_result#0 0'
+debug: Replaced test_binary_ops_block@0.ops[128]: 'v-load mixed_result#0' with 'l-load mixed_result#0'
+debug: Inserted test_binary_ops_block@0.ops[131]: 'l-store-copy tmp%17#0 0'
+debug: Replaced test_binary_ops_block@0.ops[133]: 'v-load tmp%17#0' with 'l-load tmp%17#0'
+debug: Inserted test_augmented_assignment_block@0.ops[3]: 'l-store-copy tmp%0#0 0'
+debug: Replaced test_augmented_assignment_block@0.ops[5]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
+debug: Inserted test_augmented_assignment_block@0.ops[6]: 'l-store-copy val1#1 0'
+debug: Replaced test_augmented_assignment_block@0.ops[8]: 'v-load val1#1' with 'l-load val1#1'
+debug: Inserted test_augmented_assignment_block@0.ops[11]: 'l-store-copy tmp%1#0 0'
+debug: Replaced test_augmented_assignment_block@0.ops[13]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
+debug: Inserted test_augmented_assignment_block@0.ops[18]: 'l-store-copy tmp%2#0 0'
+debug: Replaced test_augmented_assignment_block@0.ops[20]: 'v-load tmp%2#0' with 'l-load tmp%2#0'
+debug: Inserted test_augmented_assignment_block@0.ops[21]: 'l-store-copy val2#1 0'
+debug: Replaced test_augmented_assignment_block@0.ops[23]: 'v-load val2#1' with 'l-load val2#1'
+debug: Inserted test_augmented_assignment_block@0.ops[26]: 'l-store-copy tmp%3#0 0'
+debug: Replaced test_augmented_assignment_block@0.ops[28]: 'v-load tmp%3#0' with 'l-load tmp%3#0'
+debug: Inserted test_augmented_assignment_block@0.ops[33]: 'l-store-copy tmp%4#0 0'
+debug: Replaced test_augmented_assignment_block@0.ops[35]: 'v-load tmp%4#0' with 'l-load tmp%4#0'
+debug: Inserted test_augmented_assignment_block@0.ops[36]: 'l-store-copy val3#1 0'
+debug: Replaced test_augmented_assignment_block@0.ops[38]: 'v-load val3#1' with 'l-load val3#1'
+debug: Inserted test_augmented_assignment_block@0.ops[41]: 'l-store-copy tmp%5#0 0'
+debug: Replaced test_augmented_assignment_block@0.ops[43]: 'v-load tmp%5#0' with 'l-load tmp%5#0'
+debug: Inserted test_unary_ops_block@0.ops[2]: 'l-store-copy tmp%0#0 0'
+debug: Replaced test_unary_ops_block@0.ops[4]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
+debug: Inserted test_unary_ops_block@0.ops[5]: 'l-store-copy inverted#0 0'
+debug: Replaced test_unary_ops_block@0.ops[7]: 'v-load inverted#0' with 'l-load inverted#0'
+debug: Inserted test_unary_ops_block@0.ops[10]: 'l-store-copy tmp%1#0 0'
+debug: Replaced test_unary_ops_block@0.ops[12]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
+debug: Inserted test_unary_ops_block@0.ops[16]: 'l-store-copy tmp%2#0 0'
+debug: Replaced test_unary_ops_block@0.ops[18]: 'v-load tmp%2#0' with 'l-load tmp%2#0'
+debug: Inserted test_unary_ops_block@0.ops[19]: 'l-store-copy inverted2#0 0'
+debug: Replaced test_unary_ops_block@0.ops[21]: 'v-load inverted2#0' with 'l-load inverted2#0'
+debug: Inserted test_unary_ops_block@0.ops[24]: 'l-store-copy tmp%3#0 0'
+debug: Replaced test_unary_ops_block@0.ops[26]: 'v-load tmp%3#0' with 'l-load tmp%3#0'
+debug: Inserted test_unary_ops_block@0.ops[30]: 'l-store-copy tmp%4#0 0'
+debug: Replaced test_unary_ops_block@0.ops[32]: 'v-load tmp%4#0' with 'l-load tmp%4#0'
+debug: Inserted test_unary_ops_block@0.ops[35]: 'l-store-copy tmp%5#0 0'
+debug: Replaced test_unary_ops_block@0.ops[37]: 'v-load tmp%5#0' with 'l-load tmp%5#0'
+debug: Inserted test_comparison_ops_block@0.ops[3]: 'l-store-copy tmp%0#0 0'
+debug: Replaced test_comparison_ops_block@0.ops[5]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
+debug: Inserted test_comparison_ops_block@0.ops[10]: 'l-store-copy tmp%1#0 0'
+debug: Replaced test_comparison_ops_block@0.ops[12]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
+debug: Inserted test_comparison_ops_block@0.ops[17]: 'l-store-copy tmp%2#0 0'
+debug: Replaced test_comparison_ops_block@0.ops[19]: 'v-load tmp%2#0' with 'l-load tmp%2#0'
+debug: Inserted test_comparison_ops_block@0.ops[24]: 'l-store-copy tmp%3#0 0'
+debug: Replaced test_comparison_ops_block@0.ops[26]: 'v-load tmp%3#0' with 'l-load tmp%3#0'
+debug: Inserted test_comparison_ops_block@0.ops[31]: 'l-store-copy tmp%4#0 0'
+debug: Replaced test_comparison_ops_block@0.ops[33]: 'v-load tmp%4#0' with 'l-load tmp%4#0'
+debug: Inserted test_comparison_ops_block@0.ops[38]: 'l-store-copy tmp%5#0 0'
+debug: Replaced test_comparison_ops_block@0.ops[40]: 'v-load tmp%5#0' with 'l-load tmp%5#0'
+debug: Inserted test_sequence_ops_block@0.ops[2]: 'l-store-copy tmp%0#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[4]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
+debug: Inserted test_sequence_ops_block@0.ops[7]: 'l-store-copy tmp%1#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[9]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
+debug: Inserted test_sequence_ops_block@0.ops[15]: 'l-store-copy extract%0#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[17]: 'v-load extract%0#0' with 'l-load extract%0#0'
+debug: Inserted test_sequence_ops_block@0.ops[18]: 'l-store-copy first_byte#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[20]: 'v-load first_byte#0' with 'l-load first_byte#0'
+debug: Inserted test_sequence_ops_block@0.ops[23]: 'l-store-copy tmp%2#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[25]: 'v-load tmp%2#0' with 'l-load tmp%2#0'
+debug: Inserted test_sequence_ops_block@0.ops[31]: 'l-store-copy extract%1#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[33]: 'v-load extract%1#0' with 'l-load extract%1#0'
+debug: Inserted test_sequence_ops_block@0.ops[34]: 'l-store-copy last_byte#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[36]: 'v-load last_byte#0' with 'l-load last_byte#0'
+debug: Inserted test_sequence_ops_block@0.ops[39]: 'l-store-copy tmp%3#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[41]: 'v-load tmp%3#0' with 'l-load tmp%3#0'
+debug: Inserted test_sequence_ops_block@0.ops[68]: 'l-store-copy tmp%4#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[70]: 'v-load tmp%4#0' with 'l-load tmp%4#0'
+debug: Inserted test_sequence_ops_block@0.ops[71]: 'l-store-copy slice_result#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[73]: 'v-load slice_result#0' with 'l-load slice_result#0'
+debug: Inserted test_sequence_ops_block@0.ops[76]: 'l-store-copy tmp%5#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[78]: 'v-load tmp%5#0' with 'l-load tmp%5#0'
+debug: Inserted test_sequence_ops_block@0.ops[96]: 'l-store-copy tmp%6#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[98]: 'v-load tmp%6#0' with 'l-load tmp%6#0'
+debug: Inserted test_sequence_ops_block@0.ops[99]: 'l-store-copy slice_result#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[101]: 'v-load slice_result#0' with 'l-load slice_result#0'
+debug: Inserted test_sequence_ops_block@0.ops[104]: 'l-store-copy tmp%7#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[106]: 'v-load tmp%7#0' with 'l-load tmp%7#0'
+debug: Inserted test_sequence_ops_block@0.ops[124]: 'l-store-copy tmp%8#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[126]: 'v-load tmp%8#0' with 'l-load tmp%8#0'
+debug: Inserted test_sequence_ops_block@0.ops[127]: 'l-store-copy slice_result#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[129]: 'v-load slice_result#0' with 'l-load slice_result#0'
+debug: Inserted test_sequence_ops_block@0.ops[132]: 'l-store-copy tmp%9#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[134]: 'v-load tmp%9#0' with 'l-load tmp%9#0'
+debug: Inserted test_sequence_ops_block@0.ops[45]: 'l-store-copy length%0#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[48]: 'v-load length%0#0' with 'l-load length%0#0'
+debug: Inserted test_sequence_ops_block@0.ops[83]: 'l-store-copy length%1#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[86]: 'v-load length%1#0' with 'l-load length%1#0'
+debug: Inserted test_sequence_ops_block@0.ops[112]: 'l-store-copy length%2#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[115]: 'v-load length%2#0' with 'l-load length%2#0'
+debug: Inserted test_sequence_ops_block@0.ops[122]: 'l-store-copy bounded_index%3#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[125]: 'v-load bounded_index%3#0' with 'l-load bounded_index%3#0'
+debug: Inserted test_sequence_ops_block@0.ops[50]: 'l-store-copy is_out_of_bounds%0#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[54]: 'v-load is_out_of_bounds%0#0' with 'l-load is_out_of_bounds%0#0'
+debug: Inserted test_sequence_ops_block@0.ops[60]: 'l-store-copy is_out_of_bounds%1#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[64]: 'v-load is_out_of_bounds%1#0' with 'l-load is_out_of_bounds%1#0'
+debug: Inserted test_sequence_ops_block@0.ops[66]: 'l-store-copy bounded_index%1#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[70]: 'v-load bounded_index%1#0' with 'l-load bounded_index%1#0'
+debug: Inserted test_sequence_ops_block@0.ops[91]: 'l-store-copy is_out_of_bounds%2#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[95]: 'v-load is_out_of_bounds%2#0' with 'l-load is_out_of_bounds%2#0'
+debug: Inserted test_sequence_ops_block@0.ops[97]: 'l-store-copy bounded_index%2#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[101]: 'v-load bounded_index%2#0' with 'l-load bounded_index%2#0'
+debug: Inserted test_sequence_ops_block@0.ops[122]: 'l-store-copy is_out_of_bounds%3#0 0'
+debug: Replaced test_sequence_ops_block@0.ops[126]: 'v-load is_out_of_bounds%3#0' with 'l-load is_out_of_bounds%3#0'
+debug: Inserted test_sequence_ops_block@0.ops[49]: 'l-store-copy length%0#0 1'
+debug: Replaced test_sequence_ops_block@0.ops[54]: 'v-load length%0#0' with 'l-load length%0#0'
+debug: Inserted test_sequence_ops_block@0.ops[60]: 'l-store-copy length%0#0 1'
+debug: Replaced test_sequence_ops_block@0.ops[65]: 'v-load length%0#0' with 'l-load length%0#0'
+debug: Inserted test_sequence_ops_block@0.ops[92]: 'l-store-copy length%1#0 1'
+debug: Replaced test_sequence_ops_block@0.ops[97]: 'v-load length%1#0' with 'l-load length%1#0'
+debug: Inserted test_sequence_ops_block@0.ops[124]: 'l-store-copy length%2#0 1'
+debug: Replaced test_sequence_ops_block@0.ops[129]: 'v-load length%2#0' with 'l-load length%2#0'
+debug: Inserted test_sequence_ops_block@0.ops[55]: 'l-store-copy length%0#0 2'
+debug: Replaced test_sequence_ops_block@0.ops[60]: 'v-load length%0#0' with 'l-load length%0#0'
+debug: Inserted test_sequence_ops_block@0.ops[131]: 'l-store-copy length%2#0 2'
+debug: Replaced test_sequence_ops_block@0.ops[138]: 'v-load length%2#0' with 'l-load length%2#0'
+debug: Inserted test_sequence_ops_block@0.ops[58]: 'l-store-copy bounded_index%0#0 1'
+debug: Replaced test_sequence_ops_block@0.ops[73]: 'v-load bounded_index%0#0' with 'l-load bounded_index%0#0'
+debug: Inserted test_sequence_ops_for_header@1.ops[3]: 'l-store-copy continue_looping%0#0 0'
+debug: Replaced test_sequence_ops_for_header@1.ops[5]: 'v-load continue_looping%0#0' with 'l-load continue_looping%0#0'
+debug: Inserted test_sequence_ops_for_body@2.ops[3]: 'l-store-copy tmp%10#0 0'
+debug: Replaced test_sequence_ops_for_body@2.ops[5]: 'v-load tmp%10#0' with 'l-load tmp%10#0'
+debug: Inserted test_sequence_ops_after_for@4.ops[3]: 'l-store-copy tmp%11#0 0'
+debug: Replaced test_sequence_ops_after_for@4.ops[5]: 'v-load tmp%11#0' with 'l-load tmp%11#0'
+debug: Inserted test_sequence_ops_after_for@4.ops[11]: 'l-store-copy bytes_length%1#0 0'
+debug: Replaced test_sequence_ops_after_for@4.ops[13]: 'v-load bytes_length%1#0' with 'l-load bytes_length%1#0'
+debug: Inserted test_sequence_ops_for_header@5.ops[3]: 'l-store-copy continue_looping%1#0 0'
+debug: Replaced test_sequence_ops_for_header@5.ops[5]: 'v-load continue_looping%1#0' with 'l-load continue_looping%1#0'
+debug: Inserted test_sequence_ops_for_body@6.ops[7]: 'l-store-copy tmp%12#0 0'
+debug: Replaced test_sequence_ops_for_body@6.ops[9]: 'v-load tmp%12#0' with 'l-load tmp%12#0'
+debug: Inserted test_sequence_ops_after_for@8.ops[3]: 'l-store-copy tmp%13#0 0'
+debug: Replaced test_sequence_ops_after_for@8.ops[5]: 'v-load tmp%13#0' with 'l-load tmp%13#0'
+debug: Inserted test_sequence_ops_after_for@8.ops[10]: 'l-store-copy tmp%14#0 0'
+debug: Replaced test_sequence_ops_after_for@8.ops[12]: 'v-load tmp%14#0' with 'l-load tmp%14#0'
+debug: Inserted test_sequence_ops_after_for@8.ops[17]: 'l-store-copy tmp%15#0 0'
+debug: Replaced test_sequence_ops_after_for@8.ops[19]: 'v-load tmp%15#0' with 'l-load tmp%15#0'
+debug: Inserted test_sequence_ops_after_for@8.ops[21]: 'l-store-copy tmp%16#0 0'
+debug: Replaced test_sequence_ops_after_for@8.ops[23]: 'v-load tmp%16#0' with 'l-load tmp%16#0'
+debug: Inserted test_sequence_ops_after_for@8.ops[28]: 'l-store-copy tmp%17#0 0'
+debug: Replaced test_sequence_ops_after_for@8.ops[30]: 'v-load tmp%17#0' with 'l-load tmp%17#0'
+debug: Inserted test_sequence_ops_after_for@8.ops[35]: 'l-store-copy tmp%18#0 0'
+debug: Replaced test_sequence_ops_after_for@8.ops[37]: 'v-load tmp%18#0' with 'l-load tmp%18#0'
+debug: Inserted test_sequence_ops_after_for@8.ops[39]: 'l-store-copy tmp%19#0 0'
+debug: Replaced test_sequence_ops_after_for@8.ops[41]: 'v-load tmp%19#0' with 'l-load tmp%19#0'
+debug: Inserted test_construction_block@0.ops[3]: 'l-store-copy tmp%0#0 0'
+debug: Replaced test_construction_block@0.ops[5]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
+debug: Inserted test_construction_block@0.ops[10]: 'l-store-copy tmp%1#0 0'
+debug: Replaced test_construction_block@0.ops[12]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
+debug: Inserted test_construction_block@0.ops[17]: 'l-store-copy tmp%2#0 0'
+debug: Replaced test_construction_block@0.ops[19]: 'v-load tmp%2#0' with 'l-load tmp%2#0'
+debug: Inserted test_construction_block@0.ops[23]: 'l-store-copy tmp%3#0 0'
+debug: Replaced test_construction_block@0.ops[25]: 'v-load tmp%3#0' with 'l-load tmp%3#0'
+debug: Inserted test_construction_block@0.ops[28]: 'l-store-copy tmp%4#0 0'
+debug: Replaced test_construction_block@0.ops[30]: 'v-load tmp%4#0' with 'l-load tmp%4#0'
+debug: Inserted test_construction_block@0.ops[35]: 'l-store-copy tmp%5#0 0'
+debug: Replaced test_construction_block@0.ops[37]: 'v-load tmp%5#0' with 'l-load tmp%5#0'
+debug: Inserted test_construction_block@0.ops[42]: 'l-store-copy tmp%6#0 0'
+debug: Replaced test_construction_block@0.ops[44]: 'v-load tmp%6#0' with 'l-load tmp%6#0'
+debug: Inserted test_construction_block@0.ops[49]: 'l-store-copy tmp%7#0 0'
+debug: Replaced test_construction_block@0.ops[51]: 'v-load tmp%7#0' with 'l-load tmp%7#0'
+debug: Inserted test_iteration_for_header@1.ops[3]: 'l-store-copy continue_looping%0#0 0'
+debug: Replaced test_iteration_for_header@1.ops[5]: 'v-load continue_looping%0#0' with 'l-load continue_looping%0#0'
+debug: Inserted test_iteration_for_body@2.ops[15]: 'l-store-copy tmp%0#0 0'
+debug: Replaced test_iteration_for_body@2.ops[17]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
+debug: Inserted test_iteration_for_body@2.ops[23]: 'l-store-copy tmp%1#0 0'
+debug: Replaced test_iteration_for_body@2.ops[25]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
+debug: Inserted test_iteration_for_body@2.ops[28]: 'l-store-copy tmp%2#0 0'
+debug: Replaced test_iteration_for_body@2.ops[30]: 'v-load tmp%2#0' with 'l-load tmp%2#0'
+debug: Inserted test_iteration_for_body@2.ops[40]: 'l-store-copy tmp%3#0 0'
+debug: Replaced test_iteration_for_body@2.ops[42]: 'v-load tmp%3#0' with 'l-load tmp%3#0'
+debug: Inserted test_iteration_for_body@2.ops[47]: 'l-store-copy tmp%4#0 0'
+debug: Replaced test_iteration_for_body@2.ops[49]: 'v-load tmp%4#0' with 'l-load tmp%4#0'
+debug: Inserted test_iteration_for_body@2.ops[55]: 'l-store-copy tmp%5#0 0'
+debug: Replaced test_iteration_for_body@2.ops[57]: 'v-load tmp%5#0' with 'l-load tmp%5#0'
+debug: Inserted test_iteration_for_body@2.ops[60]: 'l-store-copy tmp%6#0 0'
+debug: Replaced test_iteration_for_body@2.ops[62]: 'v-load tmp%6#0' with 'l-load tmp%6#0'
+debug: Inserted test_iteration_for_body@2.ops[67]: 'l-store-copy tmp%7#0 0'
+debug: Replaced test_iteration_for_body@2.ops[69]: 'v-load tmp%7#0' with 'l-load tmp%7#0'
+debug: Inserted test_iteration_for_body@2.ops[6]: 'l-store-copy idx#0 0'
+debug: Replaced test_iteration_for_body@2.ops[9]: 'v-load idx#0' with 'l-load idx#0'
+debug: Inserted test_iteration_for_body@2.ops[12]: 'l-store-copy extract%0#0 0'
+debug: Replaced test_iteration_for_body@2.ops[15]: 'v-load extract%0#0' with 'l-load extract%0#0'
+debug: Inserted test_iteration_for_body@2.ops[22]: 'l-store-copy byte#0 0'
+debug: Replaced test_iteration_for_body@2.ops[24]: 'v-load byte#0' with 'l-load byte#0'
+debug: Inserted test_iteration_for_body@2.ops[39]: 'l-store-copy extract%1#0 0'
+debug: Replaced test_iteration_for_body@2.ops[42]: 'v-load extract%1#0' with 'l-load extract%1#0'
+debug: Inserted test_iteration_for_body@2.ops[56]: 'l-store-copy byte#0 0'
+debug: Replaced test_iteration_for_body@2.ops[58]: 'v-load byte#0' with 'l-load byte#0'
+debug: Inserted test_iteration_for_body@2.ops[2]: 'l-store-copy item_index_internal%0#0 1'
+debug: Replaced test_iteration_for_body@2.ops[6]: 'v-load item_index_internal%0#0' with 'l-load item_index_internal%0#0'
+debug: Inserted test_iteration_for_body@2.ops[16]: 'l-store-copy byte#0 1'
+debug: Replaced test_iteration_for_body@2.ops[23]: 'v-load byte#0' with 'l-load byte#0'
+debug: Inserted test_iteration_for_body@2.ops[51]: 'l-store-copy byte#0 0'
+debug: Replaced test_iteration_for_body@2.ops[58]: 'v-load byte#0' with 'l-load byte#0'
+debug: Inserted test_iteration_for_body@2.ops[5]: 'l-store-copy byte#0 1'
+debug: Replaced test_iteration_for_body@2.ops[16]: 'v-load byte#0' with 'l-load byte#0'
+debug: Inserted test_iteration_for_body@2.ops[61]: 'l-store-copy reinterpret_bytes[1]%1#0 1'
+debug: Replaced test_iteration_for_body@2.ops[74]: 'v-load reinterpret_bytes[1]%1#0' with 'l-load reinterpret_bytes[1]%1#0'
+debug: Inserted test_iteration_for_body@2.ops[26]: 'l-store-copy reinterpret_bytes[1]%0#0 1'
+debug: Replaced test_iteration_for_body@2.ops[45]: 'v-load reinterpret_bytes[1]%0#0' with 'l-load reinterpret_bytes[1]%0#0'
+debug: Inserted test_iteration_for_body@2.ops[29]: 'l-store-copy byte#0 1'
+debug: Replaced test_iteration_for_body@2.ops[53]: 'v-load byte#0' with 'l-load byte#0'
+debug: Inserted test_iteration_for_body@2.ops[12]: 'l-store-copy idx#0 2'
+debug: Replaced test_iteration_for_body@2.ops[42]: 'v-load idx#0' with 'l-load idx#0'
+debug: _puya_lib.bytes_.is_substring f-stack entry: []
+debug: _puya_lib.bytes_.is_substring f-stack on first store: ['start#0']
+debug: test_cases.fixed_bytes_ops.contract.test_sequence_ops f-stack entry: ['reverse_index_internal%1#0']
+debug: test_cases.fixed_bytes_ops.contract.test_sequence_ops f-stack on first store: ['count#0', 'bytes_length%0#0', 'item_index_internal%0#0']
+debug: test_cases.fixed_bytes_ops.contract.test_iteration f-stack entry: []
+debug: test_cases.fixed_bytes_ops.contract.test_iteration f-stack on first store: ['bytes_length%0#0', 'item_index_internal%0#0']
+fixed_bytes_ops/contract.py:8:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program() -> uint64:
+debug: optimizing TEAL subroutine ops _puya_lib.bytes_.is_substring(item: bytes, sequence: bytes) -> uint64:
+fixed_bytes_ops/contract.py:36:2 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.test_binary_ops() -> void:
+fixed_bytes_ops/contract.py:79:2 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.test_augmented_assignment() -> void:
+fixed_bytes_ops/contract.py:98:2 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.test_unary_ops() -> void:
+fixed_bytes_ops/contract.py:118:2 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.test_comparison_ops() -> void:
+fixed_bytes_ops/contract.py:136:2 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.test_sequence_ops() -> void:
+fixed_bytes_ops/contract.py:182:2 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.test_construction() -> void:
+fixed_bytes_ops/contract.py:210:2 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.test_iteration() -> void:
+fixed_bytes_ops/contract.py:32:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program() -> uint64:
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesOps.approval.teal
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesOps.clear.teal
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesOps.approval.bin
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesOps.clear.bin
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesOps.approval.stats.txt
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesOps.clear.stats.txt
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesOps.approval.puya.map
+info: Writing fixed_bytes_ops/out_unoptimized/FixedBytesOps.clear.puya.map

@@ -730,7 +730,7 @@ def test_bytes_ops(harness: _TestHarness) -> None:
 
 
 def test_fixed_bytes_ops(harness: _TestHarness) -> None:
-    harness.deploy(TEST_CASES_DIR / "fixed_bytes_ops")
+    harness.deploy(TEST_CASES_DIR / "fixed_bytes_ops", request=AppCallRequest(increase_budget=2))
 
 
 def test_simplish(harness: _TestHarness) -> None:

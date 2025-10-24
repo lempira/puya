@@ -1,0 +1,13 @@
+{
+  "version": 3,
+  "sources": [
+    "../contract.py"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;AAiKY;;AACZ;AAAA;AAAA;AAAA;;;AACQ;;AAAS;AAAT;AAAA;;;;;;;;;;AACG;;AAAS;AAAT;AAAP;AAGQ;AAAR;;AACJ;;;AAAA;;AAAA;;;;;;;;;AACQ;;AAAS;AAAT;AAAA;;;;;AACG;;AAAS;AAAT;AAAP;AAGO;AAnCD;AAmCC;;;AAAP;AACO;;AApCD;AAoCC;;;AAAA;AAAP;AAGO;AAvCD;AAuCC;;;AAAP;AACO;;AAxCD;AAwCC;;;AAAA;AAAP;;;;AAoCJ;;AAAA;;AAAA;AAAA;;;AAFU;AAEF;;AAAA;AAAA;;;AAAA;AAEO;AAAA;AAAA;AAAA;AAAA;AAEA;AANL;AAMK;;;AAAP;AANE;AAOK;;;AAAP;;;;;;;;AA9LO;AAAP;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "135": {
+      "error": "Length must be {fixedType.length}"
+    }
+  }
+}

@@ -1,3 +1,0 @@
-main test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program:
-    block@0: // L8
-        return 1u

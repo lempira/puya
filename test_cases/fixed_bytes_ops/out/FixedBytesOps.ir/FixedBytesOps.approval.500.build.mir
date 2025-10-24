@@ -1,0 +1,268 @@
+// Op                                                                       Stack (out)
+// test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program() -> uint64:
+subroutine main:
+    main_block@0:
+        // fixed_bytes_ops/contract.py:162
+        // count = UInt64(0)
+        int 0                                                               0
+        v-store count#0
+        int 0                                                               0
+        v-store item_index_internal%0#0
+        b main_for_header@13
+
+    main_for_header@13:
+        // fixed_bytes_ops/contract.py:163
+        // for _byte in val:
+        v-load item_index_internal%0#0                                      item_index_internal%0#0
+        int 4                                                               item_index_internal%0#0,4
+        <                                                                   continue_looping%0#0
+        v-store continue_looping%0#0
+        v-load continue_looping%0#0                                         continue_looping%0#0
+        bz main_after_for@16 ; b main_for_body@14
+
+    main_for_body@14:
+        // fixed_bytes_ops/contract.py:164
+        // count += 1
+        v-load count#0                                                      count#0
+        int 1                                                               count#0,1
+        +                                                                   count#0
+        v-store count#0
+        v-load item_index_internal%0#0                                      item_index_internal%0#0
+        int 1                                                               item_index_internal%0#0,1
+        +                                                                   item_index_internal%0#0
+        v-store item_index_internal%0#0
+        b main_for_header@13
+
+    main_after_for@16:
+        // fixed_bytes_ops/contract.py:165
+        // assert count == 4
+        v-load count#0                                                      count#0
+        int 4                                                               count#0,4
+        ==                                                                  tmp%11#1
+        v-store tmp%11#1
+        v-load tmp%11#1                                                     tmp%11#1
+        assert
+        // fixed_bytes_ops/contract.py:168
+        // count = UInt64(0)
+        int 0                                                               0
+        v-store count#0
+        // fixed_bytes_ops/contract.py:169
+        // for _byte in reversed(val):
+        int 4                                                               4
+        v-store bytes_length%1#0
+        v-load bytes_length%1#0                                             bytes_length%1#0
+        v-store reverse_index_internal%1#1
+        b main_for_header@17
+
+    main_for_header@17:
+        // fixed_bytes_ops/contract.py:169
+        // for _byte in reversed(val):
+        v-load reverse_index_internal%1#1                                   reverse_index_internal%1#1
+        bz main_after_for@20 ; b main_for_body@18
+
+    main_for_body@18:
+        v-load reverse_index_internal%1#1                                   reverse_index_internal%1#1
+        int 1                                                               reverse_index_internal%1#1,1
+        -                                                                   reverse_index_internal%1#1
+        v-store reverse_index_internal%1#1
+        // fixed_bytes_ops/contract.py:170
+        // count += 1
+        v-load count#0                                                      count#0
+        int 1                                                               count#0,1
+        +                                                                   count#0
+        v-store count#0
+        b main_for_header@17
+
+    main_after_for@20:
+        // fixed_bytes_ops/contract.py:171
+        // assert count == 4
+        v-load count#0                                                      count#0
+        int 4                                                               count#0,4
+        ==                                                                  tmp%13#1
+        v-store tmp%13#1
+        v-load tmp%13#1                                                     tmp%13#1
+        assert
+        // fixed_bytes_ops/contract.py:174
+        // assert Bytes.from_hex("CD12") in val
+        byte 0xcd12                                                         0xcd12
+        // fixed_bytes_ops/contract.py:139
+        // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+        byte 0xabcd1234                                                     0xcd12,0xabcd1234
+        // fixed_bytes_ops/contract.py:174
+        // assert Bytes.from_hex("CD12") in val
+        callsub is_substring                                                tmp%14#1
+        v-store tmp%14#1
+        v-load tmp%14#1                                                     tmp%14#1
+        assert
+        // fixed_bytes_ops/contract.py:175
+        // assert Bytes.from_hex("FFFF") not in val
+        byte 0xffff                                                         0xffff
+        // fixed_bytes_ops/contract.py:139
+        // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+        byte 0xabcd1234                                                     0xffff,0xabcd1234
+        // fixed_bytes_ops/contract.py:175
+        // assert Bytes.from_hex("FFFF") not in val
+        callsub is_substring                                                tmp%15#1
+        v-store tmp%15#1
+        v-load tmp%15#1                                                     tmp%15#1
+        !                                                                   tmp%16#1
+        v-store tmp%16#1
+        v-load tmp%16#1                                                     tmp%16#1
+        assert
+        // fixed_bytes_ops/contract.py:178
+        // assert FixedBytes[typing.Literal[2]].from_hex("CD12") in val
+        byte 0xcd12                                                         0xcd12
+        // fixed_bytes_ops/contract.py:139
+        // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+        byte 0xabcd1234                                                     0xcd12,0xabcd1234
+        // fixed_bytes_ops/contract.py:178
+        // assert FixedBytes[typing.Literal[2]].from_hex("CD12") in val
+        callsub is_substring                                                tmp%17#1
+        v-store tmp%17#1
+        v-load tmp%17#1                                                     tmp%17#1
+        assert
+        // fixed_bytes_ops/contract.py:179
+        // assert FixedBytes[typing.Literal[2]].from_hex("FFFF") not in val
+        byte 0xffff                                                         0xffff
+        // fixed_bytes_ops/contract.py:139
+        // val = FixedBytes[typing.Literal[4]].from_hex("ABCD1234")
+        byte 0xabcd1234                                                     0xffff,0xabcd1234
+        // fixed_bytes_ops/contract.py:179
+        // assert FixedBytes[typing.Literal[2]].from_hex("FFFF") not in val
+        callsub is_substring                                                tmp%18#0
+        v-store tmp%18#0
+        v-load tmp%18#0                                                     tmp%18#0
+        !                                                                   tmp%19#0
+        v-store tmp%19#0
+        v-load tmp%19#0                                                     tmp%19#0
+        assert
+        int 0                                                               0
+        v-store item_index_internal%0#0
+        v-load item_index_internal%0#0                                      item_index_internal%0#0
+        v-store idx#0
+        b main_for_header@25
+
+    main_for_header@25:
+        // fixed_bytes_ops/contract.py:215
+        // for idx, byte in uenumerate(val):
+        v-load idx#0                                                        idx#0
+        int 3                                                               idx#0,3
+        <                                                                   continue_looping%0#0
+        v-store continue_looping%0#0
+        v-load continue_looping%0#0                                         continue_looping%0#0
+        bz main_after_for@28 ; b main_for_body@26
+
+    main_for_body@26:
+        // fixed_bytes_ops/contract.py:213
+        // val = FixedBytes[typing.Literal[3]].from_hex("ABCDEF")
+        byte 0xabcdef                                                       0xabcdef
+        // fixed_bytes_ops/contract.py:215
+        // for idx, byte in uenumerate(val):
+        v-load idx#0                                                        0xabcdef,idx#0
+        int 1                                                               0xabcdef,idx#0,1
+        extract3                                                            byte#0
+        v-store byte#0
+        // fixed_bytes_ops/contract.py:217
+        // assert FixedBytes[typing.Literal[1]](byte) == val[idx]
+        v-load byte#0                                                       byte#0
+        len                                                                 tmp%1#6
+        v-store tmp%1#6
+        v-load tmp%1#6                                                      tmp%1#6
+        int 1                                                               tmp%1#6,1
+        ==                                                                  tmp%2#6
+        v-store tmp%2#6
+        v-load tmp%2#6                                                      tmp%2#6
+        assert // Length must be {fixedType.length}
+        // fixed_bytes_ops/contract.py:219
+        // assert byte in val
+        v-load byte#0                                                       byte#0
+        // fixed_bytes_ops/contract.py:213
+        // val = FixedBytes[typing.Literal[3]].from_hex("ABCDEF")
+        byte 0xabcdef                                                       byte#0,0xabcdef
+        // fixed_bytes_ops/contract.py:219
+        // assert byte in val
+        callsub is_substring                                                tmp%4#6
+        v-store tmp%4#6
+        v-load tmp%4#6                                                      tmp%4#6
+        assert
+        // fixed_bytes_ops/contract.py:220
+        // assert FixedBytes[typing.Literal[1]](byte) in val
+        v-load byte#0                                                       byte#0
+        // fixed_bytes_ops/contract.py:213
+        // val = FixedBytes[typing.Literal[3]].from_hex("ABCDEF")
+        byte 0xabcdef                                                       byte#0,0xabcdef
+        // fixed_bytes_ops/contract.py:220
+        // assert FixedBytes[typing.Literal[1]](byte) in val
+        callsub is_substring                                                tmp%7#3
+        v-store tmp%7#3
+        v-load tmp%7#3                                                      tmp%7#3
+        assert
+        v-load idx#0                                                        idx#0
+        int 1                                                               idx#0,1
+        +                                                                   item_index_internal%0#0
+        v-store item_index_internal%0#0
+        v-load item_index_internal%0#0                                      item_index_internal%0#0
+        v-store idx#0
+        b main_for_header@25
+
+    main_after_for@28:
+        // fixed_bytes_ops/contract.py:30
+        // return True
+        int 1                                                               1
+        return
+
+
+// _puya_lib.bytes_.is_substring(item: bytes, sequence: bytes) -> uint64:
+subroutine is_substring:
+    is_substring_block@0:                                                   (𝕡) item#0,sequence#0 |
+        int 0                                                               (𝕡) item#0,sequence#0 | 0
+        v-store start#0                                                     (𝕡) item#0,sequence#0 |
+        b is_substring_while_top@1                                          (𝕡) item#0,sequence#0 |
+
+    is_substring_while_top@1:                                               (𝕡) item#0,sequence#0 |
+        p-load item#0                                                       (𝕡) item#0,sequence#0 | item#0 (copy)
+        len                                                                 (𝕡) item#0,sequence#0 | tmp%0#0
+        v-store tmp%0#0                                                     (𝕡) item#0,sequence#0 |
+        v-load start#0                                                      (𝕡) item#0,sequence#0 | start#0
+        v-load tmp%0#0                                                      (𝕡) item#0,sequence#0 | start#0,tmp%0#0
+        +                                                                   (𝕡) item#0,sequence#0 | tmp%1#0
+        v-store tmp%1#0                                                     (𝕡) item#0,sequence#0 |
+        p-load sequence#0                                                   (𝕡) item#0,sequence#0 | sequence#0 (copy)
+        len                                                                 (𝕡) item#0,sequence#0 | tmp%2#0
+        v-store tmp%2#0                                                     (𝕡) item#0,sequence#0 |
+        v-load tmp%1#0                                                      (𝕡) item#0,sequence#0 | tmp%1#0
+        v-load tmp%2#0                                                      (𝕡) item#0,sequence#0 | tmp%1#0,tmp%2#0
+        <=                                                                  (𝕡) item#0,sequence#0 | tmp%3#0
+        v-store tmp%3#0                                                     (𝕡) item#0,sequence#0 |
+        v-load tmp%3#0                                                      (𝕡) item#0,sequence#0 | tmp%3#0
+        bz is_substring_after_while@5 ; b is_substring_while_body@2         (𝕡) item#0,sequence#0 |
+
+    is_substring_while_body@2:                                              (𝕡) item#0,sequence#0 |
+        p-load sequence#0                                                   (𝕡) item#0,sequence#0 | sequence#0 (copy)
+        v-load start#0                                                      (𝕡) item#0,sequence#0 | sequence#0 (copy),start#0
+        v-load tmp%1#0                                                      (𝕡) item#0,sequence#0 | sequence#0 (copy),start#0,tmp%1#0
+        substring3                                                          (𝕡) item#0,sequence#0 | tmp%6#0
+        v-store tmp%6#0                                                     (𝕡) item#0,sequence#0 |
+        p-load item#0                                                       (𝕡) item#0,sequence#0 | item#0 (copy)
+        v-load tmp%6#0                                                      (𝕡) item#0,sequence#0 | item#0 (copy),tmp%6#0
+        ==                                                                  (𝕡) item#0,sequence#0 | tmp%7#0
+        v-store tmp%7#0                                                     (𝕡) item#0,sequence#0 |
+        v-load tmp%7#0                                                      (𝕡) item#0,sequence#0 | tmp%7#0
+        bz is_substring_after_if_else@4 ; b is_substring_if_body@3          (𝕡) item#0,sequence#0 |
+
+    is_substring_if_body@3:                                                 (𝕡) item#0,sequence#0 |
+        int 1                                                               (𝕡) item#0,sequence#0 | 1
+        retsub                                                              1
+
+    is_substring_after_if_else@4:                                           (𝕡) item#0,sequence#0 |
+        v-load start#0                                                      (𝕡) item#0,sequence#0 | start#0
+        int 1                                                               (𝕡) item#0,sequence#0 | start#0,1
+        +                                                                   (𝕡) item#0,sequence#0 | start#0
+        v-store start#0                                                     (𝕡) item#0,sequence#0 |
+        b is_substring_while_top@1                                          (𝕡) item#0,sequence#0 |
+
+    is_substring_after_while@5:                                             (𝕡) item#0,sequence#0 |
+        int 0                                                               (𝕡) item#0,sequence#0 | 0
+        retsub                                                              0
+
+

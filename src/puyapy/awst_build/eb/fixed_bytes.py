@@ -2,7 +2,8 @@ import base64
 import typing
 from collections.abc import Sequence
 
-from puya import log, utils
+from puya import algo_constants, log, utils
+from puya.awst import wtypes
 from puya.awst.nodes import (
     BytesAugmentedAssignment,
     BytesBinaryOperation,
@@ -41,7 +42,7 @@ from puyapy.awst_build.eb._utils import (
     resolve_negative_literal_index,
 )
 from puyapy.awst_build.eb.bool import BoolExpressionBuilder
-from puyapy.awst_build.eb.bytes import BytesExpressionBuilder
+from puyapy.awst_build.eb.bytes import BytesExpressionBuilder, BytesTypeBuilder
 from puyapy.awst_build.eb.factories import builder_for_instance
 from puyapy.awst_build.eb.interface import (
     BuilderBinaryOp,
@@ -241,10 +242,6 @@ class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.F
 
         super().__init__(pytype, expr)
 
-    @typing.override
-    def to_bytes(self, location: SourceLocation) -> Expression:
-        return self.resolve()
-
     def length(self, location: SourceLocation) -> InstanceBuilder:
         len_call = intrinsic_factory.bytes_len(expr=self.resolve(), loc=location)
         return UInt64ExpressionBuilder(len_call)
@@ -265,7 +262,7 @@ class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.F
         expr = IndexExpression(
             base=self.resolve(),
             index=index.resolve(),
-            wtype=self.pytype.wtype,
+            wtype=wtypes.bytes_wtype,
             source_location=location,
         )
         # Indexing returns a single byte as Bytes type
@@ -286,7 +283,7 @@ class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.F
             base=self.resolve(),
             begin_index=_eval_slice_component(begin_index),
             end_index=_eval_slice_component(end_index),
-            wtype=self.pytype.wtype,
+            wtype=wtypes.bytes_wtype,
             source_location=location,
         )
         # Slicing returns Bytes type (not FixedBytes since length may change)
@@ -321,9 +318,21 @@ class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.F
 
     @typing.override
     def contains(self, item: InstanceBuilder, location: SourceLocation) -> InstanceBuilder:
-        item_expr = expect.argument_of_type_else_dummy(
-            item, pytypes.BytesType, resolve_literal=True
-        ).resolve()
+        # Accept either BytesType or FixedBytesType
+        if isinstance(item.pytype, pytypes.FixedBytesType):
+            item = item.resolve_literal(
+                converter=FixedBytesTypeBuilder(item.pytype, item.source_location)
+            )
+            if not isinstance(item, FixedBytesExpressionBuilder):
+                raise InternalError(
+                    "Expected FixedBytesExpressionBuilder after literal conversion",
+                    item.source_location,
+                )
+            item_expr = item.bytes(location).resolve()
+        else:
+            item_expr = expect.argument_of_type_else_dummy(
+                item, pytypes.BytesType, resolve_literal=True
+            ).resolve()
         is_substring_expr = PuyaLibCall(
             func=PuyaLibFunction.is_substring,
             args=[CallArg(value=item_expr, name=None), CallArg(value=self.resolve(), name=None)],
@@ -340,11 +349,17 @@ class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.F
             other = other.resolve_literal(
                 converter=FixedBytesTypeBuilder(other.pytype, other.source_location)
             )
+            if not isinstance(other, FixedBytesExpressionBuilder):
+                raise InternalError(
+                    "Expected FixedBytesExpressionBuilder after literal conversion",
+                    other.source_location,
+                )
+            other = other.bytes(location)
         else:
-            from puyapy.awst_build.eb.bytes import BytesTypeBuilder
-
             other = other.resolve_literal(converter=BytesTypeBuilder(other.source_location))
-        return compare_bytes(self=self, op=op, other=other, source_location=location)
+        return compare_bytes(
+            self=self.bytes(location), op=op, other=other, source_location=location
+        )
 
     @typing.override
     def binary_op(
@@ -365,8 +380,6 @@ class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.F
                 converter=FixedBytesTypeBuilder(other.pytype, other.source_location)
             )
         else:
-            from puyapy.awst_build.eb.bytes import BytesTypeBuilder
-
             other = other.resolve_literal(converter=BytesTypeBuilder(other.source_location))
 
         if not (

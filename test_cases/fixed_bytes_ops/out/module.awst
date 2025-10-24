@@ -1,16 +1,22 @@
-contract FixedBytesBinaryOps
+contract FixedBytesOps
 {
   method_resolution_order: (
     algopy._contract.Contract,
   )
   
-  subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program(): bool
+  subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program(): bool
   {
-    test_cases.fixed_bytes_ops.contract.do_some_ops(left=hex<"FF">, right=hex<"0F">, concat=hex<"FF0F">, bitwise_or=hex<"FF">, bitwise_xor=hex<"F0">, bitwise_and=hex<"0F">)
+    test_cases.fixed_bytes_ops.contract.test_binary_ops()
+    test_cases.fixed_bytes_ops.contract.test_augmented_assignment()
+    test_cases.fixed_bytes_ops.contract.test_unary_ops()
+    test_cases.fixed_bytes_ops.contract.test_comparison_ops()
+    test_cases.fixed_bytes_ops.contract.test_sequence_ops()
+    test_cases.fixed_bytes_ops.contract.test_construction()
+    test_cases.fixed_bytes_ops.contract.test_iteration()
     return true
   }
   
-  subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program(): bool
+  subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program(): bool
   {
     return true
   }
@@ -20,14 +26,123 @@ contract FixedBytesBinaryOps
   }
 }
 
-subroutine do_some_ops(left: bytes[1], right: bytes[1], concat: bytes, bitwise_or: bytes[1], bitwise_xor: bytes[1], bitwise_and: bytes[1]): void
+subroutine test_binary_ops(): void
 {
-  concat_result: bytes = left + right
-  assert(concat_result == concat)
+  left: bytes[1] = hex<"FF">
+  right: bytes[1] = hex<"0F">
   result: bytes[1] = left | right
-  assert(result == bitwise_or)
+  assert(reinterpret_cast<bytes>(result) == reinterpret_cast<bytes>(hex<"FF">))
+  result: bytes[1] = right | left
+  assert(reinterpret_cast<bytes>(result) == reinterpret_cast<bytes>(hex<"FF">))
   result: bytes[1] = left ^ right
-  assert(result == bitwise_xor)
+  assert(reinterpret_cast<bytes>(result) == reinterpret_cast<bytes>(hex<"F0">))
+  result: bytes[1] = right ^ left
+  assert(reinterpret_cast<bytes>(result) == reinterpret_cast<bytes>(hex<"F0">))
   result: bytes[1] = left & right
-  assert(result == bitwise_and)
+  assert(reinterpret_cast<bytes>(result) == reinterpret_cast<bytes>(hex<"0F">))
+  result: bytes[1] = right & left
+  assert(reinterpret_cast<bytes>(result) == reinterpret_cast<bytes>(hex<"0F">))
+  concat_result: bytes = left + right
+  assert(concat_result == hex<"FF0F">)
+  concat_result: bytes = right + left
+  assert(concat_result == hex<"0FFF">)
+  mixed_result: bytes = left | hex<"0F">
+  assert(mixed_result == hex<"FF">)
+}
+
+subroutine test_augmented_assignment(): void
+{
+  val1: bytes[1] = hex<"F0">
+  val1 |= hex<"0F">
+  assert(reinterpret_cast<bytes>(val1) == hex<"FF">)
+  val2: bytes[1] = hex<"FF">
+  val2 &= hex<"0F">
+  assert(reinterpret_cast<bytes>(val2) == hex<"0F">)
+  val3: bytes[1] = hex<"FF">
+  val3 ^= hex<"0F">
+  assert(reinterpret_cast<bytes>(val3) == hex<"F0">)
+}
+
+subroutine test_unary_ops(): void
+{
+  val: bytes[1] = hex<"FF">
+  inverted: bytes[1] = b~(val)
+  assert(reinterpret_cast<bytes>(inverted) == reinterpret_cast<bytes>(hex<"00">))
+  val2: bytes[1] = hex<"0F">
+  inverted2: bytes[1] = b~(val2)
+  assert(reinterpret_cast<bytes>(inverted2) == reinterpret_cast<bytes>(hex<"F0">))
+  if (len(val) != 0u) {
+  } else {
+    assert(false, comment="Non-zero FixedBytes should be truthy")
+  }
+}
+
+subroutine test_comparison_ops(): void
+{
+  val1: bytes[2] = hex<"ABCD">
+  val2: bytes[2] = hex<"ABCD">
+  val3: bytes[2] = hex<"1234">
+  assert(reinterpret_cast<bytes>(val1) == reinterpret_cast<bytes>(val2))
+  assert(reinterpret_cast<bytes>(val1) == hex<"ABCD">)
+  assert(reinterpret_cast<bytes>(val1) == hex<"ABCD">)
+  assert(reinterpret_cast<bytes>(val1) != reinterpret_cast<bytes>(val3))
+  assert(reinterpret_cast<bytes>(val1) != hex<"1234">)
+  assert(reinterpret_cast<bytes>(val1) != hex<"1234">)
+}
+
+subroutine test_sequence_ops(): void
+{
+  val: bytes[4] = hex<"ABCD1234">
+  assert(len(val) == 4u)
+  first_byte: bytes = val[0u]
+  assert(first_byte == hex<"AB">)
+  last_byte: bytes = val[3u]
+  assert(last_byte == hex<"34">)
+  slice_result: bytes = val[1:3]
+  assert(slice_result == hex<"CD12">)
+  slice_result: bytes = val[:2]
+  assert(slice_result == hex<"ABCD">)
+  slice_result: bytes = val[2:]
+  assert(slice_result == hex<"1234">)
+  count: uint64 = 0u
+  for _byte in val {
+    count += 1u
+  }
+  assert(count == 4u)
+  count: uint64 = 0u
+  for _byte in reversed(val) {
+    count += 1u
+  }
+  assert(count == 4u)
+  assert(_puya_lib.bytes_.is_substring(hex<"CD12">, val))
+  assert(!(_puya_lib.bytes_.is_substring(hex<"FFFF">, val)))
+  assert(_puya_lib.bytes_.is_substring(reinterpret_cast<bytes>(hex<"CD12">), val))
+  assert(!(_puya_lib.bytes_.is_substring(reinterpret_cast<bytes>(hex<"FFFF">), val)))
+}
+
+subroutine test_construction(): void
+{
+  hex_val: bytes[2] = hex<"ABCD">
+  assert(reinterpret_cast<bytes>(hex_val) == hex<"ABCD">)
+  base64_val: bytes[2] = b64<"q80=">
+  assert(reinterpret_cast<bytes>(base64_val) == hex<"ABCD">)
+  base32_val: bytes[2] = b32<"VPGQ====">
+  assert(reinterpret_cast<bytes>(base32_val) == hex<"ABCD">)
+  direct_val: bytes[2] = checked_maybe((reinterpret_cast<bytes[2]>(hex<"ABCD">), len(hex<"ABCD">) == 2u))
+  assert(reinterpret_cast<bytes>(direct_val) == hex<"ABCD">)
+  bytes_val: bytes = reinterpret_cast<bytes>(hex_val)
+  assert(bytes_val == hex<"ABCD">)
+  from_bytes_val: bytes[2] = reinterpret_cast<bytes[2]>(hex<"ABCD">)
+  assert(reinterpret_cast<bytes>(from_bytes_val) == hex<"ABCD">)
+}
+
+subroutine test_iteration(): void
+{
+  val: bytes[3] = hex<"ABCDEF">
+  for (idx, byte) in enumerate(val) {
+    assert(byte == val[idx])
+    assert(reinterpret_cast<bytes>(checked_maybe((reinterpret_cast<bytes[1]>(byte), len(byte) == 1u))) == val[idx])
+    assert(_puya_lib.bytes_.is_substring(byte, val))
+    assert(_puya_lib.bytes_.is_substring(reinterpret_cast<bytes>(checked_maybe((reinterpret_cast<bytes[1]>(byte), len(byte) == 1u))), val))
+  }
 }

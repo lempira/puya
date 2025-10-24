@@ -13,7 +13,7 @@ from algosdk.atomic_transaction_composer import AtomicTransactionComposer, Trans
 from algosdk.v2client.algod import AlgodClient
 
 from puya import log
-from tests import TEST_CASES_DIR
+from tests import EXAMPLES_DIR, TEST_CASES_DIR
 from tests.utils import PuyaTestCase
 
 
@@ -28,7 +28,7 @@ def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
                     PuyaTestCase(item),
                     marks=[pytest.mark.slow] if item.name == "stress_tests" else [],
                 )
-                for root in (TEST_CASES_DIR,)
+                for root in (EXAMPLES_DIR, TEST_CASES_DIR)
                 for item in root.iterdir()
                 if item.is_dir() and not item.name.startswith((".", "_"))
             ]

@@ -1,0 +1,83 @@
+main test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program:
+    block@0: // L8
+        let count#0: uint64 = 0u
+        let item_index_internal%0#0: uint64 = 0u
+        goto block@13
+    block@13: // for_header_L163
+        let item_index_internal%0#1: uint64 = φ(item_index_internal%0#0 <- block@0, item_index_internal%0#2 <- block@14)
+        let count#1: uint64 = φ(count#0 <- block@0, count#2 <- block@14)
+        let continue_looping%0#0: bool = (< item_index_internal%0#1 4u)
+        goto continue_looping%0#0 ? block@14 : block@16
+    block@14: // for_body_L164
+        let count#2: uint64 = (+ count#1 1u)
+        let item_index_internal%0#2: uint64 = (+ item_index_internal%0#1 1u)
+        goto block@13
+    block@16: // after_for_L163
+        let tmp%11#1: bool = (== count#1 4u)
+        (assert tmp%11#1)
+        let count#3: uint64 = 0u
+        let bytes_length%1#0: uint64 = 4u
+        goto block@17
+    block@17: // for_header_L169
+        let reverse_index_internal%1#1: uint64 = φ(bytes_length%1#0 <- block@16, reverse_index_internal%1#2 <- block@18)
+        let count#4: uint64 = φ(count#3 <- block@16, count#5 <- block@18)
+        goto reverse_index_internal%1#1 ? block@18 : block@20
+    block@18: // for_body_L170
+        let reverse_index_internal%1#2: uint64 = (- reverse_index_internal%1#1 1u)
+        let count#5: uint64 = (+ count#4 1u)
+        goto block@17
+    block@20: // after_for_L169
+        let tmp%13#1: bool = (== count#4 4u)
+        (assert tmp%13#1)
+        let tmp%14#1: bool = _puya_lib.bytes_.is_substring(0xcd12, 0xabcd1234)
+        (assert tmp%14#1)
+        let tmp%15#1: bool = _puya_lib.bytes_.is_substring(0xffff, 0xabcd1234)
+        let tmp%16#1: bool = (! tmp%15#1)
+        (assert tmp%16#1)
+        let tmp%17#1: bool = _puya_lib.bytes_.is_substring(0xcd12, 0xabcd1234)
+        (assert tmp%17#1)
+        let tmp%18#0: bool = _puya_lib.bytes_.is_substring(0xffff, 0xabcd1234)
+        let tmp%19#0: bool = (! tmp%18#0)
+        (assert tmp%19#0)
+        let item_index_internal%0#3: uint64 = 0u
+        goto block@25
+    block@25: // for_header_L215
+        let idx#0: uint64 = φ(item_index_internal%0#3 <- block@20, item_index_internal%0#5 <- block@26)
+        let continue_looping%0#1: bool = (< idx#0 3u)
+        goto continue_looping%0#1 ? block@26 : block@28
+    block@26: // for_body_L216
+        let byte#0: bytes = (extract3 0xabcdef idx#0 1u)
+        let tmp%1#6: uint64 = (len byte#0)
+        let tmp%2#6: bool = (== tmp%1#6 1u)
+        (assert tmp%2#6) // Length must be {fixedType.length}
+        let tmp%4#6: bool = _puya_lib.bytes_.is_substring(byte#0, 0xabcdef)
+        (assert tmp%4#6)
+        let tmp%7#3: bool = _puya_lib.bytes_.is_substring(byte#0, 0xabcdef)
+        (assert tmp%7#3)
+        let item_index_internal%0#5: uint64 = (+ idx#0 1u)
+        goto block@25
+    block@28: // after_for_L215
+        return 1u
+
+subroutine _puya_lib.bytes_.is_substring(item: bytes, sequence: bytes) -> bool:
+    block@0: // L5
+        let start#0: uint64 = 0u
+        goto block@1
+    block@1: // while_top_L13
+        let start#1: uint64 = φ(start#0 <- block@0, start#2 <- block@4)
+        let tmp%0#0: uint64 = (len item#0)
+        let tmp%1#0: uint64 = (+ start#1 tmp%0#0)
+        let tmp%2#0: uint64 = (len sequence#0)
+        let tmp%3#0: bool = (<= tmp%1#0 tmp%2#0)
+        goto tmp%3#0 ? block@2 : block@5
+    block@2: // while_body_L14
+        let tmp%6#0: bytes = (substring3 sequence#0 start#1 tmp%1#0)
+        let tmp%7#0: bool = (== item#0 tmp%6#0)
+        goto tmp%7#0 ? block@3 : block@4
+    block@3: // if_body_L15
+        return 1u
+    block@4: // after_if_else_L14
+        let start#2: uint64 = (+ start#1 1u)
+        goto block@1
+    block@5: // after_while_L13
+        return 0u

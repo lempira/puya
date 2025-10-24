@@ -396,19 +396,135 @@ debug: Added array_head_and_tail#0 to Phi node: let array_head_and_tail#1: bytes
 debug: Added array_head_and_tail#2 to Phi node: let array_head_and_tail#1: bytes = φ(array_head_and_tail#0 <- block@0, array_head_and_tail#2 <- block@3) in block@3
 debug: Sealing block@4
 debug: Terminated block@4
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.do_some_ops
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_binary_ops
 debug: Sealing block@0
 debug: Terminated block@0
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_augmented_assignment
 debug: Sealing block@0
 debug: Terminated block@0
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_unary_ops
+debug: Sealing block@0
+debug: Terminated block@0
+debug: Sealing block@1
+debug: Terminated block@1
+debug: Sealing block@2
+debug: Terminated block@2
+debug: Sealing block@3
+debug: Terminated block@3
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_comparison_ops
+debug: Sealing block@0
+debug: Terminated block@0
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_sequence_ops
+debug: Sealing block@0
+debug: Terminated block@0
+debug: Looking for 'item_index_internal%0' in an unsealed block creating an incomplete Phi: block@1
+debug: Created Phi assignment: let item_index_internal%0#1: uint64 = undefined while trying to resolve 'item_index_internal%0' in block@1
+debug: Terminated block@1
+debug: Sealing block@2
+debug: Looking for 'count' in an unsealed block creating an incomplete Phi: block@1
+debug: Created Phi assignment: let count#1: uint64 = undefined while trying to resolve 'count' in block@1
+debug: Terminated block@2
+debug: Sealing block@3
+debug: Terminated block@3
+debug: Sealing block@1
+debug: Added item_index_internal%0#0 to Phi node: let item_index_internal%0#1: uint64 = φ(item_index_internal%0#0 <- block@0) in block@0
+debug: Added item_index_internal%0#2 to Phi node: let item_index_internal%0#1: uint64 = φ(item_index_internal%0#0 <- block@0, item_index_internal%0#2 <- block@3) in block@3
+debug: Added count#0 to Phi node: let count#1: uint64 = φ(count#0 <- block@0) in block@0
+debug: Added count#2 to Phi node: let count#1: uint64 = φ(count#0 <- block@0, count#2 <- block@3) in block@3
+debug: Sealing block@4
+debug: Created Phi assignment: let val#1: bytes[4] = undefined while trying to resolve 'val' in block@1
+debug: Added val#0 to Phi node: let val#1: bytes[4] = φ(val#0 <- block@0) in block@0
+debug: Added val#1 to Phi node: let val#1: bytes[4] = φ(val#0 <- block@0, val#1 <- block@3) in block@3
+debug: Replacing trivial Phi node: let val#1: bytes[4] = φ(val#0 <- block@0, val#1 <- block@3) (val#1) with val#0
+debug: Deleting Phi assignment: let val#1: bytes[4] = φ(val#0 <- block@0, val#1 <- block@3)
+debug: Replaced trivial Phi node: let val#1: bytes[4] = φ(val#0 <- block@0, val#1 <- block@3) (val#1) with val#0 in current definition for 3 blocks
+debug: Terminated block@4
+debug: Looking for 'item_index_internal%1' in an unsealed block creating an incomplete Phi: block@5
+debug: Created Phi assignment: let item_index_internal%1#1: uint64 = undefined while trying to resolve 'item_index_internal%1' in block@5
+debug: Looking for 'reverse_index_internal%1' in an unsealed block creating an incomplete Phi: block@5
+debug: Created Phi assignment: let reverse_index_internal%1#1: uint64 = undefined while trying to resolve 'reverse_index_internal%1' in block@5
+debug: Terminated block@5
+debug: Sealing block@6
+debug: Looking for 'count' in an unsealed block creating an incomplete Phi: block@5
+debug: Created Phi assignment: let count#4: uint64 = undefined while trying to resolve 'count' in block@5
+debug: Terminated block@6
+debug: Sealing block@7
+debug: Terminated block@7
+debug: Sealing block@5
+debug: Added item_index_internal%1#0 to Phi node: let item_index_internal%1#1: uint64 = φ(item_index_internal%1#0 <- block@4) in block@4
+debug: Added item_index_internal%1#1 to Phi node: let item_index_internal%1#1: uint64 = φ(item_index_internal%1#0 <- block@4, item_index_internal%1#1 <- block@7) in block@7
+debug: Replacing trivial Phi node: let item_index_internal%1#1: uint64 = φ(item_index_internal%1#0 <- block@4, item_index_internal%1#1 <- block@7) (item_index_internal%1#1) with item_index_internal%1#0
+debug: Deleting Phi assignment: let item_index_internal%1#1: uint64 = φ(item_index_internal%1#0 <- block@4, item_index_internal%1#1 <- block@7)
+debug: Replaced trivial Phi node: let item_index_internal%1#1: uint64 = φ(item_index_internal%1#0 <- block@4, item_index_internal%1#1 <- block@7) (item_index_internal%1#1) with item_index_internal%1#0 in current definition for 3 blocks
+debug: Added reverse_index_internal%1#0 to Phi node: let reverse_index_internal%1#1: uint64 = φ(reverse_index_internal%1#0 <- block@4) in block@4
+debug: Added reverse_index_internal%1#2 to Phi node: let reverse_index_internal%1#1: uint64 = φ(reverse_index_internal%1#0 <- block@4, reverse_index_internal%1#2 <- block@7) in block@7
+debug: Added count#3 to Phi node: let count#4: uint64 = φ(count#3 <- block@4) in block@4
+debug: Added count#5 to Phi node: let count#4: uint64 = φ(count#3 <- block@4, count#5 <- block@7) in block@7
+debug: Sealing block@8
+debug: Created Phi assignment: let val#2: bytes[4] = undefined while trying to resolve 'val' in block@5
+debug: Added val#0 to Phi node: let val#2: bytes[4] = φ(val#0 <- block@4) in block@4
+debug: Added val#2 to Phi node: let val#2: bytes[4] = φ(val#0 <- block@4, val#2 <- block@7) in block@7
+debug: Replacing trivial Phi node: let val#2: bytes[4] = φ(val#0 <- block@4, val#2 <- block@7) (val#2) with val#0
+debug: Deleting Phi assignment: let val#2: bytes[4] = φ(val#0 <- block@4, val#2 <- block@7)
+debug: Replaced trivial Phi node: let val#2: bytes[4] = φ(val#0 <- block@4, val#2 <- block@7) (val#2) with val#0 in current definition for 3 blocks
+debug: Terminated block@8
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_construction
+debug: Sealing block@0
+fixed_bytes_ops/contract.py:198:48 debug: encountered already materialized expression (hex<"ABCD">), reusing result: 0xabcd
+debug: Terminated block@0
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.test_iteration
+debug: Sealing block@0
+debug: Terminated block@0
+debug: Looking for 'item_index_internal%0' in an unsealed block creating an incomplete Phi: block@1
+debug: Created Phi assignment: let item_index_internal%0#1: uint64 = undefined while trying to resolve 'item_index_internal%0' in block@1
+debug: Terminated block@1
+debug: Sealing block@2
+debug: Looking for 'val' in an unsealed block creating an incomplete Phi: block@1
+debug: Created Phi assignment: let val#1: bytes[3] = undefined while trying to resolve 'val' in block@1
+fixed_bytes_ops/contract.py:217:46 debug: encountered already materialized expression (byte), reusing result: byte#0
+fixed_bytes_ops/contract.py:220:46 debug: encountered already materialized expression (byte), reusing result: byte#0
+debug: Terminated block@2
+debug: Sealing block@3
+debug: Terminated block@3
+debug: Sealing block@1
+debug: Added item_index_internal%0#0 to Phi node: let item_index_internal%0#1: uint64 = φ(item_index_internal%0#0 <- block@0) in block@0
+debug: Added item_index_internal%0#2 to Phi node: let item_index_internal%0#1: uint64 = φ(item_index_internal%0#0 <- block@0, item_index_internal%0#2 <- block@3) in block@3
+debug: Added val#0 to Phi node: let val#1: bytes[3] = φ(val#0 <- block@0) in block@0
+debug: Added val#1 to Phi node: let val#1: bytes[3] = φ(val#0 <- block@0, val#1 <- block@3) in block@3
+debug: Replacing trivial Phi node: let val#1: bytes[3] = φ(val#0 <- block@0, val#1 <- block@3) (val#1) with val#0
+debug: Deleting Phi assignment: let val#1: bytes[3] = φ(val#0 <- block@0, val#1 <- block@3)
+debug: Replaced trivial Phi node: let val#1: bytes[3] = φ(val#0 <- block@0, val#1 <- block@3) (val#1) with val#0 in current definition for 3 blocks
+debug: Sealing block@4
+debug: Terminated block@4
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: Sealing block@0
+debug: Terminated block@0
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
 debug: Sealing block@0
 debug: Terminated block@0
 debug: Building IR for function algopy._contract.Contract.__init__
 debug: Sealing block@0
 debug: Terminated block@0
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: Sealing block@0
+debug: Terminated block@0
+debug: removing unused subroutine _puya_lib.util.ensure_budget
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_bit
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_fixed_size
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_byte_length_head
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_dynamic_element
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_concat_bits
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_concat_byte_length_head
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_concat_dynamic_element
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_replace_byte_length_head
+debug: removing unused subroutine _puya_lib.arc4.dynamic_array_replace_dynamic_element
+debug: removing unused subroutine _puya_lib.arc4.static_array_replace_dynamic_element
+debug: removing unused subroutine _puya_lib.arc4.static_array_replace_byte_length_head
+debug: removing unused subroutine _puya_lib.arc4.recalculate_head_for_elements_with_byte_length_head
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
+debug: removing unused subroutine algopy._contract.Contract.__init__
+debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
 debug: Sealing block@0
 debug: Terminated block@0
 debug: removing unused subroutine _puya_lib.util.ensure_budget
@@ -425,94 +541,261 @@ debug: removing unused subroutine _puya_lib.arc4.dynamic_array_replace_dynamic_e
 debug: removing unused subroutine _puya_lib.arc4.static_array_replace_dynamic_element
 debug: removing unused subroutine _puya_lib.arc4.static_array_replace_byte_length_head
 debug: removing unused subroutine _puya_lib.arc4.recalculate_head_for_elements_with_byte_length_head
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_binary_ops
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_augmented_assignment
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_unary_ops
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_comparison_ops
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_sequence_ops
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_construction
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_iteration
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
 debug: removing unused subroutine algopy._contract.Contract.__init__
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
-debug: Sealing block@0
-debug: Terminated block@0
-debug: removing unused subroutine _puya_lib.util.ensure_budget
-debug: removing unused subroutine _puya_lib.bytes_.is_substring
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_bit
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_fixed_size
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_byte_length_head
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_pop_dynamic_element
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_concat_bits
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_concat_byte_length_head
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_concat_dynamic_element
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_replace_byte_length_head
-debug: removing unused subroutine _puya_lib.arc4.dynamic_array_replace_dynamic_element
-debug: removing unused subroutine _puya_lib.arc4.static_array_replace_dynamic_element
-debug: removing unused subroutine _puya_lib.arc4.static_array_replace_byte_length_head
-debug: removing unused subroutine _puya_lib.arc4.recalculate_head_for_elements_with_byte_length_head
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.do_some_ops
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
-debug: removing unused subroutine algopy._contract.Contract.__init__
-debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 2
+debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.FixedBytesOps at level 2
 debug: Begin optimization pass 1/100
-debug: marking single-use function test_cases.fixed_bytes_ops.contract.do_some_ops for inlining
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: marking single-use function test_cases.fixed_bytes_ops.contract.test_binary_ops for inlining
+debug: marking single-use function test_cases.fixed_bytes_ops.contract.test_augmented_assignment for inlining
+debug: marking single-use function test_cases.fixed_bytes_ops.contract.test_unary_ops for inlining
+debug: marking single-use function test_cases.fixed_bytes_ops.contract.test_comparison_ops for inlining
+debug: marking single-use function test_cases.fixed_bytes_ops.contract.test_sequence_ops for inlining
+debug: marking single-use function test_cases.fixed_bytes_ops.contract.test_construction for inlining
+debug: marking single-use function test_cases.fixed_bytes_ops.contract.test_iteration for inlining
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
 debug: Optimizer: Perform Subroutine Inlining
-fixed_bytes_ops/contract.py:9:9 debug: inlining call to test_cases.fixed_bytes_ops.contract.do_some_ops in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+fixed_bytes_ops/contract.py:10:9 debug: inlining call to test_cases.fixed_bytes_ops.contract.test_binary_ops in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+fixed_bytes_ops/contract.py:13:9 debug: inlining call to test_cases.fixed_bytes_ops.contract.test_augmented_assignment in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+fixed_bytes_ops/contract.py:16:9 debug: inlining call to test_cases.fixed_bytes_ops.contract.test_unary_ops in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+fixed_bytes_ops/contract.py:19:9 debug: inlining call to test_cases.fixed_bytes_ops.contract.test_comparison_ops in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+fixed_bytes_ops/contract.py:22:9 debug: inlining call to test_cases.fixed_bytes_ops.contract.test_sequence_ops in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+fixed_bytes_ops/contract.py:25:9 debug: inlining call to test_cases.fixed_bytes_ops.contract.test_construction in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+fixed_bytes_ops/contract.py:28:9 debug: inlining call to test_cases.fixed_bytes_ops.contract.test_iteration in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
 debug: Optimizer: Copy Propagation
-debug: Found equivalence set: tmp%0#0, concat_result#0
-debug: selected concat_result#0 from equivalence set
-debug: Found equivalence set: tmp%2#0, result#0
+debug: Found equivalence set: tmp%0#0, result#0
 debug: selected result#0 from equivalence set
-debug: Found equivalence set: tmp%4#0, result#1
+debug: Found equivalence set: tmp%2#0, result#1
 debug: selected result#1 from equivalence set
-debug: Found equivalence set: tmp%6#0, result#2
+debug: Found equivalence set: tmp%4#0, result#2
 debug: selected result#2 from equivalence set
-debug: Copy propagation made 4 modifications
+debug: Found equivalence set: tmp%6#0, result#3
+debug: selected result#3 from equivalence set
+debug: Found equivalence set: tmp%8#0, result#4
+debug: selected result#4 from equivalence set
+debug: Found equivalence set: tmp%10#0, result#5
+debug: selected result#5 from equivalence set
+debug: Found equivalence set: tmp%12#0, concat_result#0
+debug: selected concat_result#0 from equivalence set
+debug: Found equivalence set: tmp%14#0, concat_result#1
+debug: selected concat_result#1 from equivalence set
+debug: Found equivalence set: tmp%16#0, mixed_result#0
+debug: selected mixed_result#0 from equivalence set
+debug: Found equivalence set: tmp%0#1, val1#1
+debug: selected val1#1 from equivalence set
+debug: Found equivalence set: tmp%2#1, val2#1
+debug: selected val2#1 from equivalence set
+debug: Found equivalence set: tmp%4#1, val3#1
+debug: selected val3#1 from equivalence set
+debug: Found equivalence set: tmp%0#2, inverted#0
+debug: selected inverted#0 from equivalence set
+debug: Found equivalence set: tmp%2#2, inverted2#0
+debug: selected inverted2#0 from equivalence set
+debug: Found equivalence set: extract%0#0, first_byte#0
+debug: selected first_byte#0 from equivalence set
+debug: Found equivalence set: extract%1#0, last_byte#0
+debug: selected last_byte#0 from equivalence set
+debug: Found equivalence set: tmp%4#4, slice_result#0
+debug: selected slice_result#0 from equivalence set
+debug: Found equivalence set: tmp%6#1, slice_result#1
+debug: selected slice_result#1 from equivalence set
+debug: Found equivalence set: tmp%8#1, slice_result#2
+debug: selected slice_result#2 from equivalence set
+debug: Found equivalence set: bytes_length%0#0, reverse_index_internal%0#0
+debug: selected bytes_length%0#0 from equivalence set
+debug: Found equivalence set: tmp%10#1, count#2
+debug: selected count#2 from equivalence set
+debug: Found equivalence set: bytes_length%1#0, reverse_index_internal%1#0
+debug: selected bytes_length%1#0 from equivalence set
+debug: Found equivalence set: tmp%12#1, count#5
+debug: selected count#5 from equivalence set
+debug: Found equivalence set: bytes_length%0#1, reverse_index_internal%0#1
+debug: selected bytes_length%0#1 from equivalence set
+debug: Found equivalence set: item_index_internal%0#4, idx#0
+debug: selected idx#0 from equivalence set
+debug: Found equivalence set: byte#0, reinterpret_bytes[1]%0#0, reinterpret_bytes[1]%1#0
+debug: selected byte#0 from equivalence set
+debug: Copy propagation made 28 modifications
 debug: Optimizer: Elide Itxn Field Calls
 debug: Optimizer: Remove Unused Variables
 debug: Removing unused variable left#0
 debug: Removing unused variable right#0
-debug: Removing unused variable concat#0
-debug: Removing unused variable bitwise_or#0
-debug: Removing unused variable bitwise_xor#0
-debug: Removing unused variable bitwise_and#0
+debug: Removing unused variable val1#0
+debug: Removing unused variable val2#0
+debug: Removing unused variable val3#0
+debug: Removing unused variable val#0
+debug: Removing unused variable val2#2
+debug: Removing unused variable val1#2
+debug: Removing unused variable val2#3
+debug: Removing unused variable val3#2
+debug: Removing unused variable val#1
+debug: Removing unused variable _byte#0
+debug: Removing unused variable item_index_internal%1#0
+debug: Removing unused variable _byte#1
+debug: Removing unused variable hex_val#0
+debug: Removing unused variable base64_val#0
+debug: Removing unused variable base32_val#0
+debug: Removing unused variable direct_val#0
+debug: Removing unused variable bytes_val#0
+debug: Removing unused variable from_bytes_val#0
+debug: Removing unused variable val#2
 debug: Optimizer: Intrinsic Simplifier
-debug: Simplified (concat 0xff 0x0f) to 0xff0f
-debug: Simplified (== 0xff0f 0xff0f) to 1u
 debug: Simplified (b| 0xff 0x0f) to 0xff
+debug: Simplified (== 0xff 0xff) to 1u
+debug: Simplified (b| 0x0f 0xff) to 0xff
 debug: Simplified (== 0xff 0xff) to 1u
 debug: Simplified (b^ 0xff 0x0f) to 0xf0
 debug: Simplified (== 0xf0 0xf0) to 1u
+debug: Simplified (b^ 0x0f 0xff) to 0xf0
+debug: Simplified (== 0xf0 0xf0) to 1u
 debug: Simplified (b& 0xff 0x0f) to 0x0f
 debug: Simplified (== 0x0f 0x0f) to 1u
+debug: Simplified (b& 0x0f 0xff) to 0x0f
+debug: Simplified (== 0x0f 0x0f) to 1u
+debug: Simplified (concat 0xff 0x0f) to 0xff0f
+debug: Simplified (== 0xff0f 0xff0f) to 1u
+debug: Simplified (concat 0x0f 0xff) to 0x0fff
+debug: Simplified (== 0x0fff 0x0fff) to 1u
+debug: Simplified (b| 0xff 0x0f) to 0xff
+debug: Simplified (== 0xff 0xff) to 1u
+debug: Simplified (b| 0xf0 0x0f) to 0xff
+debug: Simplified (== 0xff 0xff) to 1u
+debug: Simplified (b& 0xff 0x0f) to 0x0f
+debug: Simplified (== 0x0f 0x0f) to 1u
+debug: Simplified (b^ 0xff 0x0f) to 0xf0
+debug: Simplified (== 0xf0 0xf0) to 1u
+debug: Simplified (b~ 0xff) to 0x00
+debug: Simplified (== 0x00 0x00) to 1u
+debug: Simplified (b~ 0x0f) to 0xf0
+debug: Simplified (== 0xf0 0xf0) to 1u
+debug: Simplified (len 0xff) to 1u
+debug: Simplified (!= 1u 0u) to 1u
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (!= 0xabcd 0x1234) to 1u
+debug: Simplified (!= 0xabcd 0x1234) to 1u
+debug: Simplified (!= 0xabcd 0x1234) to 1u
+debug: Simplified (len 0xabcd1234) to 4u
+debug: Simplified (== 4u 4u) to 1u
+debug: Simplified (extract3 0xabcd1234 0u 1u) to 0xab
+debug: Simplified (== 0xab 0xab) to 1u
+debug: Simplified (extract3 0xabcd1234 3u 1u) to 0x34
+debug: Simplified (== 0x34 0x34) to 1u
+debug: Simplified (len 0xabcd1234) to 4u
+debug: Simplified (>= 1u 4u) to 0u
+debug: Simplified (select 1u 4u 0u) to 1u
+debug: Simplified (>= 3u 4u) to 0u
+debug: Simplified (select 3u 4u 0u) to 3u
+debug: Simplified (substring3 0xabcd1234 1u 3u) to 0xcd12
+debug: Simplified (== 0xcd12 0xcd12) to 1u
+debug: Simplified (len 0xabcd1234) to 4u
+debug: Simplified (>= 2u 4u) to 0u
+debug: Simplified (select 2u 4u 0u) to 2u
+debug: Simplified (substring3 0xabcd1234 0u 2u) to 0xabcd
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (len 0xabcd1234) to 4u
+debug: Simplified (>= 2u 4u) to 0u
+debug: Simplified (select 2u 4u 0u) to 2u
+debug: Simplified (substring3 0xabcd1234 2u 4u) to 0x1234
+debug: Simplified (== 0x1234 0x1234) to 1u
+debug: Simplified (len 0xabcd1234) to 4u
+debug: Simplified (len 0xabcd1234) to 4u
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (== q80= 0xabcd) to 1u
+debug: Simplified (== VPGQ 0xabcd) to 1u
+debug: Simplified (len 0xabcd) to 2u
+debug: Simplified (== 2u 2u) to 1u
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (len 0xabcdef) to 3u
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
 debug: Optimizer: Simplify Control Ops
+debug: simplifying conditional branch with a constant into a goto
+debug: simplified terminator of block@5 from goto 1u ? block@6 : block@7 to goto block@6
 debug: Optimizer: Merge Blocks
 debug: Replaced predecessor block@1 with block@0 in block@2
 debug: Merged linear block@1 into block@0
+debug: Replaced predecessor block@2 with block@0 in block@3
 debug: Merged linear block@2 into block@0
+debug: Replaced predecessor block@3 with block@0 in block@4
+debug: Merged linear block@3 into block@0
+debug: Replaced predecessor block@4 with block@0 in block@5
+debug: Merged linear block@4 into block@0
+debug: Replaced predecessor block@5 with block@0 in block@6
+debug: Merged linear block@5 into block@0
+debug: Replaced predecessor block@6 with block@0 in block@8
+debug: Merged linear block@6 into block@0
+debug: Replaced predecessor block@8 with block@0 in block@9
+debug: Merged linear block@8 into block@0
+debug: Replaced predecessor block@9 with block@0 in block@10
+debug: Merged linear block@9 into block@0
+debug: Replaced predecessor block@10 with block@0 in block@11
+debug: Merged linear block@10 into block@0
+debug: Replaced predecessor block@11 with block@0 in block@12
+debug: Merged linear block@11 into block@0
+debug: Replaced predecessor block@12 with block@0 in block@13
+debug: Merged linear block@12 into block@0
+debug: Replaced predecessor block@15 with block@14 in block@13
+debug: Merged linear block@15 into block@14
+debug: Replaced predecessor block@19 with block@18 in block@17
+debug: Merged linear block@19 into block@18
+debug: Replaced predecessor block@21 with block@20 in block@22
+debug: Merged linear block@21 into block@20
+debug: Replaced predecessor block@22 with block@20 in block@23
+debug: Merged linear block@22 into block@20
+debug: Replaced predecessor block@23 with block@20 in block@24
+debug: Merged linear block@23 into block@20
+debug: Replaced predecessor block@24 with block@20 in block@25
+debug: Merged linear block@24 into block@20
+debug: Replaced predecessor block@27 with block@26 in block@25
+debug: Merged linear block@27 into block@26
+debug: Merged linear block@29 into block@28
 debug: Optimizer: Remove Linear Jumps
 debug: Optimizer: Remove Unreachable Blocks
+debug: Removing unreachable block: block@7
 debug: Optimizer: Repeated Expression Elimination
+debug: Replacing redundant declaration let extract%0#1: bytes = (extract3 0xabcdef idx#0 1u) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:215:13-17, ir_type=bytes, name='byte', version=0)]
+debug: Replacing redundant declaration let extract%1#1: bytes = (extract3 0xabcdef idx#0 1u) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:215:13-17, ir_type=bytes, name='byte', version=0)]
+debug: Replacing redundant declaration let tmp%5#6: uint64 = (len byte#0) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:217:15-50, ir_type=uint64, name='tmp%1', version=6)]
+debug: Found equivalence set: byte#0, extract%0#1, extract%1#1
+debug: selected byte#0 from equivalence set
+debug: Found equivalence set: tmp%1#6, tmp%5#6
+debug: selected tmp%1#6 from equivalence set
+debug: Copy propagation made 3 modifications
+debug: Replacing redundant declaration let tmp%3#6: bool = (== byte#0 byte#0) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:216:15-31, ir_type=bool, name='tmp%0', version=6)]
+debug: Replacing redundant declaration let tmp%6#3: bool = (== tmp%1#6 1u) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:217:15-50, ir_type=bool, name='tmp%2', version=6)]
+debug: Found equivalence set: tmp%0#6, tmp%3#6
+debug: selected tmp%0#6 from equivalence set
+debug: Found equivalence set: tmp%2#6, tmp%6#3
+debug: selected tmp%2#6 from equivalence set
+debug: Copy propagation made 2 modifications
+debug: Removing redundant assert of tmp%0#6
+debug: Removing redundant assert of tmp%2#6
 debug: Optimizer: Encode Decode Pair Elimination
 debug: Optimizer: Merge Chained Aggregate Reads
 debug: Optimizer: Replace Aggregate Box Ops
 debug: Optimizer: Minimize Box Exist Asserts
 debug: Optimizer: Constant Reads And Unobserved Writes Elimination
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.do_some_ops
+debug: Optimizing subroutine _puya_lib.bytes_.is_substring
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
 debug: Optimizer: Copy Propagation
-debug: Found equivalence set: tmp%0#0, concat_result#0
-debug: selected concat_result#0 from equivalence set
-debug: Found equivalence set: tmp%2#0, result#0
-debug: selected result#0 from equivalence set
-debug: Found equivalence set: tmp%4#0, result#1
-debug: selected result#1 from equivalence set
-debug: Found equivalence set: tmp%6#0, result#2
-debug: selected result#2 from equivalence set
-debug: Copy propagation made 4 modifications
+debug: Found equivalence set: tmp%8#0, start#2
+debug: selected start#2 from equivalence set
+debug: Copy propagation made 1 modifications
 debug: Optimizer: Elide Itxn Field Calls
 debug: Optimizer: Remove Unused Variables
 debug: Optimizer: Intrinsic Simplifier
@@ -523,29 +806,443 @@ debug: Optimizer: Merge Blocks
 debug: Optimizer: Remove Linear Jumps
 debug: Optimizer: Remove Unreachable Blocks
 debug: Optimizer: Repeated Expression Elimination
+debug: Replacing redundant declaration let tmp%4#0: uint64 = (len item#0) with copy of existing registers [Register(source_location=INTERNAL:13:18-29, ir_type=uint64, name='tmp%0', version=0)]
+debug: Found equivalence set: tmp%0#0, tmp%4#0
+debug: selected tmp%0#0 from equivalence set
+debug: Copy propagation made 1 modifications
+debug: Replacing redundant declaration let tmp%5#0: uint64 = (+ start#1 tmp%0#0) with copy of existing registers [Register(source_location=INTERNAL:13:10-29, ir_type=uint64, name='tmp%1', version=0)]
+debug: Found equivalence set: tmp%1#0, tmp%5#0
+debug: selected tmp%1#0 from equivalence set
+debug: Copy propagation made 1 modifications
 debug: Optimizer: Encode Decode Pair Elimination
 debug: Optimizer: Merge Chained Aggregate Reads
 debug: Optimizer: Replace Aggregate Box Ops
 debug: Optimizer: Minimize Box Exist Asserts
 debug: Optimizer: Constant Reads And Unobserved Writes Elimination
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.do_some_ops
-debug: Unused subroutines removed
-debug: Begin optimization pass 2/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_binary_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Copy Propagation
+debug: Found equivalence set: tmp%0#0, result#0
+debug: selected result#0 from equivalence set
+debug: Found equivalence set: tmp%2#0, result#1
+debug: selected result#1 from equivalence set
+debug: Found equivalence set: tmp%4#0, result#2
+debug: selected result#2 from equivalence set
+debug: Found equivalence set: tmp%6#0, result#3
+debug: selected result#3 from equivalence set
+debug: Found equivalence set: tmp%8#0, result#4
+debug: selected result#4 from equivalence set
+debug: Found equivalence set: tmp%10#0, result#5
+debug: selected result#5 from equivalence set
+debug: Found equivalence set: tmp%12#0, concat_result#0
+debug: selected concat_result#0 from equivalence set
+debug: Found equivalence set: tmp%14#0, concat_result#1
+debug: selected concat_result#1 from equivalence set
+debug: Found equivalence set: tmp%16#0, mixed_result#0
+debug: selected mixed_result#0 from equivalence set
+debug: Copy propagation made 9 modifications
+debug: Optimizer: Elide Itxn Field Calls
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable left#0
+debug: Removing unused variable right#0
+debug: Optimizer: Intrinsic Simplifier
+debug: Simplified (b| 0xff 0x0f) to 0xff
+debug: Simplified (== 0xff 0xff) to 1u
+debug: Simplified (b| 0x0f 0xff) to 0xff
+debug: Simplified (== 0xff 0xff) to 1u
+debug: Simplified (b^ 0xff 0x0f) to 0xf0
+debug: Simplified (== 0xf0 0xf0) to 1u
+debug: Simplified (b^ 0x0f 0xff) to 0xf0
+debug: Simplified (== 0xf0 0xf0) to 1u
+debug: Simplified (b& 0xff 0x0f) to 0x0f
+debug: Simplified (== 0x0f 0x0f) to 1u
+debug: Simplified (b& 0x0f 0xff) to 0x0f
+debug: Simplified (== 0x0f 0x0f) to 1u
+debug: Simplified (concat 0xff 0x0f) to 0xff0f
+debug: Simplified (== 0xff0f 0xff0f) to 1u
+debug: Simplified (concat 0x0f 0xff) to 0x0fff
+debug: Simplified (== 0x0fff 0x0fff) to 1u
+debug: Simplified (b| 0xff 0x0f) to 0xff
+debug: Simplified (== 0xff 0xff) to 1u
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizer: Simplify Control Ops
+debug: Optimizer: Merge Blocks
+debug: Optimizer: Remove Linear Jumps
+debug: Optimizer: Remove Unreachable Blocks
+debug: Optimizer: Repeated Expression Elimination
+debug: Optimizer: Encode Decode Pair Elimination
+debug: Optimizer: Merge Chained Aggregate Reads
+debug: Optimizer: Replace Aggregate Box Ops
+debug: Optimizer: Minimize Box Exist Asserts
+debug: Optimizer: Constant Reads And Unobserved Writes Elimination
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_augmented_assignment
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Copy Propagation
+debug: Found equivalence set: tmp%0#0, val1#1
+debug: selected val1#1 from equivalence set
+debug: Found equivalence set: tmp%2#0, val2#1
+debug: selected val2#1 from equivalence set
+debug: Found equivalence set: tmp%4#0, val3#1
+debug: selected val3#1 from equivalence set
+debug: Copy propagation made 3 modifications
+debug: Optimizer: Elide Itxn Field Calls
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable val1#0
+debug: Removing unused variable val2#0
+debug: Removing unused variable val3#0
+debug: Optimizer: Intrinsic Simplifier
+debug: Simplified (b| 0xf0 0x0f) to 0xff
+debug: Simplified (== 0xff 0xff) to 1u
+debug: Simplified (b& 0xff 0x0f) to 0x0f
+debug: Simplified (== 0x0f 0x0f) to 1u
+debug: Simplified (b^ 0xff 0x0f) to 0xf0
+debug: Simplified (== 0xf0 0xf0) to 1u
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizer: Simplify Control Ops
+debug: Optimizer: Merge Blocks
+debug: Optimizer: Remove Linear Jumps
+debug: Optimizer: Remove Unreachable Blocks
+debug: Optimizer: Repeated Expression Elimination
+debug: Optimizer: Encode Decode Pair Elimination
+debug: Optimizer: Merge Chained Aggregate Reads
+debug: Optimizer: Replace Aggregate Box Ops
+debug: Optimizer: Minimize Box Exist Asserts
+debug: Optimizer: Constant Reads And Unobserved Writes Elimination
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_unary_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Copy Propagation
+debug: Found equivalence set: tmp%0#0, inverted#0
+debug: selected inverted#0 from equivalence set
+debug: Found equivalence set: tmp%2#0, inverted2#0
+debug: selected inverted2#0 from equivalence set
+debug: Copy propagation made 2 modifications
+debug: Optimizer: Elide Itxn Field Calls
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable val#0
+debug: Removing unused variable val2#0
+debug: Optimizer: Intrinsic Simplifier
+debug: Simplified (b~ 0xff) to 0x00
+debug: Simplified (== 0x00 0x00) to 1u
+debug: Simplified (b~ 0x0f) to 0xf0
+debug: Simplified (== 0xf0 0xf0) to 1u
+debug: Simplified (len 0xff) to 1u
+debug: Simplified (!= 1u 0u) to 1u
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizer: Simplify Control Ops
+debug: simplifying conditional branch with a constant into a goto
+debug: simplified terminator of block@0 from goto 1u ? block@1 : block@2 to goto block@1
+debug: Optimizer: Merge Blocks
+debug: Replaced predecessor block@1 with block@0 in block@3
+debug: Merged linear block@1 into block@0
+debug: Merged linear block@3 into block@0
+debug: Optimizer: Remove Linear Jumps
+debug: Optimizer: Remove Unreachable Blocks
+debug: Removing unreachable block: block@2
+debug: Optimizer: Repeated Expression Elimination
+debug: Optimizer: Encode Decode Pair Elimination
+debug: Optimizer: Merge Chained Aggregate Reads
+debug: Optimizer: Replace Aggregate Box Ops
+debug: Optimizer: Minimize Box Exist Asserts
+debug: Optimizer: Constant Reads And Unobserved Writes Elimination
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_comparison_ops
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
 debug: Optimizer: Copy Propagation
 debug: Optimizer: Elide Itxn Field Calls
 debug: Optimizer: Remove Unused Variables
-debug: Removing unused variable concat_result#0
-debug: Removing unused variable tmp%1#0
+debug: Removing unused variable val1#0
+debug: Removing unused variable val2#0
+debug: Removing unused variable val3#0
+debug: Optimizer: Intrinsic Simplifier
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (!= 0xabcd 0x1234) to 1u
+debug: Simplified (!= 0xabcd 0x1234) to 1u
+debug: Simplified (!= 0xabcd 0x1234) to 1u
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizer: Simplify Control Ops
+debug: Optimizer: Merge Blocks
+debug: Optimizer: Remove Linear Jumps
+debug: Optimizer: Remove Unreachable Blocks
+debug: Optimizer: Repeated Expression Elimination
+debug: Optimizer: Encode Decode Pair Elimination
+debug: Optimizer: Merge Chained Aggregate Reads
+debug: Optimizer: Replace Aggregate Box Ops
+debug: Optimizer: Minimize Box Exist Asserts
+debug: Optimizer: Constant Reads And Unobserved Writes Elimination
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_sequence_ops
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Copy Propagation
+debug: Found equivalence set: extract%0#0, first_byte#0
+debug: selected first_byte#0 from equivalence set
+debug: Found equivalence set: extract%1#0, last_byte#0
+debug: selected last_byte#0 from equivalence set
+debug: Found equivalence set: tmp%4#0, slice_result#0
+debug: selected slice_result#0 from equivalence set
+debug: Found equivalence set: tmp%6#0, slice_result#1
+debug: selected slice_result#1 from equivalence set
+debug: Found equivalence set: tmp%8#0, slice_result#2
+debug: selected slice_result#2 from equivalence set
+debug: Found equivalence set: bytes_length%0#0, reverse_index_internal%0#0
+debug: selected bytes_length%0#0 from equivalence set
+debug: Found equivalence set: tmp%10#0, count#2
+debug: selected count#2 from equivalence set
+debug: Found equivalence set: bytes_length%1#0, reverse_index_internal%1#0
+debug: selected bytes_length%1#0 from equivalence set
+debug: Found equivalence set: tmp%12#0, count#5
+debug: selected count#5 from equivalence set
+debug: Copy propagation made 8 modifications
+debug: Optimizer: Elide Itxn Field Calls
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable val#0
+debug: Removing unused variable _byte#0
+debug: Removing unused variable item_index_internal%1#0
+debug: Removing unused variable _byte#1
+debug: Optimizer: Intrinsic Simplifier
+debug: Simplified (len 0xabcd1234) to 4u
+debug: Simplified (== 4u 4u) to 1u
+debug: Simplified (extract3 0xabcd1234 0u 1u) to 0xab
+debug: Simplified (== 0xab 0xab) to 1u
+debug: Simplified (extract3 0xabcd1234 3u 1u) to 0x34
+debug: Simplified (== 0x34 0x34) to 1u
+debug: Simplified (len 0xabcd1234) to 4u
+debug: Simplified (>= 1u 4u) to 0u
+debug: Simplified (select 1u 4u 0u) to 1u
+debug: Simplified (>= 3u 4u) to 0u
+debug: Simplified (select 3u 4u 0u) to 3u
+debug: Simplified (substring3 0xabcd1234 1u 3u) to 0xcd12
+debug: Simplified (== 0xcd12 0xcd12) to 1u
+debug: Simplified (len 0xabcd1234) to 4u
+debug: Simplified (>= 2u 4u) to 0u
+debug: Simplified (select 2u 4u 0u) to 2u
+debug: Simplified (substring3 0xabcd1234 0u 2u) to 0xabcd
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (len 0xabcd1234) to 4u
+debug: Simplified (>= 2u 4u) to 0u
+debug: Simplified (select 2u 4u 0u) to 2u
+debug: Simplified (substring3 0xabcd1234 2u 4u) to 0x1234
+debug: Simplified (== 0x1234 0x1234) to 1u
+debug: Simplified (len 0xabcd1234) to 4u
+debug: Simplified (len 0xabcd1234) to 4u
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizer: Simplify Control Ops
+debug: Optimizer: Merge Blocks
+debug: Replaced predecessor block@3 with block@2 in block@1
+debug: Merged linear block@3 into block@2
+debug: Replaced predecessor block@7 with block@6 in block@5
+debug: Merged linear block@7 into block@6
+debug: Optimizer: Remove Linear Jumps
+debug: Optimizer: Remove Unreachable Blocks
+debug: Optimizer: Repeated Expression Elimination
+debug: Optimizer: Encode Decode Pair Elimination
+debug: Optimizer: Merge Chained Aggregate Reads
+debug: Optimizer: Replace Aggregate Box Ops
+debug: Optimizer: Minimize Box Exist Asserts
+debug: Optimizer: Constant Reads And Unobserved Writes Elimination
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_construction
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Copy Propagation
+debug: Optimizer: Elide Itxn Field Calls
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable hex_val#0
+debug: Removing unused variable base64_val#0
+debug: Removing unused variable base32_val#0
+debug: Removing unused variable direct_val#0
+debug: Removing unused variable bytes_val#0
+debug: Removing unused variable from_bytes_val#0
+debug: Optimizer: Intrinsic Simplifier
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (== q80= 0xabcd) to 1u
+debug: Simplified (== VPGQ 0xabcd) to 1u
+debug: Simplified (len 0xabcd) to 2u
+debug: Simplified (== 2u 2u) to 1u
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Simplified (== 0xabcd 0xabcd) to 1u
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizer: Simplify Control Ops
+debug: Optimizer: Merge Blocks
+debug: Optimizer: Remove Linear Jumps
+debug: Optimizer: Remove Unreachable Blocks
+debug: Optimizer: Repeated Expression Elimination
+debug: Optimizer: Encode Decode Pair Elimination
+debug: Optimizer: Merge Chained Aggregate Reads
+debug: Optimizer: Replace Aggregate Box Ops
+debug: Optimizer: Minimize Box Exist Asserts
+debug: Optimizer: Constant Reads And Unobserved Writes Elimination
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.test_iteration
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Copy Propagation
+debug: Found equivalence set: bytes_length%0#0, reverse_index_internal%0#0
+debug: selected bytes_length%0#0 from equivalence set
+debug: Found equivalence set: item_index_internal%0#1, idx#0
+debug: selected idx#0 from equivalence set
+debug: Found equivalence set: byte#0, reinterpret_bytes[1]%0#0, reinterpret_bytes[1]%1#0
+debug: selected byte#0 from equivalence set
+debug: Copy propagation made 6 modifications
+debug: Optimizer: Elide Itxn Field Calls
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable val#0
+debug: Optimizer: Intrinsic Simplifier
+debug: Simplified (len 0xabcdef) to 3u
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizer: Simplify Control Ops
+debug: Optimizer: Merge Blocks
+debug: Replaced predecessor block@3 with block@2 in block@1
+debug: Merged linear block@3 into block@2
+debug: Optimizer: Remove Linear Jumps
+debug: Optimizer: Remove Unreachable Blocks
+debug: Optimizer: Repeated Expression Elimination
+debug: Replacing redundant declaration let extract%0#0: bytes = (extract3 0xabcdef idx#0 1u) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:215:13-17, ir_type=bytes, name='byte', version=0)]
+debug: Replacing redundant declaration let extract%1#0: bytes = (extract3 0xabcdef idx#0 1u) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:215:13-17, ir_type=bytes, name='byte', version=0)]
+debug: Replacing redundant declaration let tmp%5#0: uint64 = (len byte#0) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:217:15-50, ir_type=uint64, name='tmp%1', version=0)]
+debug: Found equivalence set: byte#0, extract%0#0, extract%1#0
+debug: selected byte#0 from equivalence set
+debug: Found equivalence set: tmp%1#0, tmp%5#0
+debug: selected tmp%1#0 from equivalence set
+debug: Copy propagation made 3 modifications
+debug: Replacing redundant declaration let tmp%3#0: bool = (== byte#0 byte#0) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:216:15-31, ir_type=bool, name='tmp%0', version=0)]
+debug: Replacing redundant declaration let tmp%6#0: bool = (== tmp%1#0 1u) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:217:15-50, ir_type=bool, name='tmp%2', version=0)]
+debug: Found equivalence set: tmp%0#0, tmp%3#0
+debug: selected tmp%0#0 from equivalence set
+debug: Found equivalence set: tmp%2#0, tmp%6#0
+debug: selected tmp%2#0 from equivalence set
+debug: Copy propagation made 2 modifications
+debug: Removing redundant assert of tmp%0#0
+debug: Removing redundant assert of tmp%2#0
+debug: Optimizer: Encode Decode Pair Elimination
+debug: Optimizer: Merge Chained Aggregate Reads
+debug: Optimizer: Replace Aggregate Box Ops
+debug: Optimizer: Minimize Box Exist Asserts
+debug: Optimizer: Constant Reads And Unobserved Writes Elimination
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_binary_ops
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_augmented_assignment
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_unary_ops
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_comparison_ops
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_sequence_ops
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_construction
+debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.test_iteration
+debug: Unused subroutines removed
+debug: Begin optimization pass 2/100
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Copy Propagation
+debug: Optimizer: Elide Itxn Field Calls
+debug: Optimizer: Remove Unused Variables
 debug: Removing unused variable result#0
-debug: Removing unused variable tmp%3#0
+debug: Removing unused variable tmp%1#0
 debug: Removing unused variable result#1
-debug: Removing unused variable tmp%5#0
+debug: Removing unused variable tmp%3#0
 debug: Removing unused variable result#2
+debug: Removing unused variable tmp%5#0
+debug: Removing unused variable result#3
 debug: Removing unused variable tmp%7#0
+debug: Removing unused variable result#4
+debug: Removing unused variable tmp%9#0
+debug: Removing unused variable result#5
+debug: Removing unused variable tmp%11#0
+debug: Removing unused variable concat_result#0
+debug: Removing unused variable tmp%13#0
+debug: Removing unused variable concat_result#1
+debug: Removing unused variable tmp%15#0
+debug: Removing unused variable mixed_result#0
+debug: Removing unused variable tmp%17#0
+debug: Removing unused variable val1#1
+debug: Removing unused variable tmp%1#1
+debug: Removing unused variable val2#1
+debug: Removing unused variable tmp%3#1
+debug: Removing unused variable val3#1
+debug: Removing unused variable tmp%5#1
+debug: Removing unused variable inverted#0
+debug: Removing unused variable tmp%1#2
+debug: Removing unused variable inverted2#0
+debug: Removing unused variable tmp%3#2
+debug: Removing unused variable tmp%4#2
+debug: Removing unused variable tmp%5#2
+debug: Removing unused variable tmp%0#3
+debug: Removing unused variable tmp%1#3
+debug: Removing unused variable tmp%2#3
+debug: Removing unused variable tmp%3#3
+debug: Removing unused variable tmp%4#3
+debug: Removing unused variable tmp%5#3
+debug: Removing unused variable tmp%0#4
+debug: Removing unused variable tmp%1#4
+debug: Removing unused variable first_byte#0
+debug: Removing unused variable tmp%2#4
+debug: Removing unused variable last_byte#0
+debug: Removing unused variable tmp%3#4
+debug: Removing unused variable length%0#0
+debug: Removing unused variable is_out_of_bounds%0#0
+debug: Removing unused variable bounded_index%0#0
+debug: Removing unused variable is_out_of_bounds%1#0
+debug: Removing unused variable bounded_index%1#0
+debug: Removing unused variable slice_result#0
+debug: Removing unused variable tmp%5#4
+debug: Removing unused variable length%1#0
+debug: Removing unused variable is_out_of_bounds%2#0
+debug: Removing unused variable bounded_index%2#0
+debug: Removing unused variable slice_result#1
+debug: Removing unused variable tmp%7#1
+debug: Removing unused variable length%2#0
+debug: Removing unused variable is_out_of_bounds%3#0
+debug: Removing unused variable bounded_index%3#0
+debug: Removing unused variable slice_result#2
+debug: Removing unused variable tmp%9#1
+debug: Removing unused variable bytes_length%0#0
+debug: Removing unused variable continue_looping%1#0
+debug: Removing unused variable tmp%0#5
+debug: Removing unused variable tmp%1#5
+debug: Removing unused variable tmp%2#5
+debug: Removing unused variable tmp%3#5
+debug: Removing unused variable tmp%4#5
+debug: Removing unused variable tmp%5#5
+debug: Removing unused variable tmp%6#2
+debug: Removing unused variable tmp%7#2
+debug: Removing unused variable bytes_length%0#1
+debug: Optimizer: Intrinsic Simplifier
+debug: Simplified (== byte#0 byte#0) to 1u
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizer: Simplify Control Ops
+debug: Optimizer: Merge Blocks
+debug: Optimizer: Remove Linear Jumps
+debug: Optimizer: Remove Unreachable Blocks
+debug: Optimizer: Repeated Expression Elimination
+debug: Optimizer: Encode Decode Pair Elimination
+debug: Optimizer: Merge Chained Aggregate Reads
+debug: Optimizer: Replace Aggregate Box Ops
+debug: Optimizer: Minimize Box Exist Asserts
+debug: Optimizer: Constant Reads And Unobserved Writes Elimination
+debug: Optimizing subroutine _puya_lib.bytes_.is_substring
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Copy Propagation
+debug: Optimizer: Elide Itxn Field Calls
+debug: Optimizer: Remove Unused Variables
 debug: Optimizer: Intrinsic Simplifier
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
@@ -560,7 +1257,28 @@ debug: Optimizer: Replace Aggregate Box Ops
 debug: Optimizer: Minimize Box Exist Asserts
 debug: Optimizer: Constant Reads And Unobserved Writes Elimination
 debug: Begin optimization pass 3/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Copy Propagation
+debug: Optimizer: Elide Itxn Field Calls
+debug: Optimizer: Remove Unused Variables
+debug: Removing unused variable tmp%0#6
+debug: Optimizer: Intrinsic Simplifier
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizer: Simplify Control Ops
+debug: Optimizer: Merge Blocks
+debug: Optimizer: Remove Linear Jumps
+debug: Optimizer: Remove Unreachable Blocks
+debug: Optimizer: Repeated Expression Elimination
+debug: Optimizer: Encode Decode Pair Elimination
+debug: Optimizer: Merge Chained Aggregate Reads
+debug: Optimizer: Replace Aggregate Box Ops
+debug: Optimizer: Minimize Box Exist Asserts
+debug: Optimizer: Constant Reads And Unobserved Writes Elimination
+debug: Optimizing subroutine _puya_lib.bytes_.is_substring
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
@@ -580,10 +1298,51 @@ debug: Optimizer: Merge Chained Aggregate Reads
 debug: Optimizer: Replace Aggregate Box Ops
 debug: Optimizer: Minimize Box Exist Asserts
 debug: Optimizer: Constant Reads And Unobserved Writes Elimination
-debug: No optimizations performed in pass 3, ending loop
-debug: optimizing clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 2
+debug: Begin optimization pass 4/100
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Copy Propagation
+debug: Optimizer: Elide Itxn Field Calls
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Intrinsic Simplifier
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizer: Simplify Control Ops
+debug: Optimizer: Merge Blocks
+debug: Optimizer: Remove Linear Jumps
+debug: Optimizer: Remove Unreachable Blocks
+debug: Optimizer: Repeated Expression Elimination
+debug: Optimizer: Encode Decode Pair Elimination
+debug: Optimizer: Merge Chained Aggregate Reads
+debug: Optimizer: Replace Aggregate Box Ops
+debug: Optimizer: Minimize Box Exist Asserts
+debug: Optimizer: Constant Reads And Unobserved Writes Elimination
+debug: Optimizing subroutine _puya_lib.bytes_.is_substring
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Copy Propagation
+debug: Optimizer: Elide Itxn Field Calls
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Intrinsic Simplifier
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizer: Simplify Control Ops
+debug: Optimizer: Merge Blocks
+debug: Optimizer: Remove Linear Jumps
+debug: Optimizer: Remove Unreachable Blocks
+debug: Optimizer: Repeated Expression Elimination
+debug: Optimizer: Encode Decode Pair Elimination
+debug: Optimizer: Merge Chained Aggregate Reads
+debug: Optimizer: Replace Aggregate Box Ops
+debug: Optimizer: Minimize Box Exist Asserts
+debug: Optimizer: Constant Reads And Unobserved Writes Elimination
+debug: No optimizations performed in pass 4, ending loop
+debug: optimizing clear program of test_cases.fixed_bytes_ops.contract.FixedBytesOps at level 2
 debug: Begin optimization pass 1/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
@@ -604,11 +1363,31 @@ debug: Optimizer: Replace Aggregate Box Ops
 debug: Optimizer: Minimize Box Exist Asserts
 debug: Optimizer: Constant Reads And Unobserved Writes Elimination
 debug: No optimizations performed in pass 1, ending loop
-debug: lowering array IR nodes in approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
-debug: lowering array IR nodes in clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
-debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 2
+debug: lowering array IR nodes in approval program of test_cases.fixed_bytes_ops.contract.FixedBytesOps
+debug: lowering array IR nodes in clear program of test_cases.fixed_bytes_ops.contract.FixedBytesOps
+debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.FixedBytesOps at level 2
 debug: Begin optimization pass 1/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: Optimizer: Perform Subroutine Inlining
+debug: Optimizer: Split Parallel Copies
+debug: Optimizer: Constant Replacer
+debug: Optimizer: Copy Propagation
+debug: Optimizer: Elide Itxn Field Calls
+debug: Optimizer: Remove Unused Variables
+debug: Optimizer: Intrinsic Simplifier
+debug: Optimizer: Inner Txn Field Replacer
+debug: Optimizer: Replace Compiled References
+debug: Optimizer: Simplify Control Ops
+debug: Optimizer: Merge Blocks
+debug: Optimizer: Remove Linear Jumps
+debug: Optimizer: Remove Unreachable Blocks
+debug: Optimizer: Repeated Expression Elimination
+debug: Optimizer: Encode Decode Pair Elimination
+debug: Optimizer: Merge Chained Aggregate Reads
+debug: Optimizer: Replace Aggregate Box Ops
+debug: Optimizer: Minimize Box Exist Asserts
+debug: Optimizer: Constant Reads And Unobserved Writes Elimination
+debug: Optimizing subroutine _puya_lib.bytes_.is_substring
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
@@ -629,9 +1408,9 @@ debug: Optimizer: Replace Aggregate Box Ops
 debug: Optimizer: Minimize Box Exist Asserts
 debug: Optimizer: Constant Reads And Unobserved Writes Elimination
 debug: No optimizations performed in pass 1, ending loop
-debug: optimizing clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 2
+debug: optimizing clear program of test_cases.fixed_bytes_ops.contract.FixedBytesOps at level 2
 debug: Begin optimization pass 1/100
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
+debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
 debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
@@ -652,39 +1431,131 @@ debug: Optimizer: Replace Aggregate Box Ops
 debug: Optimizer: Minimize Box Exist Asserts
 debug: Optimizer: Constant Reads And Unobserved Writes Elimination
 debug: No optimizations performed in pass 1, ending loop
-debug: removing local static slots in approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
-fixed_bytes_ops/contract.py:8:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program, []
+debug: removing local static slots in approval program of test_cases.fixed_bytes_ops.contract.FixedBytesOps
+fixed_bytes_ops/contract.py:8:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program, []
+debug: auto reserving slots in _puya_lib.bytes_.is_substring, []
 debug: Slot allocation not required
-debug: removing local static slots in clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
-fixed_bytes_ops/contract.py:19:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program, []
+debug: removing local static slots in clear program of test_cases.fixed_bytes_ops.contract.FixedBytesOps
+fixed_bytes_ops/contract.py:32:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program, []
 debug: Slot allocation not required
-debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
 debug: Converting to CSSA
 debug: Removing Phi nodes
-debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program using strategy 'root_operand'
-debug: Coalescing resulted in 0 replacement/s
-debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program using strategy 'root_operand'
+debug: Coalescing count#0 with [count#1, count#2, count#3, count#4, count#5]
+debug: Coalescing item_index_internal%0#0 with [item_index_internal%0#1, item_index_internal%0#2, item_index_internal%0#3, item_index_internal%0#5]
+debug: Coalescing continue_looping%0#0 with [continue_looping%0#1]
+debug: Coalescing reverse_index_internal%1#1 with [reverse_index_internal%1#2]
+debug: Coalescing resulted in 28 replacement/s
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: loc: {reverse_index_internal%1#1=None, bytes_length%1#0=bytes_length%1#0}
+debug: pred: {reverse_index_internal%1#1=bytes_length%1#0}
+debug: ready: reverse_index_internal%1#1
+debug: to_do: reverse_index_internal%1#1
+debug: * avail reverse_index_internal%1#1
+debug: * avail bytes_length%1#0
+debug: * to_do reverse_index_internal%1#1
 debug: Performing post-SSA optimizations at level 2
-debug: Output IR to fixed_bytes_ops/out_O2/FixedBytesBinaryOps.ir/FixedBytesBinaryOps.approval.400.destructured.ir
-debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
+debug: Performing SSA IR destructuring for _puya_lib.bytes_.is_substring
 debug: Converting to CSSA
 debug: Removing Phi nodes
-debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program using strategy 'root_operand'
-debug: Coalescing resulted in 0 replacement/s
-debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
+debug: Coalescing local variables in _puya_lib.bytes_.is_substring using strategy 'root_operand'
+debug: Coalescing start#0 with [start#1, start#2]
+debug: Coalescing resulted in 7 replacement/s
+debug: Sequentializing parallel copies in _puya_lib.bytes_.is_substring
 debug: Performing post-SSA optimizations at level 2
-debug: Output IR to fixed_bytes_ops/out_O2/FixedBytesBinaryOps.ir/FixedBytesBinaryOps.clear.400.destructured.ir
-fixed_bytes_ops/contract.py:8:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program() -> uint64:
-fixed_bytes_ops/contract.py:8:5 debug: optimizing TEAL subroutine blocks test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program() -> uint64:
+debug: Output IR to fixed_bytes_ops/out_O2/FixedBytesOps.ir/FixedBytesOps.approval.400.destructured.ir
+debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
+debug: Converting to CSSA
+debug: Removing Phi nodes
+debug: Coalescing local variables in test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program using strategy 'root_operand'
+debug: Coalescing resulted in 0 replacement/s
+debug: Sequentializing parallel copies in test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program
+debug: Performing post-SSA optimizations at level 2
+debug: Output IR to fixed_bytes_ops/out_O2/FixedBytesOps.ir/FixedBytesOps.clear.400.destructured.ir
+debug: Inserted main_for_header@13.ops[3]: 'l-store-copy continue_looping%0#0 0'
+debug: Replaced main_for_header@13.ops[5]: 'v-load continue_looping%0#0' with 'l-load continue_looping%0#0'
+debug: Inserted main_after_for@16.ops[3]: 'l-store-copy tmp%11#1 0'
+debug: Replaced main_after_for@16.ops[5]: 'v-load tmp%11#1' with 'l-load tmp%11#1'
+debug: Inserted main_after_for@16.ops[10]: 'l-store-copy bytes_length%1#0 0'
+debug: Replaced main_after_for@16.ops[12]: 'v-load bytes_length%1#0' with 'l-load bytes_length%1#0'
+debug: Inserted main_after_for@20.ops[3]: 'l-store-copy tmp%13#1 0'
+debug: Replaced main_after_for@20.ops[5]: 'v-load tmp%13#1' with 'l-load tmp%13#1'
+debug: Inserted main_after_for@20.ops[10]: 'l-store-copy tmp%14#1 0'
+debug: Replaced main_after_for@20.ops[12]: 'v-load tmp%14#1' with 'l-load tmp%14#1'
+debug: Inserted main_after_for@20.ops[17]: 'l-store-copy tmp%15#1 0'
+debug: Replaced main_after_for@20.ops[19]: 'v-load tmp%15#1' with 'l-load tmp%15#1'
+debug: Inserted main_after_for@20.ops[21]: 'l-store-copy tmp%16#1 0'
+debug: Replaced main_after_for@20.ops[23]: 'v-load tmp%16#1' with 'l-load tmp%16#1'
+debug: Inserted main_after_for@20.ops[28]: 'l-store-copy tmp%17#1 0'
+debug: Replaced main_after_for@20.ops[30]: 'v-load tmp%17#1' with 'l-load tmp%17#1'
+debug: Inserted main_after_for@20.ops[35]: 'l-store-copy tmp%18#0 0'
+debug: Replaced main_after_for@20.ops[37]: 'v-load tmp%18#0' with 'l-load tmp%18#0'
+debug: Inserted main_after_for@20.ops[39]: 'l-store-copy tmp%19#0 0'
+debug: Replaced main_after_for@20.ops[41]: 'v-load tmp%19#0' with 'l-load tmp%19#0'
+debug: Inserted main_after_for@20.ops[44]: 'l-store-copy item_index_internal%0#0 0'
+debug: Replaced main_after_for@20.ops[46]: 'v-load item_index_internal%0#0' with 'l-load item_index_internal%0#0'
+debug: Inserted main_for_header@25.ops[3]: 'l-store-copy continue_looping%0#0 0'
+debug: Replaced main_for_header@25.ops[5]: 'v-load continue_looping%0#0' with 'l-load continue_looping%0#0'
+debug: Inserted main_for_body@26.ops[4]: 'l-store-copy byte#0 0'
+debug: Replaced main_for_body@26.ops[6]: 'v-load byte#0' with 'l-load byte#0'
+debug: Inserted main_for_body@26.ops[8]: 'l-store-copy tmp%1#6 0'
+debug: Replaced main_for_body@26.ops[10]: 'v-load tmp%1#6' with 'l-load tmp%1#6'
+debug: Inserted main_for_body@26.ops[13]: 'l-store-copy tmp%2#6 0'
+debug: Replaced main_for_body@26.ops[15]: 'v-load tmp%2#6' with 'l-load tmp%2#6'
+debug: Inserted main_for_body@26.ops[20]: 'l-store-copy tmp%4#6 0'
+debug: Replaced main_for_body@26.ops[22]: 'v-load tmp%4#6' with 'l-load tmp%4#6'
+debug: Inserted main_for_body@26.ops[27]: 'l-store-copy tmp%7#3 0'
+debug: Replaced main_for_body@26.ops[29]: 'v-load tmp%7#3' with 'l-load tmp%7#3'
+debug: Inserted main_for_body@26.ops[34]: 'l-store-copy item_index_internal%0#0 0'
+debug: Replaced main_for_body@26.ops[36]: 'v-load item_index_internal%0#0' with 'l-load item_index_internal%0#0'
+debug: Inserted main_for_body@26.ops[18]: 'l-store-copy byte#0 0'
+debug: Replaced main_for_body@26.ops[25]: 'v-load byte#0' with 'l-load byte#0'
+debug: Inserted main_for_body@26.ops[7]: 'l-store-copy byte#0 0'
+debug: Replaced main_for_body@26.ops[18]: 'v-load byte#0' with 'l-load byte#0'
+debug: Inserted main_for_body@26.ops[2]: 'l-store-copy idx#0 1'
+debug: Replaced main_for_body@26.ops[34]: 'v-load idx#0' with 'l-load idx#0'
+debug: Inserted is_substring_while_top@1.ops[13]: 'l-store-copy tmp%3#0 0'
+debug: Replaced is_substring_while_top@1.ops[15]: 'v-load tmp%3#0' with 'l-load tmp%3#0'
+debug: Inserted is_substring_while_top@1.ops[2]: 'l-store-copy tmp%0#0 0'
+debug: Replaced is_substring_while_top@1.ops[5]: 'v-load tmp%0#0' with 'l-load tmp%0#0'
+debug: Inserted is_substring_while_top@1.ops[10]: 'l-store-copy tmp%2#0 0'
+debug: Replaced is_substring_while_top@1.ops[13]: 'v-load tmp%2#0' with 'l-load tmp%2#0'
+debug: Inserted is_substring_while_top@1.ops[7]: 'l-store-copy tmp%1#0 0'
+debug: Replaced is_substring_while_top@1.ops[13]: 'v-load tmp%1#0' with 'l-load tmp%1#0'
+debug: Inserted is_substring_while_body@2.ops[8]: 'l-store-copy tmp%7#0 0'
+debug: Replaced is_substring_while_body@2.ops[10]: 'v-load tmp%7#0' with 'l-load tmp%7#0'
+debug: Inserted is_substring_while_body@2.ops[4]: 'l-store-copy tmp%6#0 0'
+debug: Replaced is_substring_while_body@2.ops[7]: 'v-load tmp%6#0' with 'l-load tmp%6#0'
+debug: Found 6 edge set/s for test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program
+debug: Found 3 edge set/s for _puya_lib.bytes_.is_substring
+debug: test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program f-stack entry: ['idx#0', 'reverse_index_internal%1#1']
+debug: test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program f-stack on first store: ['count#0', 'item_index_internal%0#0']
+debug: _puya_lib.bytes_.is_substring f-stack entry: ['tmp%1#0']
+debug: _puya_lib.bytes_.is_substring f-stack on first store: ['start#0']
+fixed_bytes_ops/contract.py:8:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program() -> uint64:
+debug: optimizing TEAL subroutine ops _puya_lib.bytes_.is_substring(item: bytes, sequence: bytes) -> uint64:
+fixed_bytes_ops/contract.py:8:5 debug: optimizing TEAL subroutine blocks test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program() -> uint64:
 debug: inlining single reference block main_block@0 into main
-fixed_bytes_ops/contract.py:19:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program() -> uint64:
-fixed_bytes_ops/contract.py:19:5 debug: optimizing TEAL subroutine blocks test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program() -> uint64:
+debug: inlining single reference block main_for_body@14 into main_for_header@13
+debug: inlining single reference block main_for_body@18 into main_for_header@17
+debug: inlining single reference block main_for_body@26 into main_for_header@25
+debug: removing explicit jump to fall-through block main_for_header@13
+debug: removing explicit jump to fall-through block main_for_header@17
+debug: removing explicit jump to fall-through block main_for_header@25
+debug: optimizing TEAL subroutine blocks _puya_lib.bytes_.is_substring(item: bytes, sequence: bytes) -> uint64:
+debug: inlining single reference block is_substring_block@0 into is_substring
+debug: inlining single reference block is_substring_while_body@2 into is_substring_while_top@1
+debug: inlining single reference block is_substring_if_body@3 into is_substring_while_top@1
+debug: removing explicit jump to fall-through block is_substring_while_top@1
+fixed_bytes_ops/contract.py:32:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program() -> uint64:
+fixed_bytes_ops/contract.py:32:5 debug: optimizing TEAL subroutine blocks test_cases.fixed_bytes_ops.contract.FixedBytesOps.clear_state_program() -> uint64:
 debug: inlining single reference block main_block@0 into main
-info: Writing fixed_bytes_ops/out_O2/FixedBytesBinaryOps.approval.teal
-info: Writing fixed_bytes_ops/out_O2/FixedBytesBinaryOps.clear.teal
-info: Writing fixed_bytes_ops/out_O2/FixedBytesBinaryOps.approval.bin
-info: Writing fixed_bytes_ops/out_O2/FixedBytesBinaryOps.clear.bin
-info: Writing fixed_bytes_ops/out_O2/FixedBytesBinaryOps.approval.stats.txt
-info: Writing fixed_bytes_ops/out_O2/FixedBytesBinaryOps.clear.stats.txt
-info: Writing fixed_bytes_ops/out_O2/FixedBytesBinaryOps.approval.puya.map
-info: Writing fixed_bytes_ops/out_O2/FixedBytesBinaryOps.clear.puya.map
+info: Writing fixed_bytes_ops/out_O2/FixedBytesOps.approval.teal
+info: Writing fixed_bytes_ops/out_O2/FixedBytesOps.clear.teal
+info: Writing fixed_bytes_ops/out_O2/FixedBytesOps.approval.bin
+info: Writing fixed_bytes_ops/out_O2/FixedBytesOps.clear.bin
+info: Writing fixed_bytes_ops/out_O2/FixedBytesOps.approval.stats.txt
+info: Writing fixed_bytes_ops/out_O2/FixedBytesOps.clear.stats.txt
+info: Writing fixed_bytes_ops/out_O2/FixedBytesOps.approval.puya.map
+info: Writing fixed_bytes_ops/out_O2/FixedBytesOps.clear.puya.map

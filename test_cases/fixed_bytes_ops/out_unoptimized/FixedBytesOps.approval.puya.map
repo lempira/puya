@@ -1,0 +1,3757 @@
+{
+  "version": 3,
+  "sources": [
+    "../contract.py"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AASQ;;;AAGA;;;AAGA;;;AAGA;;;AAGA;;;AAGA;;;AAGA;;;AAEO;AAAP;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AASG;AACC;AAGC;AACQ;AAAV;AAAP;AAJQ;AADD;AAQE;AACQ;AAAV;AAAP;AATO;AACC;AAWC;AACQ;;AAAV;AAAP;AAZQ;AADD;AAgBE;AACQ;;AAAV;AAAP;AAjBO;AACC;AAmBC;AACQ;AAAV;AAAP;AApBQ;AADD;AAwBE;AACQ;AAAV;AAAP;AAzBO;AACC;AA2BQ;AACQ;;;;AAAjB;AAAP;AA5BQ;AADD;AAgCS;AACQ;;;;AAAjB;AAAP;AAjCO;AAoCe;AAAP;AACQ;AAAhB;AAAP;;;;;AAOO;;AACC;AAAR;AACe;AAAR;AAAP;AAGO;AACC;AAAR;AACe;AAAR;AAAP;AAGO;AACC;AAAR;AACe;;AAAR;AAAP;;;;;AAMM;AAGK;AACQ;;;AAAZ;AAAP;AAEO;AACK;AACQ;;AAAb;AAAP;AARM;AAWH;AAAA;AAAA;AAAP;;;AAAA;;;;;;;AAGQ;;;;AAMG;AACA;AAIA;AAAP;AALO;AAMQ;AAAR;AAAP;AANO;AAOQ;AAAR;AAAP;AAPO;AAEA;;AAQA;AAAP;AAVO;AAWQ;;AAAR;AAAP;AAXO;AAYQ;;AAAR;AAAP;;AAGH;;;;;;;;AAGS;AAGC;AAAc;AAAd;AAAP;AAHM;AAMW;AAAJ;AAAA;AACQ;;;AAAd;AAAP;AAPM;AASU;;AAAJ;AAAA;AACQ;;;AAAb;AAAP;AAVM;AAaS;AAAA;AAAA;;AAAA;AAAA;AAAA;;AAAA;;AAAA;AAAA;;AAAA;;AAAA;;AAAA;AAAA;;AAAA;;AAAA;;AAAA;AAbT;AAaS;;AAAA;;AAAA;AACQ;;AAAhB;AAAP;AAdM;AAgBS;AAAA;AAAA;;AAAA;AAAA;AAAA;;AAAA;;AAAA;AAhBT;AAgBS;AAAA;;AAAA;AACQ;AAAhB;AAAP;AAjBM;AAmBS;AAAA;AAAA;;AAAA;AAAA;AAAA;;AAAA;;AAAA;AAnBT;AAmBS;;AAAA;;AAAA;AACQ;;AAAhB;AAAP;AAGQ;AAvBF;AAwBV;;;;;AAAA;;AAAA;;AAAA;AAAA;;;AAAA;;;AACQ;;AAAS;AAAT;AAAA;;;;;;;;;;;;;;AACG;;AAAS;AAAT;AAAP;AAGQ;AAAR;;AA7BM;AA8BV;;;;;;AAAA;;AAAA;AAAA;AAAA;;;AAAA;;;;;;;;;AACQ;;AAAS;AAAT;AAAA;;;;;;;;AACG;;AAAS;AAAT;AAAP;AAGO;;AAnCD;AAmCC;;;AAAP;AACO;;AApCD;AAoCC;;;AAAA;AAAP;AAGO;;AAvCD;AAuCC;;;AAAP;AACO;;AAxCD;AAwCC;;;AAAA;AAAP;;;;;AAOU;AACQ;AAAX;AAAP;AAGa;AACQ;AAAd;AAAP;AAGa;AACQ;AAAd;AAAP;AAG2C;AAA9B;AAAA;AAAA;AAAA;AAA8B;AACtB;AAAd;AAAP;AAbU;AAiBU;AAAb;AAAP;AAG0D;AACjC;AAAlB;AAAP;;AAGH;;;;;;AAGS;;AAEV;;;;;AAAA;;AAAA;;AAAA;AAAA;;;AAAA;;;AAFU;;AAEF;;AAAA;AAAA;;;AAAA;AAAA;;AAFE;;AAGa;;AAAA;AAAA;AAAR;;AAAA;AAAP;AACO;;AAAA;;AAAA;;AAAA;AAAA;AAAA;AAAA;AAJL;;AAI4C;;AAAA;AAAA;AAAvC;AAAP;AAEO;AANL;;AAMK;;;AAAP;AACO;AAAA;AAAA;AAAA;AAAA;AAPL;;AAOK;;;AAAP;;;;;;;;;;;;;",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "test_cases.fixed_bytes_ops.contract.FixedBytesOps.approval_program",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 1 0 2 4"
+    },
+    "7": {
+      "op": "bytecblock 0xabcd 0xff 0x0f 0xabcd1234 0xabcdef 0xf0 0x1234 0xcd12 0xffff"
+    },
+    "36": {
+      "op": "b main_block@0"
+    },
+    "39": {
+      "block": "main_block@0",
+      "stack_in": [],
+      "callsub": "test_cases.fixed_bytes_ops.contract.test_binary_ops",
+      "op": "callsub test_binary_ops"
+    },
+    "42": {
+      "callsub": "test_cases.fixed_bytes_ops.contract.test_augmented_assignment",
+      "op": "callsub test_augmented_assignment"
+    },
+    "45": {
+      "callsub": "test_cases.fixed_bytes_ops.contract.test_unary_ops",
+      "op": "callsub test_unary_ops"
+    },
+    "48": {
+      "callsub": "test_cases.fixed_bytes_ops.contract.test_comparison_ops",
+      "op": "callsub test_comparison_ops"
+    },
+    "51": {
+      "callsub": "test_cases.fixed_bytes_ops.contract.test_sequence_ops",
+      "op": "callsub test_sequence_ops"
+    },
+    "54": {
+      "callsub": "test_cases.fixed_bytes_ops.contract.test_construction",
+      "op": "callsub test_construction"
+    },
+    "57": {
+      "callsub": "test_cases.fixed_bytes_ops.contract.test_iteration",
+      "op": "callsub test_iteration"
+    },
+    "60": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "61": {
+      "op": "return",
+      "stack_out": []
+    },
+    "62": {
+      "subroutine": "_puya_lib.bytes_.is_substring",
+      "params": {
+        "item#0": "bytes",
+        "sequence#0": "bytes"
+      },
+      "block": "is_substring",
+      "stack_in": [],
+      "op": "proto 2 1"
+    },
+    "65": {
+      "op": "b is_substring_block@0"
+    },
+    "68": {
+      "block": "is_substring_block@0",
+      "stack_in": [],
+      "op": "intc_1 // 0",
+      "defined_out": [],
+      "stack_out": [
+        "start#0"
+      ]
+    },
+    "69": {
+      "op": "b is_substring_while_top@1"
+    },
+    "72": {
+      "block": "is_substring_while_top@1",
+      "stack_in": [
+        "start#0"
+      ],
+      "op": "frame_dig -2",
+      "defined_out": [
+        "item#0 (copy)"
+      ],
+      "stack_out": [
+        "start#0",
+        "item#0 (copy)"
+      ]
+    },
+    "74": {
+      "op": "len",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "tmp%0#0"
+      ]
+    },
+    "75": {
+      "op": "frame_dig 0",
+      "defined_out": [
+        "start#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "tmp%0#0",
+        "start#0"
+      ]
+    },
+    "77": {
+      "op": "+",
+      "defined_out": [
+        "start#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "tmp%1#0"
+      ]
+    },
+    "78": {
+      "op": "frame_dig -1",
+      "defined_out": [
+        "sequence#0 (copy)",
+        "start#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "tmp%1#0",
+        "sequence#0 (copy)"
+      ]
+    },
+    "80": {
+      "op": "len",
+      "defined_out": [
+        "start#0",
+        "tmp%1#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "tmp%1#0",
+        "tmp%2#0"
+      ]
+    },
+    "81": {
+      "op": "<=",
+      "defined_out": [
+        "start#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "tmp%3#0"
+      ]
+    },
+    "82": {
+      "op": "bz is_substring_after_while@5",
+      "stack_out": [
+        "start#0"
+      ]
+    },
+    "85": {
+      "op": "b is_substring_while_body@2"
+    },
+    "88": {
+      "block": "is_substring_while_body@2",
+      "stack_in": [
+        "start#0"
+      ],
+      "op": "frame_dig -2",
+      "defined_out": [
+        "item#0 (copy)"
+      ],
+      "stack_out": [
+        "start#0",
+        "item#0 (copy)"
+      ]
+    },
+    "90": {
+      "op": "len",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "tmp%4#0"
+      ]
+    },
+    "91": {
+      "op": "frame_dig 0",
+      "defined_out": [
+        "start#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "tmp%4#0",
+        "start#0"
+      ]
+    },
+    "93": {
+      "op": "dup",
+      "defined_out": [
+        "start#0",
+        "start#0 (copy)",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "tmp%4#0",
+        "start#0 (copy)",
+        "start#0 (copy)"
+      ]
+    },
+    "94": {
+      "op": "cover 2",
+      "stack_out": [
+        "start#0",
+        "start#0",
+        "tmp%4#0",
+        "start#0 (copy)"
+      ]
+    },
+    "96": {
+      "op": "+",
+      "defined_out": [
+        "start#0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "start#0",
+        "tmp%5#0"
+      ]
+    },
+    "97": {
+      "op": "frame_dig -1",
+      "defined_out": [
+        "sequence#0 (copy)",
+        "start#0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "start#0",
+        "tmp%5#0",
+        "sequence#0 (copy)"
+      ]
+    },
+    "99": {
+      "op": "uncover 2",
+      "stack_out": [
+        "start#0",
+        "tmp%5#0",
+        "sequence#0 (copy)",
+        "start#0"
+      ]
+    },
+    "101": {
+      "op": "uncover 2",
+      "stack_out": [
+        "start#0",
+        "sequence#0 (copy)",
+        "start#0",
+        "tmp%5#0"
+      ]
+    },
+    "103": {
+      "op": "substring3",
+      "defined_out": [
+        "start#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "tmp%6#0"
+      ]
+    },
+    "104": {
+      "op": "frame_dig -2",
+      "stack_out": [
+        "start#0",
+        "tmp%6#0",
+        "item#0 (copy)"
+      ]
+    },
+    "106": {
+      "op": "==",
+      "defined_out": [
+        "start#0",
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "tmp%7#0"
+      ]
+    },
+    "107": {
+      "op": "bz is_substring_after_if_else@4",
+      "stack_out": [
+        "start#0"
+      ]
+    },
+    "110": {
+      "op": "b is_substring_if_body@3"
+    },
+    "113": {
+      "block": "is_substring_if_body@3",
+      "stack_in": [
+        "start#0"
+      ],
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "start#0",
+        "1"
+      ]
+    },
+    "114": {
+      "op": "uncover 1"
+    },
+    "116": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "117": {
+      "block": "is_substring_after_if_else@4",
+      "stack_in": [
+        "start#0"
+      ],
+      "op": "frame_dig 0",
+      "defined_out": [
+        "start#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "start#0"
+      ]
+    },
+    "119": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1",
+        "start#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "start#0",
+        "1"
+      ]
+    },
+    "120": {
+      "op": "+",
+      "defined_out": [
+        "start#0",
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "start#0",
+        "tmp%8#0"
+      ]
+    },
+    "121": {
+      "op": "frame_bury 0",
+      "defined_out": [
+        "start#0"
+      ],
+      "stack_out": [
+        "start#0"
+      ]
+    },
+    "123": {
+      "op": "b is_substring_while_top@1"
+    },
+    "126": {
+      "block": "is_substring_after_while@5",
+      "stack_in": [
+        "start#0"
+      ],
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "start#0",
+        "0"
+      ]
+    },
+    "127": {
+      "op": "uncover 1"
+    },
+    "129": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "130": {
+      "subroutine": "test_cases.fixed_bytes_ops.contract.test_binary_ops",
+      "params": {},
+      "block": "test_binary_ops",
+      "stack_in": [],
+      "op": "b test_binary_ops_block@0"
+    },
+    "133": {
+      "block": "test_binary_ops_block@0",
+      "stack_in": [],
+      "op": "bytec_1 // 0xff",
+      "defined_out": [
+        "0xff"
+      ],
+      "stack_out": [
+        "0xff"
+      ]
+    },
+    "134": {
+      "op": "bytec_2 // 0x0f",
+      "defined_out": [
+        "0x0f",
+        "0xff"
+      ],
+      "stack_out": [
+        "0xff",
+        "0x0f"
+      ]
+    },
+    "135": {
+      "op": "b|",
+      "defined_out": [
+        "result#0"
+      ],
+      "stack_out": [
+        "result#0"
+      ]
+    },
+    "136": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "result#0",
+        "0xff"
+      ]
+    },
+    "137": {
+      "op": "==",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "138": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "139": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "0x0f"
+      ]
+    },
+    "140": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "0x0f",
+        "0xff"
+      ]
+    },
+    "141": {
+      "op": "b|",
+      "defined_out": [
+        "result#0"
+      ],
+      "stack_out": [
+        "result#0"
+      ]
+    },
+    "142": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "result#0",
+        "0xff"
+      ]
+    },
+    "143": {
+      "op": "==",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "144": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "145": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "0xff"
+      ]
+    },
+    "146": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "0xff",
+        "0x0f"
+      ]
+    },
+    "147": {
+      "op": "b^",
+      "defined_out": [
+        "result#0"
+      ],
+      "stack_out": [
+        "result#0"
+      ]
+    },
+    "148": {
+      "op": "bytec 5 // 0xf0",
+      "defined_out": [
+        "0xf0",
+        "result#0"
+      ],
+      "stack_out": [
+        "result#0",
+        "0xf0"
+      ]
+    },
+    "150": {
+      "op": "==",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "151": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "152": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "0x0f"
+      ]
+    },
+    "153": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "0x0f",
+        "0xff"
+      ]
+    },
+    "154": {
+      "op": "b^",
+      "defined_out": [
+        "result#0"
+      ],
+      "stack_out": [
+        "result#0"
+      ]
+    },
+    "155": {
+      "op": "bytec 5 // 0xf0",
+      "stack_out": [
+        "result#0",
+        "0xf0"
+      ]
+    },
+    "157": {
+      "op": "==",
+      "defined_out": [
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "tmp%7#0"
+      ]
+    },
+    "158": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "159": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "0xff"
+      ]
+    },
+    "160": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "0xff",
+        "0x0f"
+      ]
+    },
+    "161": {
+      "op": "b&",
+      "defined_out": [
+        "result#0"
+      ],
+      "stack_out": [
+        "result#0"
+      ]
+    },
+    "162": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "result#0",
+        "0x0f"
+      ]
+    },
+    "163": {
+      "op": "==",
+      "defined_out": [
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%9#0"
+      ]
+    },
+    "164": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "165": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "0x0f"
+      ]
+    },
+    "166": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "0x0f",
+        "0xff"
+      ]
+    },
+    "167": {
+      "op": "b&",
+      "defined_out": [
+        "result#0"
+      ],
+      "stack_out": [
+        "result#0"
+      ]
+    },
+    "168": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "result#0",
+        "0x0f"
+      ]
+    },
+    "169": {
+      "op": "==",
+      "defined_out": [
+        "tmp%11#0"
+      ],
+      "stack_out": [
+        "tmp%11#0"
+      ]
+    },
+    "170": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "171": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "0xff"
+      ]
+    },
+    "172": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "0xff",
+        "0x0f"
+      ]
+    },
+    "173": {
+      "op": "concat",
+      "defined_out": [
+        "concat_result#0"
+      ],
+      "stack_out": [
+        "concat_result#0"
+      ]
+    },
+    "174": {
+      "op": "pushbytes 0xff0f",
+      "defined_out": [
+        "0xff0f",
+        "concat_result#0"
+      ],
+      "stack_out": [
+        "concat_result#0",
+        "0xff0f"
+      ]
+    },
+    "178": {
+      "op": "==",
+      "defined_out": [
+        "tmp%13#0"
+      ],
+      "stack_out": [
+        "tmp%13#0"
+      ]
+    },
+    "179": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "180": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "0x0f"
+      ]
+    },
+    "181": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "0x0f",
+        "0xff"
+      ]
+    },
+    "182": {
+      "op": "concat",
+      "defined_out": [
+        "concat_result#0"
+      ],
+      "stack_out": [
+        "concat_result#0"
+      ]
+    },
+    "183": {
+      "op": "pushbytes 0x0fff",
+      "defined_out": [
+        "0x0fff",
+        "concat_result#0"
+      ],
+      "stack_out": [
+        "concat_result#0",
+        "0x0fff"
+      ]
+    },
+    "187": {
+      "op": "==",
+      "defined_out": [
+        "tmp%15#0"
+      ],
+      "stack_out": [
+        "tmp%15#0"
+      ]
+    },
+    "188": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "189": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "0xff"
+      ]
+    },
+    "190": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "0xff",
+        "0x0f"
+      ]
+    },
+    "191": {
+      "op": "b|",
+      "defined_out": [
+        "mixed_result#0"
+      ],
+      "stack_out": [
+        "mixed_result#0"
+      ]
+    },
+    "192": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "mixed_result#0",
+        "0xff"
+      ]
+    },
+    "193": {
+      "op": "==",
+      "defined_out": [
+        "tmp%17#0"
+      ],
+      "stack_out": [
+        "tmp%17#0"
+      ]
+    },
+    "194": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "195": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "196": {
+      "subroutine": "test_cases.fixed_bytes_ops.contract.test_augmented_assignment",
+      "params": {},
+      "block": "test_augmented_assignment",
+      "stack_in": [],
+      "op": "b test_augmented_assignment_block@0"
+    },
+    "199": {
+      "block": "test_augmented_assignment_block@0",
+      "stack_in": [],
+      "op": "bytec 5 // 0xf0",
+      "defined_out": [
+        "0xf0"
+      ],
+      "stack_out": [
+        "0xf0"
+      ]
+    },
+    "201": {
+      "op": "bytec_2 // 0x0f",
+      "defined_out": [
+        "0x0f",
+        "0xf0"
+      ],
+      "stack_out": [
+        "0xf0",
+        "0x0f"
+      ]
+    },
+    "202": {
+      "op": "b|",
+      "defined_out": [
+        "val1#1"
+      ],
+      "stack_out": [
+        "val1#1"
+      ]
+    },
+    "203": {
+      "op": "bytec_1 // 0xff",
+      "defined_out": [
+        "0xff",
+        "val1#1"
+      ],
+      "stack_out": [
+        "val1#1",
+        "0xff"
+      ]
+    },
+    "204": {
+      "op": "==",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "205": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "206": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "0xff"
+      ]
+    },
+    "207": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "0xff",
+        "0x0f"
+      ]
+    },
+    "208": {
+      "op": "b&",
+      "defined_out": [
+        "val2#1"
+      ],
+      "stack_out": [
+        "val2#1"
+      ]
+    },
+    "209": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "val2#1",
+        "0x0f"
+      ]
+    },
+    "210": {
+      "op": "==",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "211": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "212": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "0xff"
+      ]
+    },
+    "213": {
+      "op": "bytec_2 // 0x0f",
+      "stack_out": [
+        "0xff",
+        "0x0f"
+      ]
+    },
+    "214": {
+      "op": "b^",
+      "defined_out": [
+        "val3#1"
+      ],
+      "stack_out": [
+        "val3#1"
+      ]
+    },
+    "215": {
+      "op": "bytec 5 // 0xf0",
+      "stack_out": [
+        "val3#1",
+        "0xf0"
+      ]
+    },
+    "217": {
+      "op": "==",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "218": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "219": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "220": {
+      "subroutine": "test_cases.fixed_bytes_ops.contract.test_unary_ops",
+      "params": {},
+      "block": "test_unary_ops",
+      "stack_in": [],
+      "op": "b test_unary_ops_block@0"
+    },
+    "223": {
+      "block": "test_unary_ops_block@0",
+      "stack_in": [],
+      "op": "bytec_1 // 0xff",
+      "defined_out": [
+        "0xff"
+      ],
+      "stack_out": [
+        "0xff"
+      ]
+    },
+    "224": {
+      "op": "b~",
+      "defined_out": [
+        "inverted#0"
+      ],
+      "stack_out": [
+        "inverted#0"
+      ]
+    },
+    "225": {
+      "op": "pushbytes 0x00",
+      "defined_out": [
+        "0x00",
+        "inverted#0"
+      ],
+      "stack_out": [
+        "inverted#0",
+        "0x00"
+      ]
+    },
+    "228": {
+      "op": "==",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "229": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "230": {
+      "op": "bytec_2 // 0x0f",
+      "defined_out": [
+        "0x0f"
+      ],
+      "stack_out": [
+        "0x0f"
+      ]
+    },
+    "231": {
+      "op": "b~",
+      "defined_out": [
+        "inverted2#0"
+      ],
+      "stack_out": [
+        "inverted2#0"
+      ]
+    },
+    "232": {
+      "op": "bytec 5 // 0xf0",
+      "defined_out": [
+        "0xf0",
+        "inverted2#0"
+      ],
+      "stack_out": [
+        "inverted2#0",
+        "0xf0"
+      ]
+    },
+    "234": {
+      "op": "==",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "235": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "236": {
+      "op": "bytec_1 // 0xff",
+      "stack_out": [
+        "0xff"
+      ]
+    },
+    "237": {
+      "op": "len",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "238": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0",
+        "0"
+      ]
+    },
+    "239": {
+      "op": "!=",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "240": {
+      "op": "bz test_unary_ops_else_body@2",
+      "stack_out": []
+    },
+    "243": {
+      "op": "b test_unary_ops_if_body@1"
+    },
+    "246": {
+      "block": "test_unary_ops_if_body@1",
+      "stack_in": [],
+      "op": "b test_unary_ops_after_if_else@3"
+    },
+    "249": {
+      "block": "test_unary_ops_after_if_else@3",
+      "stack_in": [],
+      "retsub": true,
+      "op": "retsub"
+    },
+    "250": {
+      "error": "Non-zero FixedBytes should be truthy",
+      "block": "test_unary_ops_else_body@2",
+      "stack_in": [],
+      "op": "err // Non-zero FixedBytes should be truthy"
+    },
+    "251": {
+      "subroutine": "test_cases.fixed_bytes_ops.contract.test_comparison_ops",
+      "params": {},
+      "block": "test_comparison_ops",
+      "stack_in": [],
+      "op": "b test_comparison_ops_block@0"
+    },
+    "254": {
+      "block": "test_comparison_ops_block@0",
+      "stack_in": [],
+      "op": "bytec_0 // 0xabcd",
+      "defined_out": [
+        "0xabcd"
+      ],
+      "stack_out": [
+        "0xabcd"
+      ]
+    },
+    "255": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd",
+        "0xabcd"
+      ]
+    },
+    "256": {
+      "op": "==",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "257": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "258": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd"
+      ]
+    },
+    "259": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd",
+        "0xabcd"
+      ]
+    },
+    "260": {
+      "op": "==",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "261": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "262": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd"
+      ]
+    },
+    "263": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd",
+        "0xabcd"
+      ]
+    },
+    "264": {
+      "op": "==",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "265": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "266": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd"
+      ]
+    },
+    "267": {
+      "op": "bytec 6 // 0x1234",
+      "defined_out": [
+        "0x1234",
+        "0xabcd"
+      ],
+      "stack_out": [
+        "0xabcd",
+        "0x1234"
+      ]
+    },
+    "269": {
+      "op": "!=",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "270": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "271": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd"
+      ]
+    },
+    "272": {
+      "op": "bytec 6 // 0x1234",
+      "stack_out": [
+        "0xabcd",
+        "0x1234"
+      ]
+    },
+    "274": {
+      "op": "!=",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "275": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "276": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd"
+      ]
+    },
+    "277": {
+      "op": "bytec 6 // 0x1234",
+      "stack_out": [
+        "0xabcd",
+        "0x1234"
+      ]
+    },
+    "279": {
+      "op": "!=",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "280": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "281": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "282": {
+      "subroutine": "test_cases.fixed_bytes_ops.contract.test_sequence_ops",
+      "params": {},
+      "block": "test_sequence_ops",
+      "stack_in": [],
+      "op": "proto 0 0"
+    },
+    "285": {
+      "op": "pushbytes \"\"",
+      "stack_out": [
+        "reverse_index_internal%1#0"
+      ]
+    },
+    "287": {
+      "op": "b test_sequence_ops_block@0"
+    },
+    "290": {
+      "block": "test_sequence_ops_block@0",
+      "stack_in": [
+        "reverse_index_internal%1#0"
+      ],
+      "op": "bytec_3 // 0xabcd1234",
+      "defined_out": [
+        "0xabcd1234"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234"
+      ]
+    },
+    "291": {
+      "op": "len",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "tmp%0#0"
+      ]
+    },
+    "292": {
+      "op": "intc_3 // 4",
+      "defined_out": [
+        "4",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "tmp%0#0",
+        "4"
+      ]
+    },
+    "293": {
+      "op": "==",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "tmp%1#0"
+      ]
+    },
+    "294": {
+      "op": "assert",
+      "stack_out": [
+        "reverse_index_internal%1#0"
+      ]
+    },
+    "295": {
+      "op": "bytec_3 // 0xabcd1234",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234"
+      ]
+    },
+    "296": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0",
+        "0xabcd1234"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234",
+        "0"
+      ]
+    },
+    "297": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "0",
+        "0xabcd1234",
+        "1"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234",
+        "0",
+        "1"
+      ]
+    },
+    "298": {
+      "op": "extract3",
+      "defined_out": [
+        "first_byte#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "first_byte#0"
+      ]
+    },
+    "299": {
+      "op": "pushbytes 0xab",
+      "defined_out": [
+        "0xab",
+        "first_byte#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "first_byte#0",
+        "0xab"
+      ]
+    },
+    "302": {
+      "op": "==",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "tmp%2#0"
+      ]
+    },
+    "303": {
+      "op": "assert",
+      "stack_out": [
+        "reverse_index_internal%1#0"
+      ]
+    },
+    "304": {
+      "op": "bytec_3 // 0xabcd1234",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234"
+      ]
+    },
+    "305": {
+      "op": "pushint 3 // 3",
+      "defined_out": [
+        "0xabcd1234",
+        "3"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234",
+        "3"
+      ]
+    },
+    "307": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234",
+        "3",
+        "1"
+      ]
+    },
+    "308": {
+      "op": "extract3",
+      "defined_out": [
+        "last_byte#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "last_byte#0"
+      ]
+    },
+    "309": {
+      "op": "pushbytes 0x34",
+      "defined_out": [
+        "0x34",
+        "last_byte#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "last_byte#0",
+        "0x34"
+      ]
+    },
+    "312": {
+      "op": "==",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "tmp%3#0"
+      ]
+    },
+    "313": {
+      "op": "assert",
+      "stack_out": [
+        "reverse_index_internal%1#0"
+      ]
+    },
+    "314": {
+      "op": "bytec_3 // 0xabcd1234",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234"
+      ]
+    },
+    "315": {
+      "op": "len",
+      "defined_out": [
+        "length%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%0#0"
+      ]
+    },
+    "316": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%0#0",
+        "1"
+      ]
+    },
+    "317": {
+      "op": "dig 1",
+      "defined_out": [
+        "1",
+        "length%0#0",
+        "length%0#0 (copy)"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%0#0",
+        "1",
+        "length%0#0 (copy)"
+      ]
+    },
+    "319": {
+      "op": ">=",
+      "defined_out": [
+        "is_out_of_bounds%0#0",
+        "length%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%0#0",
+        "is_out_of_bounds%0#0"
+      ]
+    },
+    "320": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%0#0",
+        "is_out_of_bounds%0#0",
+        "1"
+      ]
+    },
+    "321": {
+      "op": "dig 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%0#0",
+        "is_out_of_bounds%0#0",
+        "1",
+        "length%0#0 (copy)"
+      ]
+    },
+    "323": {
+      "op": "uncover 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%0#0",
+        "1",
+        "length%0#0 (copy)",
+        "is_out_of_bounds%0#0"
+      ]
+    },
+    "325": {
+      "op": "select",
+      "defined_out": [
+        "bounded_index%0#0",
+        "length%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%0#0",
+        "bounded_index%0#0"
+      ]
+    },
+    "326": {
+      "op": "cover 1",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%0#0",
+        "length%0#0"
+      ]
+    },
+    "328": {
+      "op": "pushint 3 // 3",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%0#0",
+        "length%0#0",
+        "3"
+      ]
+    },
+    "330": {
+      "op": "dig 1",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%0#0",
+        "length%0#0",
+        "3",
+        "length%0#0 (copy)"
+      ]
+    },
+    "332": {
+      "op": ">=",
+      "defined_out": [
+        "bounded_index%0#0",
+        "is_out_of_bounds%1#0",
+        "length%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%0#0",
+        "length%0#0",
+        "is_out_of_bounds%1#0"
+      ]
+    },
+    "333": {
+      "op": "pushint 3 // 3",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%0#0",
+        "length%0#0",
+        "is_out_of_bounds%1#0",
+        "3"
+      ]
+    },
+    "335": {
+      "op": "uncover 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%0#0",
+        "is_out_of_bounds%1#0",
+        "3",
+        "length%0#0"
+      ]
+    },
+    "337": {
+      "op": "uncover 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%0#0",
+        "3",
+        "length%0#0",
+        "is_out_of_bounds%1#0"
+      ]
+    },
+    "339": {
+      "op": "select",
+      "defined_out": [
+        "bounded_index%0#0",
+        "bounded_index%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%0#0",
+        "bounded_index%1#0"
+      ]
+    },
+    "340": {
+      "op": "bytec_3 // 0xabcd1234",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%0#0",
+        "bounded_index%1#0",
+        "0xabcd1234"
+      ]
+    },
+    "341": {
+      "op": "uncover 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%1#0",
+        "0xabcd1234",
+        "bounded_index%0#0"
+      ]
+    },
+    "343": {
+      "op": "uncover 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234",
+        "bounded_index%0#0",
+        "bounded_index%1#0"
+      ]
+    },
+    "345": {
+      "op": "substring3",
+      "defined_out": [
+        "slice_result#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "slice_result#0"
+      ]
+    },
+    "346": {
+      "op": "bytec 7 // 0xcd12",
+      "defined_out": [
+        "0xcd12",
+        "slice_result#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "slice_result#0",
+        "0xcd12"
+      ]
+    },
+    "348": {
+      "op": "==",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "tmp%5#0"
+      ]
+    },
+    "349": {
+      "op": "assert",
+      "stack_out": [
+        "reverse_index_internal%1#0"
+      ]
+    },
+    "350": {
+      "op": "bytec_3 // 0xabcd1234",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234"
+      ]
+    },
+    "351": {
+      "op": "len",
+      "defined_out": [
+        "length%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%1#0"
+      ]
+    },
+    "352": {
+      "op": "intc_2 // 2",
+      "defined_out": [
+        "2",
+        "length%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%1#0",
+        "2"
+      ]
+    },
+    "353": {
+      "op": "dig 1",
+      "defined_out": [
+        "2",
+        "length%1#0",
+        "length%1#0 (copy)"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%1#0",
+        "2",
+        "length%1#0 (copy)"
+      ]
+    },
+    "355": {
+      "op": ">=",
+      "defined_out": [
+        "is_out_of_bounds%2#0",
+        "length%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%1#0",
+        "is_out_of_bounds%2#0"
+      ]
+    },
+    "356": {
+      "op": "intc_2 // 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%1#0",
+        "is_out_of_bounds%2#0",
+        "2"
+      ]
+    },
+    "357": {
+      "op": "uncover 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "is_out_of_bounds%2#0",
+        "2",
+        "length%1#0"
+      ]
+    },
+    "359": {
+      "op": "uncover 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "2",
+        "length%1#0",
+        "is_out_of_bounds%2#0"
+      ]
+    },
+    "361": {
+      "op": "select",
+      "defined_out": [
+        "bounded_index%2#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%2#0"
+      ]
+    },
+    "362": {
+      "op": "bytec_3 // 0xabcd1234",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%2#0",
+        "0xabcd1234"
+      ]
+    },
+    "363": {
+      "op": "intc_1 // 0",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "bounded_index%2#0",
+        "0xabcd1234",
+        "0"
+      ]
+    },
+    "364": {
+      "op": "uncover 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234",
+        "0",
+        "bounded_index%2#0"
+      ]
+    },
+    "366": {
+      "op": "substring3",
+      "defined_out": [
+        "slice_result#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "slice_result#0"
+      ]
+    },
+    "367": {
+      "op": "bytec_0 // 0xabcd",
+      "defined_out": [
+        "0xabcd",
+        "slice_result#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "slice_result#0",
+        "0xabcd"
+      ]
+    },
+    "368": {
+      "op": "==",
+      "defined_out": [
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "tmp%7#0"
+      ]
+    },
+    "369": {
+      "op": "assert",
+      "stack_out": [
+        "reverse_index_internal%1#0"
+      ]
+    },
+    "370": {
+      "op": "bytec_3 // 0xabcd1234",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234"
+      ]
+    },
+    "371": {
+      "op": "len",
+      "defined_out": [
+        "length%2#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%2#0"
+      ]
+    },
+    "372": {
+      "op": "intc_2 // 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%2#0",
+        "2"
+      ]
+    },
+    "373": {
+      "op": "dig 1",
+      "defined_out": [
+        "2",
+        "length%2#0",
+        "length%2#0 (copy)"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%2#0",
+        "2",
+        "length%2#0 (copy)"
+      ]
+    },
+    "375": {
+      "op": ">=",
+      "defined_out": [
+        "is_out_of_bounds%3#0",
+        "length%2#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%2#0",
+        "is_out_of_bounds%3#0"
+      ]
+    },
+    "376": {
+      "op": "intc_2 // 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%2#0",
+        "is_out_of_bounds%3#0",
+        "2"
+      ]
+    },
+    "377": {
+      "op": "dig 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%2#0",
+        "is_out_of_bounds%3#0",
+        "2",
+        "length%2#0 (copy)"
+      ]
+    },
+    "379": {
+      "op": "uncover 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%2#0",
+        "2",
+        "length%2#0 (copy)",
+        "is_out_of_bounds%3#0"
+      ]
+    },
+    "381": {
+      "op": "select",
+      "defined_out": [
+        "bounded_index%3#0",
+        "length%2#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%2#0",
+        "bounded_index%3#0"
+      ]
+    },
+    "382": {
+      "op": "bytec_3 // 0xabcd1234",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%2#0",
+        "bounded_index%3#0",
+        "0xabcd1234"
+      ]
+    },
+    "383": {
+      "op": "uncover 1",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "length%2#0",
+        "0xabcd1234",
+        "bounded_index%3#0"
+      ]
+    },
+    "385": {
+      "op": "uncover 2",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "0xabcd1234",
+        "bounded_index%3#0",
+        "length%2#0"
+      ]
+    },
+    "387": {
+      "op": "substring3",
+      "defined_out": [
+        "slice_result#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "slice_result#0"
+      ]
+    },
+    "388": {
+      "op": "bytec 6 // 0x1234",
+      "defined_out": [
+        "0x1234",
+        "slice_result#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "slice_result#0",
+        "0x1234"
+      ]
+    },
+    "390": {
+      "op": "==",
+      "defined_out": [
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "tmp%9#0"
+      ]
+    },
+    "391": {
+      "op": "assert",
+      "stack_out": [
+        "reverse_index_internal%1#0"
+      ]
+    },
+    "392": {
+      "op": "intc_1 // 0",
+      "defined_out": [],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0"
+      ]
+    },
+    "393": {
+      "op": "bytec_3 // 0xabcd1234",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "0xabcd1234"
+      ]
+    },
+    "394": {
+      "op": "len",
+      "defined_out": [
+        "bytes_length%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0"
+      ]
+    },
+    "395": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "bytes_length%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "396": {
+      "op": "b test_sequence_ops_for_header@1"
+    },
+    "399": {
+      "block": "test_sequence_ops_for_header@1",
+      "stack_in": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "frame_dig 3",
+      "defined_out": [
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "401": {
+      "op": "frame_dig 2",
+      "defined_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "bytes_length%0#0"
+      ]
+    },
+    "403": {
+      "op": "<",
+      "defined_out": [
+        "bytes_length%0#0",
+        "continue_looping%0#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "continue_looping%0#0"
+      ]
+    },
+    "404": {
+      "op": "bz test_sequence_ops_after_for@4",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "407": {
+      "op": "b test_sequence_ops_for_body@2"
+    },
+    "410": {
+      "block": "test_sequence_ops_for_body@2",
+      "stack_in": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "frame_dig 1",
+      "defined_out": [
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "count#0"
+      ]
+    },
+    "412": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1",
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "count#0",
+        "1"
+      ]
+    },
+    "413": {
+      "op": "+",
+      "defined_out": [
+        "count#0",
+        "tmp%10#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "tmp%10#0"
+      ]
+    },
+    "414": {
+      "op": "frame_bury 1",
+      "defined_out": [
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "416": {
+      "op": "b test_sequence_ops_for_footer@3"
+    },
+    "419": {
+      "block": "test_sequence_ops_for_footer@3",
+      "stack_in": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "frame_dig 3",
+      "defined_out": [
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "421": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "1"
+      ]
+    },
+    "422": {
+      "op": "+",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "423": {
+      "op": "frame_bury 3",
+      "defined_out": [
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "425": {
+      "op": "b test_sequence_ops_for_header@1"
+    },
+    "428": {
+      "block": "test_sequence_ops_after_for@4",
+      "stack_in": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "frame_dig 1",
+      "defined_out": [
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "count#0"
+      ]
+    },
+    "430": {
+      "op": "intc_3 // 4",
+      "defined_out": [
+        "4",
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "count#0",
+        "4"
+      ]
+    },
+    "431": {
+      "op": "==",
+      "defined_out": [
+        "count#0",
+        "tmp%11#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "tmp%11#0"
+      ]
+    },
+    "432": {
+      "op": "assert",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "433": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0",
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0"
+      ]
+    },
+    "434": {
+      "op": "frame_bury 1",
+      "defined_out": [
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "436": {
+      "op": "bytec_3 // 0xabcd1234",
+      "defined_out": [
+        "0xabcd1234",
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0xabcd1234"
+      ]
+    },
+    "437": {
+      "op": "len",
+      "defined_out": [
+        "bytes_length%1#0",
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "bytes_length%1#0"
+      ]
+    },
+    "438": {
+      "op": "frame_bury 0",
+      "defined_out": [
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "440": {
+      "op": "b test_sequence_ops_for_header@5"
+    },
+    "443": {
+      "block": "test_sequence_ops_for_header@5",
+      "stack_in": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "frame_dig 0",
+      "defined_out": [
+        "reverse_index_internal%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "reverse_index_internal%1#0"
+      ]
+    },
+    "445": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0",
+        "reverse_index_internal%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "reverse_index_internal%1#0",
+        "0"
+      ]
+    },
+    "446": {
+      "op": ">",
+      "defined_out": [
+        "continue_looping%1#0",
+        "reverse_index_internal%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "continue_looping%1#0"
+      ]
+    },
+    "447": {
+      "op": "bz test_sequence_ops_after_for@8",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "450": {
+      "op": "b test_sequence_ops_for_body@6"
+    },
+    "453": {
+      "block": "test_sequence_ops_for_body@6",
+      "stack_in": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "frame_dig 0",
+      "defined_out": [
+        "reverse_index_internal%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "reverse_index_internal%1#0"
+      ]
+    },
+    "455": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1",
+        "reverse_index_internal%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "reverse_index_internal%1#0",
+        "1"
+      ]
+    },
+    "456": {
+      "op": "-",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "reverse_index_internal%1#0"
+      ]
+    },
+    "457": {
+      "op": "frame_bury 0",
+      "defined_out": [
+        "reverse_index_internal%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "459": {
+      "op": "frame_dig 1",
+      "defined_out": [
+        "count#0",
+        "reverse_index_internal%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "count#0"
+      ]
+    },
+    "461": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "count#0",
+        "1"
+      ]
+    },
+    "462": {
+      "op": "+",
+      "defined_out": [
+        "count#0",
+        "reverse_index_internal%1#0",
+        "tmp%12#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "tmp%12#0"
+      ]
+    },
+    "463": {
+      "op": "frame_bury 1",
+      "defined_out": [
+        "count#0",
+        "reverse_index_internal%1#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "465": {
+      "op": "b test_sequence_ops_for_footer@7"
+    },
+    "468": {
+      "block": "test_sequence_ops_for_footer@7",
+      "stack_in": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "b test_sequence_ops_for_header@5"
+    },
+    "471": {
+      "block": "test_sequence_ops_after_for@8",
+      "stack_in": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "frame_dig 1",
+      "defined_out": [
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "count#0"
+      ]
+    },
+    "473": {
+      "op": "intc_3 // 4",
+      "defined_out": [
+        "4",
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "count#0",
+        "4"
+      ]
+    },
+    "474": {
+      "op": "==",
+      "defined_out": [
+        "count#0",
+        "tmp%13#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "tmp%13#0"
+      ]
+    },
+    "475": {
+      "op": "assert",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "476": {
+      "op": "bytec 7 // 0xcd12",
+      "defined_out": [
+        "0xcd12",
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0xcd12"
+      ]
+    },
+    "478": {
+      "op": "bytec_3 // 0xabcd1234",
+      "defined_out": [
+        "0xabcd1234",
+        "0xcd12",
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0xcd12",
+        "0xabcd1234"
+      ]
+    },
+    "479": {
+      "callsub": "_puya_lib.bytes_.is_substring",
+      "op": "callsub is_substring",
+      "defined_out": [
+        "count#0",
+        "tmp%14#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "tmp%14#0"
+      ]
+    },
+    "482": {
+      "op": "assert",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "483": {
+      "op": "bytec 8 // 0xffff",
+      "defined_out": [
+        "0xffff",
+        "count#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0xffff"
+      ]
+    },
+    "485": {
+      "op": "bytec_3 // 0xabcd1234",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0xffff",
+        "0xabcd1234"
+      ]
+    },
+    "486": {
+      "callsub": "_puya_lib.bytes_.is_substring",
+      "op": "callsub is_substring",
+      "defined_out": [
+        "count#0",
+        "tmp%15#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "tmp%15#0"
+      ]
+    },
+    "489": {
+      "op": "!",
+      "defined_out": [
+        "count#0",
+        "tmp%16#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "tmp%16#0"
+      ]
+    },
+    "490": {
+      "op": "assert",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "491": {
+      "op": "bytec 7 // 0xcd12",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0xcd12"
+      ]
+    },
+    "493": {
+      "op": "bytec_3 // 0xabcd1234",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0xcd12",
+        "0xabcd1234"
+      ]
+    },
+    "494": {
+      "callsub": "_puya_lib.bytes_.is_substring",
+      "op": "callsub is_substring",
+      "defined_out": [
+        "count#0",
+        "tmp%17#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "tmp%17#0"
+      ]
+    },
+    "497": {
+      "op": "assert",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "498": {
+      "op": "bytec 8 // 0xffff",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0xffff"
+      ]
+    },
+    "500": {
+      "op": "bytec_3 // 0xabcd1234",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0xffff",
+        "0xabcd1234"
+      ]
+    },
+    "501": {
+      "callsub": "_puya_lib.bytes_.is_substring",
+      "op": "callsub is_substring",
+      "defined_out": [
+        "count#0",
+        "tmp%18#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "tmp%18#0"
+      ]
+    },
+    "504": {
+      "op": "!",
+      "defined_out": [
+        "count#0",
+        "tmp%19#0"
+      ],
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "tmp%19#0"
+      ]
+    },
+    "505": {
+      "op": "assert",
+      "stack_out": [
+        "reverse_index_internal%1#0",
+        "count#0",
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "506": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "507": {
+      "subroutine": "test_cases.fixed_bytes_ops.contract.test_construction",
+      "params": {},
+      "block": "test_construction",
+      "stack_in": [],
+      "op": "b test_construction_block@0"
+    },
+    "510": {
+      "block": "test_construction_block@0",
+      "stack_in": [],
+      "op": "bytec_0 // 0xabcd",
+      "defined_out": [
+        "0xabcd"
+      ],
+      "stack_out": [
+        "0xabcd"
+      ]
+    },
+    "511": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd",
+        "0xabcd"
+      ]
+    },
+    "512": {
+      "op": "==",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "513": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "514": {
+      "op": "bytec_0 // base64(q80=)",
+      "defined_out": [
+        "q80="
+      ],
+      "stack_out": [
+        "q80="
+      ]
+    },
+    "515": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "q80=",
+        "0xabcd"
+      ]
+    },
+    "516": {
+      "op": "==",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "517": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "518": {
+      "op": "bytec_0 // base32(VPGQ)",
+      "defined_out": [
+        "VPGQ"
+      ],
+      "stack_out": [
+        "VPGQ"
+      ]
+    },
+    "519": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "VPGQ",
+        "0xabcd"
+      ]
+    },
+    "520": {
+      "op": "==",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "521": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "522": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd"
+      ]
+    },
+    "523": {
+      "op": "len",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "524": {
+      "op": "intc_2 // 2",
+      "defined_out": [
+        "2",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0",
+        "2"
+      ]
+    },
+    "525": {
+      "op": "==",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "526": {
+      "error": "Length must be {fixedType.length}",
+      "op": "assert // Length must be {fixedType.length}",
+      "stack_out": []
+    },
+    "527": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd"
+      ]
+    },
+    "528": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd",
+        "0xabcd"
+      ]
+    },
+    "529": {
+      "op": "==",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "530": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "531": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd"
+      ]
+    },
+    "532": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd",
+        "0xabcd"
+      ]
+    },
+    "533": {
+      "op": "==",
+      "defined_out": [
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0"
+      ]
+    },
+    "534": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "535": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd"
+      ]
+    },
+    "536": {
+      "op": "bytec_0 // 0xabcd",
+      "stack_out": [
+        "0xabcd",
+        "0xabcd"
+      ]
+    },
+    "537": {
+      "op": "==",
+      "defined_out": [
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "tmp%7#0"
+      ]
+    },
+    "538": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "539": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "540": {
+      "subroutine": "test_cases.fixed_bytes_ops.contract.test_iteration",
+      "params": {},
+      "block": "test_iteration",
+      "stack_in": [],
+      "op": "proto 0 0"
+    },
+    "543": {
+      "op": "b test_iteration_block@0"
+    },
+    "546": {
+      "block": "test_iteration_block@0",
+      "stack_in": [],
+      "op": "bytec 4 // 0xabcdef",
+      "defined_out": [
+        "0xabcdef"
+      ],
+      "stack_out": [
+        "0xabcdef"
+      ]
+    },
+    "548": {
+      "op": "len",
+      "defined_out": [
+        "bytes_length%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0"
+      ]
+    },
+    "549": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "bytes_length%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "550": {
+      "op": "b test_iteration_for_header@1"
+    },
+    "553": {
+      "block": "test_iteration_for_header@1",
+      "stack_in": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "frame_dig 1",
+      "defined_out": [
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "555": {
+      "op": "frame_dig 0",
+      "defined_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "bytes_length%0#0"
+      ]
+    },
+    "557": {
+      "op": "<",
+      "defined_out": [
+        "bytes_length%0#0",
+        "continue_looping%0#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "continue_looping%0#0"
+      ]
+    },
+    "558": {
+      "op": "bz test_iteration_after_for@4",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "561": {
+      "op": "b test_iteration_for_body@2"
+    },
+    "564": {
+      "block": "test_iteration_for_body@2",
+      "stack_in": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "bytec 4 // 0xabcdef",
+      "defined_out": [
+        "0xabcdef"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0xabcdef"
+      ]
+    },
+    "566": {
+      "op": "frame_dig 1",
+      "defined_out": [
+        "0xabcdef",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0xabcdef",
+        "item_index_internal%0#0"
+      ]
+    },
+    "568": {
+      "op": "dup",
+      "defined_out": [
+        "0xabcdef",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0 (copy)"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "0xabcdef",
+        "item_index_internal%0#0 (copy)",
+        "item_index_internal%0#0 (copy)"
+      ]
+    },
+    "569": {
+      "op": "cover 2",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "0xabcdef",
+        "item_index_internal%0#0 (copy)"
+      ]
+    },
+    "571": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "0xabcdef",
+        "1",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0 (copy)"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "0xabcdef",
+        "item_index_internal%0#0 (copy)",
+        "1"
+      ]
+    },
+    "572": {
+      "op": "extract3",
+      "defined_out": [
+        "byte#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "byte#0"
+      ]
+    },
+    "573": {
+      "op": "cover 1",
+      "defined_out": [
+        "byte#0",
+        "idx#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "idx#0"
+      ]
+    },
+    "575": {
+      "op": "bytec 4 // 0xabcdef",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "idx#0",
+        "0xabcdef"
+      ]
+    },
+    "577": {
+      "op": "dig 1",
+      "defined_out": [
+        "0xabcdef",
+        "byte#0",
+        "idx#0",
+        "idx#0 (copy)",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "idx#0",
+        "0xabcdef",
+        "idx#0 (copy)"
+      ]
+    },
+    "579": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "idx#0",
+        "0xabcdef",
+        "idx#0 (copy)",
+        "1"
+      ]
+    },
+    "580": {
+      "op": "extract3",
+      "defined_out": [
+        "byte#0",
+        "extract%0#0",
+        "idx#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "idx#0",
+        "extract%0#0"
+      ]
+    },
+    "581": {
+      "op": "dig 2",
+      "defined_out": [
+        "byte#0",
+        "byte#0 (copy)",
+        "extract%0#0",
+        "idx#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "idx#0",
+        "extract%0#0",
+        "byte#0 (copy)"
+      ]
+    },
+    "583": {
+      "op": "==",
+      "defined_out": [
+        "byte#0",
+        "idx#0",
+        "item_index_internal%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "idx#0",
+        "tmp%0#0"
+      ]
+    },
+    "584": {
+      "op": "assert",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "idx#0"
+      ]
+    },
+    "585": {
+      "op": "dig 1",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "idx#0",
+        "byte#0 (copy)"
+      ]
+    },
+    "587": {
+      "op": "cover 1",
+      "defined_out": [
+        "byte#0",
+        "idx#0",
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "reinterpret_bytes[1]%0#0",
+        "idx#0"
+      ]
+    },
+    "589": {
+      "op": "dig 2",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "reinterpret_bytes[1]%0#0",
+        "idx#0",
+        "byte#0 (copy)"
+      ]
+    },
+    "591": {
+      "op": "len",
+      "defined_out": [
+        "byte#0",
+        "idx#0",
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%0#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "reinterpret_bytes[1]%0#0",
+        "idx#0",
+        "tmp%1#0"
+      ]
+    },
+    "592": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "reinterpret_bytes[1]%0#0",
+        "idx#0",
+        "tmp%1#0",
+        "1"
+      ]
+    },
+    "593": {
+      "op": "==",
+      "defined_out": [
+        "byte#0",
+        "idx#0",
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%0#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "reinterpret_bytes[1]%0#0",
+        "idx#0",
+        "tmp%2#0"
+      ]
+    },
+    "594": {
+      "error": "Length must be {fixedType.length}",
+      "op": "assert // Length must be {fixedType.length}",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "reinterpret_bytes[1]%0#0",
+        "idx#0"
+      ]
+    },
+    "595": {
+      "op": "bytec 4 // 0xabcdef",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "reinterpret_bytes[1]%0#0",
+        "idx#0",
+        "0xabcdef"
+      ]
+    },
+    "597": {
+      "op": "uncover 1",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "reinterpret_bytes[1]%0#0",
+        "0xabcdef",
+        "idx#0"
+      ]
+    },
+    "599": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "reinterpret_bytes[1]%0#0",
+        "0xabcdef",
+        "idx#0",
+        "1"
+      ]
+    },
+    "600": {
+      "op": "extract3",
+      "defined_out": [
+        "byte#0",
+        "extract%1#0",
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "reinterpret_bytes[1]%0#0",
+        "extract%1#0"
+      ]
+    },
+    "601": {
+      "op": "==",
+      "defined_out": [
+        "byte#0",
+        "item_index_internal%0#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "tmp%3#0"
+      ]
+    },
+    "602": {
+      "op": "assert",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0"
+      ]
+    },
+    "603": {
+      "op": "dup",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "byte#0 (copy)"
+      ]
+    },
+    "604": {
+      "op": "bytec 4 // 0xabcdef",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "byte#0 (copy)",
+        "0xabcdef"
+      ]
+    },
+    "606": {
+      "callsub": "_puya_lib.bytes_.is_substring",
+      "op": "callsub is_substring",
+      "defined_out": [
+        "byte#0",
+        "item_index_internal%0#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0",
+        "tmp%4#0"
+      ]
+    },
+    "609": {
+      "op": "assert",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "byte#0"
+      ]
+    },
+    "610": {
+      "op": "dup",
+      "defined_out": [
+        "byte#0",
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%1#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%1#0",
+        "byte#0"
+      ]
+    },
+    "611": {
+      "op": "len",
+      "defined_out": [
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%1#0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%1#0",
+        "tmp%5#0"
+      ]
+    },
+    "612": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%1#0",
+        "tmp%5#0",
+        "1"
+      ]
+    },
+    "613": {
+      "op": "==",
+      "defined_out": [
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%1#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%1#0",
+        "tmp%6#0"
+      ]
+    },
+    "614": {
+      "error": "Length must be {fixedType.length}",
+      "op": "assert // Length must be {fixedType.length}",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%1#0"
+      ]
+    },
+    "615": {
+      "op": "bytec 4 // 0xabcdef",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "reinterpret_bytes[1]%1#0",
+        "0xabcdef"
+      ]
+    },
+    "617": {
+      "callsub": "_puya_lib.bytes_.is_substring",
+      "op": "callsub is_substring",
+      "defined_out": [
+        "item_index_internal%0#0",
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "tmp%7#0"
+      ]
+    },
+    "620": {
+      "op": "assert",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "621": {
+      "op": "b test_iteration_for_footer@3"
+    },
+    "624": {
+      "block": "test_iteration_for_footer@3",
+      "stack_in": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "frame_dig 1",
+      "defined_out": [
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "626": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "1"
+      ]
+    },
+    "627": {
+      "op": "+",
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "628": {
+      "op": "frame_bury 1",
+      "defined_out": [
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "630": {
+      "op": "b test_iteration_for_header@1"
+    },
+    "633": {
+      "block": "test_iteration_after_for@4",
+      "stack_in": [
+        "bytes_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "retsub": true,
+      "op": "retsub"
+    }
+  }
+}

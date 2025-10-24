@@ -1,3 +1,0 @@
-main test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program:
-    block@0: // L19
-        return 1u
