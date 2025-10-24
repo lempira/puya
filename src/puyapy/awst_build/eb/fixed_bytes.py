@@ -2,8 +2,7 @@ import base64
 import typing
 from collections.abc import Sequence
 
-from puya import algo_constants, log, utils
-from puya.awst import wtypes
+from puya import log, utils
 from puya.awst.nodes import (
     BytesAugmentedAssignment,
     BytesBinaryOperation,
@@ -23,7 +22,6 @@ from puya.awst.nodes import (
     PuyaLibFunction,
     ReinterpretCast,
     Statement,
-    TupleExpression,
     UInt64Constant,
 )
 from puya.errors import CodeError, InternalError
@@ -44,6 +42,7 @@ from puyapy.awst_build.eb._utils import (
 )
 from puyapy.awst_build.eb.bool import BoolExpressionBuilder
 from puyapy.awst_build.eb.bytes import BytesExpressionBuilder
+from puyapy.awst_build.eb.factories import builder_for_instance
 from puyapy.awst_build.eb.interface import (
     BuilderBinaryOp,
     BuilderComparisonOp,
@@ -85,6 +84,8 @@ class FixedBytesTypeBuilder(BytesBackedTypeBuilder[pytypes.PyType]):
         if typ.length < 0:
             raise CodeError("FixedBytes length must be non-negative", location)
 
+        self._length = typ.length
+
         super().__init__(typ, location)
 
     @typing.override
@@ -123,19 +124,29 @@ class FixedBytesTypeBuilder(BytesBackedTypeBuilder[pytypes.PyType]):
         arg_names: list[str | None],
         location: SourceLocation,
     ) -> InstanceBuilder:
-        arg = expect.at_most_one_arg(args, location)
+        arg = expect.exactly_one_arg_of_type_else_dummy(
+            args, pytypes.BytesType, location, resolve_literal=True
+        )
+
+        arg_expr = arg.resolve()
         pytype = self.produces()
 
-        match arg:
-            case InstanceBuilder(pytype=pytypes.BytesLiteralType):
-                return arg.resolve_literal(FixedBytesTypeBuilder(pytype, location))
-            case None:
-                value = BytesConstant(
-                    value=b"", encoding=BytesEncoding.unknown, source_location=location
-                )
-                return FixedBytesExpressionBuilder(value, pytype)
-            case other:
-                return expect.not_this_type(other, default=expect.default_dummy_value(pytype))
+        fixed_bytes_expr = CheckedMaybe.from_tuple_items(
+            expr=ReinterpretCast(
+                expr=arg_expr,
+                wtype=pytype.checked_wtype(location),
+                source_location=location,
+            ),
+            check=NumericComparisonExpression(
+                source_location=location,
+                operator=NumericComparison.eq,
+                lhs=intrinsic_factory.bytes_len(expr=arg_expr, loc=location),
+                rhs=UInt64Constant(value=self._length, source_location=location),
+            ),
+            source_location=location,
+            comment="Length must be {fixedType.length}",
+        )
+        return FixedBytesExpressionBuilder(fixed_bytes_expr, pytype)
 
     @typing.override
     def member_access(self, name: str, location: SourceLocation) -> NodeBuilder:
@@ -213,6 +224,7 @@ class _FromEncodedStr(FunctionBuilder):
                     source_location=location,
                     value=bytes_value,
                     encoding=self.encoding,
+                    wtype=self.result_pytype.checked_wtype(location),
                 )
                 return FixedBytesExpressionBuilder(expr, self.result_pytype)
         return dummy_value(self.result_pytype, location)
@@ -227,31 +239,7 @@ class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.F
                 "FixedBytesExpressionBuilder requires a FixedBytesType", expr.source_location
             )
 
-        fixed_bytes_expr = CheckedMaybe(
-            expr=TupleExpression(
-                items=[
-                    ReinterpretCast(
-                        expr=expr,
-                        wtype=pytype.wtype,
-                        source_location=expr.source_location,
-                    ),
-                    NumericComparisonExpression(
-                        source_location=expr.source_location,
-                        operator=NumericComparison.eq,
-                        lhs=intrinsic_factory.bytes_len(expr=expr, loc=expr.source_location),
-                        rhs=UInt64Constant(
-                            value=pytype.length, source_location=expr.source_location
-                        ),
-                    ),
-                ],
-                source_location=expr.source_location,
-                wtype=wtypes.WTuple(
-                    types=[pytype.wtype, wtypes.bool_wtype], source_location=expr.source_location
-                ),
-            ),
-            comment="Length must be {fixedType.length}",
-        )
-        super().__init__(pytype, fixed_bytes_expr)
+        super().__init__(pytype, expr)
 
     @typing.override
     def to_bytes(self, location: SourceLocation) -> Expression:
@@ -386,23 +374,27 @@ class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.F
         ):
             return NotImplemented  # type: ignore[no-any-return]
 
-        lhs = self.resolve()
-        rhs = other.resolve()
+        lhs: InstanceBuilder = self
+        rhs: InstanceBuilder = other
 
         # Maintain fixed length type if both operands match and operation is not concatenation
         expr_type = (
-            lhs.wtype
-            if bytes_op != BytesBinaryOperator.add and lhs.wtype == rhs.wtype
-            else wtypes.bytes_wtype
+            lhs.pytype
+            if bytes_op != BytesBinaryOperator.add and lhs.pytype == rhs.pytype
+            else pytypes.BytesType
         )
 
         if reverse:
             (lhs, rhs) = (rhs, lhs)
         bin_op_expr = BytesBinaryOperation(
-            source_location=location, left=lhs, right=rhs, op=bytes_op, wtype=expr_type
+            source_location=location,
+            left=lhs.resolve(),
+            right=rhs.resolve(),
+            op=bytes_op,
+            wtype=expr_type.checked_wtype(location),
         )
 
-        return BytesExpressionBuilder(bin_op_expr)
+        return builder_for_instance(expr_type, bin_op_expr)
 
     @typing.override
     def augmented_assignment(

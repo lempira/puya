@@ -398,17 +398,9 @@ debug: Sealing block@4
 debug: Terminated block@4
 debug: Building IR for function test_cases.fixed_bytes_ops.contract.do_some_ops
 debug: Sealing block@0
-fixed_bytes_ops/contract.py:34:14 debug: encountered already materialized expression (left), reusing result: left#0
-fixed_bytes_ops/contract.py:36:14 debug: encountered already materialized expression (left), reusing result: left#0
-fixed_bytes_ops/contract.py:38:14 debug: encountered already materialized expression (left), reusing result: left#0
-fixed_bytes_ops/contract.py:40:14 debug: encountered already materialized expression (left), reusing result: left#0
-debug: Terminated block@0
-debug: Building IR for function test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops
-debug: Sealing block@0
 debug: Terminated block@0
 debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: Sealing block@0
-fixed_bytes_ops/contract.py:10:18 debug: encountered already materialized expression (hex<"FF">), reusing result: 0xff
 debug: Terminated block@0
 debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
 debug: Sealing block@0
@@ -418,7 +410,6 @@ debug: Sealing block@0
 debug: Terminated block@0
 debug: Building IR for function test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: Sealing block@0
-fixed_bytes_ops/contract.py:10:18 debug: encountered already materialized expression (hex<"FF">), reusing result: 0xff
 debug: Terminated block@0
 debug: removing unused subroutine _puya_lib.util.ensure_budget
 debug: removing unused subroutine _puya_lib.bytes_.is_substring
@@ -455,40 +446,27 @@ debug: removing unused subroutine _puya_lib.arc4.static_array_replace_dynamic_el
 debug: removing unused subroutine _puya_lib.arc4.static_array_replace_byte_length_head
 debug: removing unused subroutine _puya_lib.arc4.recalculate_head_for_elements_with_byte_length_head
 debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.do_some_ops
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops
 debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program
 debug: removing unused subroutine algopy._contract.Contract.__init__
 debug: optimizing approval program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps at level 2
 debug: Begin optimization pass 1/100
 debug: marking single-use function test_cases.fixed_bytes_ops.contract.do_some_ops for inlining
-debug: marking single-use function test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops for inlining
 debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: Optimizer: Perform Subroutine Inlining
 fixed_bytes_ops/contract.py:9:9 debug: inlining call to test_cases.fixed_bytes_ops.contract.do_some_ops in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
-fixed_bytes_ops/contract.py:17:9 debug: inlining call to test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
 debug: Optimizer: Copy Propagation
+debug: Found equivalence set: tmp%0#0, concat_result#0
+debug: selected concat_result#0 from equivalence set
 debug: Found equivalence set: tmp%2#0, result#0
 debug: selected result#0 from equivalence set
-debug: Found equivalence set: tmp%6#0, result#1
+debug: Found equivalence set: tmp%4#0, result#1
 debug: selected result#1 from equivalence set
-debug: Found equivalence set: tmp%10#0, result#2
+debug: Found equivalence set: tmp%6#0, result#2
 debug: selected result#2 from equivalence set
-debug: Found equivalence set: tmp%14#0, result#3
-debug: selected result#3 from equivalence set
-debug: Found equivalence set: tmp%0#2, seed#1
-debug: selected seed#1 from equivalence set
-debug: Found equivalence set: tmp%2#1, seed#2
-debug: selected seed#2 from equivalence set
-debug: Found equivalence set: tmp%4#1, seed#3
-debug: selected seed#3 from equivalence set
-debug: Found equivalence set: tmp%6#1, seed#4
-debug: selected seed#4 from equivalence set
-debug: Found equivalence set: tmp%8#1, seed#5
-debug: selected seed#5 from equivalence set
-debug: Copy propagation made 9 modifications
+debug: Copy propagation made 4 modifications
 debug: Optimizer: Elide Itxn Field Calls
 debug: Optimizer: Remove Unused Variables
 debug: Removing unused variable left#0
@@ -497,49 +475,22 @@ debug: Removing unused variable concat#0
 debug: Removing unused variable bitwise_or#0
 debug: Removing unused variable bitwise_xor#0
 debug: Removing unused variable bitwise_and#0
-debug: Removing unused variable seed#0
-debug: Removing unused variable five#0
-debug: Removing unused variable sixteen#0
 debug: Optimizer: Intrinsic Simplifier
-debug: Simplified (len 0xff) to 1u
-debug: Simplified (== 1u 1u) to 1u
-debug: Simplified (len 0xff) to 1u
-debug: Simplified (== 1u 1u) to 1u
 debug: Simplified (concat 0xff 0x0f) to 0xff0f
 debug: Simplified (== 0xff0f 0xff0f) to 1u
-debug: Simplified (len 0xff) to 1u
-debug: Simplified (== 1u 1u) to 1u
 debug: Simplified (b| 0xff 0x0f) to 0xff
 debug: Simplified (== 0xff 0xff) to 1u
-debug: Simplified (len 0xff) to 1u
-debug: Simplified (== 1u 1u) to 1u
 debug: Simplified (b^ 0xff 0x0f) to 0xf0
 debug: Simplified (== 0xf0 0xf0) to 1u
-debug: Simplified (len 0xff) to 1u
-debug: Simplified (== 1u 1u) to 1u
 debug: Simplified (b& 0xff 0x0f) to 0x0f
 debug: Simplified (== 0x0f 0x0f) to 1u
-debug: Simplified (b& 0xff 0x00) to 0x00
-debug: Simplified (== 0x00 0x00) to 1u
-debug: Simplified (b| 0x00 0x05) to 0x05
-debug: Simplified (== 0x05 0x05) to 1u
-debug: Simplified (b^ 0x05 0x10) to 0x15
-debug: Simplified (== 0x15 0x15) to 1u
-debug: Simplified (b^ 0x15 0x05) to 0x10
-debug: Simplified (== 0x10 0x10) to 1u
-debug: Simplified (concat 0x10 0x05) to 0x1005
-debug: Simplified (== 0x1005 0x1005) to 1u
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
 debug: Optimizer: Simplify Control Ops
 debug: Optimizer: Merge Blocks
 debug: Replaced predecessor block@1 with block@0 in block@2
 debug: Merged linear block@1 into block@0
-debug: Replaced predecessor block@2 with block@0 in block@3
 debug: Merged linear block@2 into block@0
-debug: Replaced predecessor block@3 with block@0 in block@4
-debug: Merged linear block@3 into block@0
-debug: Merged linear block@4 into block@0
 debug: Optimizer: Remove Linear Jumps
 debug: Optimizer: Remove Unreachable Blocks
 debug: Optimizer: Repeated Expression Elimination
@@ -553,65 +504,17 @@ debug: Optimizer: Perform Subroutine Inlining
 debug: Optimizer: Split Parallel Copies
 debug: Optimizer: Constant Replacer
 debug: Optimizer: Copy Propagation
+debug: Found equivalence set: tmp%0#0, concat_result#0
+debug: selected concat_result#0 from equivalence set
 debug: Found equivalence set: tmp%2#0, result#0
 debug: selected result#0 from equivalence set
-debug: Found equivalence set: tmp%6#0, result#1
+debug: Found equivalence set: tmp%4#0, result#1
 debug: selected result#1 from equivalence set
-debug: Found equivalence set: tmp%10#0, result#2
+debug: Found equivalence set: tmp%6#0, result#2
 debug: selected result#2 from equivalence set
-debug: Found equivalence set: tmp%14#0, result#3
-debug: selected result#3 from equivalence set
 debug: Copy propagation made 4 modifications
 debug: Optimizer: Elide Itxn Field Calls
 debug: Optimizer: Remove Unused Variables
-debug: Optimizer: Intrinsic Simplifier
-debug: Optimizer: Inner Txn Field Replacer
-debug: Optimizer: Replace Compiled References
-debug: Optimizer: Simplify Control Ops
-debug: Optimizer: Merge Blocks
-debug: Optimizer: Remove Linear Jumps
-debug: Optimizer: Remove Unreachable Blocks
-debug: Optimizer: Repeated Expression Elimination
-debug: Replacing redundant declaration let tmp%4#0: uint64 = (len left#0) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:34:13-17, ir_type=uint64, name='tmp%0', version=0)]
-debug: Replacing redundant declaration let tmp%8#0: uint64 = (len left#0) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:34:13-17, ir_type=uint64, name='tmp%0', version=0)]
-debug: Replacing redundant declaration let tmp%12#0: uint64 = (len left#0) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:34:13-17, ir_type=uint64, name='tmp%0', version=0)]
-debug: Found equivalence set: tmp%0#0, tmp%4#0, tmp%8#0, tmp%12#0
-debug: selected tmp%0#0 from equivalence set
-debug: Copy propagation made 3 modifications
-debug: Replacing redundant declaration let tmp%5#0: bool = (== tmp%0#0 1u) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:34:13-17, ir_type=bool, name='tmp%1', version=0)]
-debug: Replacing redundant declaration let tmp%9#0: bool = (== tmp%0#0 1u) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:34:13-17, ir_type=bool, name='tmp%1', version=0)]
-debug: Replacing redundant declaration let tmp%13#0: bool = (== tmp%0#0 1u) with copy of existing registers [Register(source_location=fixed_bytes_ops/contract.py:34:13-17, ir_type=bool, name='tmp%1', version=0)]
-debug: Found equivalence set: tmp%1#0, tmp%5#0, tmp%9#0, tmp%13#0
-debug: selected tmp%1#0 from equivalence set
-debug: Copy propagation made 3 modifications
-debug: Removing redundant assert of tmp%1#0
-debug: Removing redundant assert of tmp%1#0
-debug: Removing redundant assert of tmp%1#0
-debug: Optimizer: Encode Decode Pair Elimination
-debug: Optimizer: Merge Chained Aggregate Reads
-debug: Optimizer: Replace Aggregate Box Ops
-debug: Optimizer: Minimize Box Exist Asserts
-debug: Optimizer: Constant Reads And Unobserved Writes Elimination
-debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops
-debug: Optimizer: Perform Subroutine Inlining
-debug: Optimizer: Split Parallel Copies
-debug: Optimizer: Constant Replacer
-debug: Optimizer: Copy Propagation
-debug: Found equivalence set: tmp%0#0, seed#1
-debug: selected seed#1 from equivalence set
-debug: Found equivalence set: tmp%2#0, seed#2
-debug: selected seed#2 from equivalence set
-debug: Found equivalence set: tmp%4#0, seed#3
-debug: selected seed#3 from equivalence set
-debug: Found equivalence set: tmp%6#0, seed#4
-debug: selected seed#4 from equivalence set
-debug: Found equivalence set: tmp%8#0, seed#5
-debug: selected seed#5 from equivalence set
-debug: Copy propagation made 5 modifications
-debug: Optimizer: Elide Itxn Field Calls
-debug: Optimizer: Remove Unused Variables
-debug: Removing unused variable five#0
-debug: Removing unused variable sixteen#0
 debug: Optimizer: Intrinsic Simplifier
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
@@ -626,7 +529,6 @@ debug: Optimizer: Replace Aggregate Box Ops
 debug: Optimizer: Minimize Box Exist Asserts
 debug: Optimizer: Constant Reads And Unobserved Writes Elimination
 debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.do_some_ops
-debug: removing unused subroutine test_cases.fixed_bytes_ops.contract.do_augmented_assignment_ops
 debug: Unused subroutines removed
 debug: Begin optimization pass 2/100
 debug: Optimizing subroutine test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
@@ -636,34 +538,14 @@ debug: Optimizer: Constant Replacer
 debug: Optimizer: Copy Propagation
 debug: Optimizer: Elide Itxn Field Calls
 debug: Optimizer: Remove Unused Variables
-debug: Removing unused variable tmp%0#0
+debug: Removing unused variable concat_result#0
 debug: Removing unused variable tmp%1#0
-debug: Removing unused variable tmp%0#1
-debug: Removing unused variable tmp%1#1
 debug: Removing unused variable result#0
 debug: Removing unused variable tmp%3#0
-debug: Removing unused variable tmp%4#0
-debug: Removing unused variable tmp%5#0
 debug: Removing unused variable result#1
-debug: Removing unused variable tmp%7#0
-debug: Removing unused variable tmp%8#0
-debug: Removing unused variable tmp%9#0
+debug: Removing unused variable tmp%5#0
 debug: Removing unused variable result#2
-debug: Removing unused variable tmp%11#0
-debug: Removing unused variable tmp%12#0
-debug: Removing unused variable tmp%13#0
-debug: Removing unused variable result#3
-debug: Removing unused variable tmp%15#0
-debug: Removing unused variable seed#1
-debug: Removing unused variable tmp%1#2
-debug: Removing unused variable seed#2
-debug: Removing unused variable tmp%3#1
-debug: Removing unused variable seed#3
-debug: Removing unused variable tmp%5#1
-debug: Removing unused variable seed#4
-debug: Removing unused variable tmp%7#1
-debug: Removing unused variable seed#5
-debug: Removing unused variable tmp%9#1
+debug: Removing unused variable tmp%7#0
 debug: Optimizer: Intrinsic Simplifier
 debug: Optimizer: Inner Txn Field Replacer
 debug: Optimizer: Replace Compiled References
@@ -774,7 +656,7 @@ debug: removing local static slots in approval program of test_cases.fixed_bytes
 fixed_bytes_ops/contract.py:8:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program, []
 debug: Slot allocation not required
 debug: removing local static slots in clear program of test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps
-fixed_bytes_ops/contract.py:20:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program, []
+fixed_bytes_ops/contract.py:19:5 debug: auto reserving slots in test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program, []
 debug: Slot allocation not required
 debug: Performing SSA IR destructuring for test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program
 debug: Converting to CSSA
@@ -795,8 +677,8 @@ debug: Output IR to fixed_bytes_ops/out_O2/FixedBytesBinaryOps.ir/FixedBytesBina
 fixed_bytes_ops/contract.py:8:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program() -> uint64:
 fixed_bytes_ops/contract.py:8:5 debug: optimizing TEAL subroutine blocks test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program() -> uint64:
 debug: inlining single reference block main_block@0 into main
-fixed_bytes_ops/contract.py:20:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program() -> uint64:
-fixed_bytes_ops/contract.py:20:5 debug: optimizing TEAL subroutine blocks test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program() -> uint64:
+fixed_bytes_ops/contract.py:19:5 debug: optimizing TEAL subroutine ops test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program() -> uint64:
+fixed_bytes_ops/contract.py:19:5 debug: optimizing TEAL subroutine blocks test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.clear_state_program() -> uint64:
 debug: inlining single reference block main_block@0 into main
 info: Writing fixed_bytes_ops/out_O2/FixedBytesBinaryOps.approval.teal
 info: Writing fixed_bytes_ops/out_O2/FixedBytesBinaryOps.clear.teal

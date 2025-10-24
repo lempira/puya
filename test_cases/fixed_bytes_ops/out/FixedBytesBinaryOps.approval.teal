@@ -3,7 +3,7 @@
 
 // test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program() -> uint64:
 main:
-    // fixed_bytes_ops/contract.py:18
+    // fixed_bytes_ops/contract.py:17
     // return True
     pushint 1 // 1
     return

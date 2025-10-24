@@ -2,7 +2,7 @@
 // test_cases.fixed_bytes_ops.contract.FixedBytesBinaryOps.approval_program() -> uint64:
 subroutine main:
     main_block@0:
-        // fixed_bytes_ops/contract.py:18
+        // fixed_bytes_ops/contract.py:17
         // return True
         int 1                             1
         return

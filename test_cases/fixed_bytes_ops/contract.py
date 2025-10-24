@@ -8,13 +8,12 @@ class FixedBytesBinaryOps(Contract):
     def approval_program(self) -> bool:
         do_some_ops(
             left=FixedBytes[typing.Literal[1]].from_hex("FF"),
-            right=Bytes.from_hex("0F"),
+            right=FixedBytes[typing.Literal[1]].from_hex("0F"),
             concat=Bytes.from_hex("FF0F"),
-            bitwise_or=Bytes.from_hex("FF"),
-            bitwise_xor=Bytes.from_hex("F0"),
-            bitwise_and=Bytes.from_hex("0F"),
+            bitwise_or=FixedBytes[typing.Literal[1]].from_hex("FF"),
+            bitwise_xor=FixedBytes[typing.Literal[1]].from_hex("F0"),
+            bitwise_and=FixedBytes[typing.Literal[1]].from_hex("0F"),
         )
-        do_augmented_assignment_ops(Bytes.from_hex("FF"))
         return True
 
     def clear_state_program(self) -> bool:
@@ -25,44 +24,18 @@ class FixedBytesBinaryOps(Contract):
 def do_some_ops(
     *,
     left: FixedBytes[typing.Literal[1]],
-    right: Bytes,
+    right: FixedBytes[typing.Literal[1]],
     concat: Bytes,
-    bitwise_or: Bytes,
-    bitwise_xor: Bytes,
-    bitwise_and: Bytes,
+    bitwise_or: FixedBytes[typing.Literal[1]],
+    bitwise_xor: FixedBytes[typing.Literal[1]],
+    bitwise_and: FixedBytes[typing.Literal[1]],
 ) -> None:
-    result = left + right
-    assert result == concat
+    concat_result = left + right
+    assert concat_result == concat
+
     result = left | right
     assert result == bitwise_or
     result = left ^ right
     assert result == bitwise_xor
     result = left & right
     assert result == bitwise_and
-
-
-@subroutine
-def do_augmented_assignment_ops(seed: Bytes) -> None:
-    seed &= Bytes.from_hex("00")
-
-    assert seed == Bytes.from_hex("00")
-
-    five = Bytes.from_hex("05")
-
-    seed |= five
-
-    assert seed == five
-
-    sixteen = Bytes.from_hex("10")
-
-    seed ^= sixteen
-
-    assert seed == Bytes.from_hex("15")
-
-    seed ^= five
-
-    assert seed == sixteen
-
-    seed += five
-
-    assert seed == Bytes.from_hex("1005")

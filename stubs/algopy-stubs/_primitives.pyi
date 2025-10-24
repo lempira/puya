@@ -315,7 +315,7 @@ class FixedBytes(typing.Generic[_TBytesLength], BytesBacked, Reversible[Bytes]):
     __match_value__: bytes
     __match_args__ = ("__match_value__",)
 
-    def __init__(self, value: bytes = b"", /):
+    def __init__(self, value: Bytes | bytes = b"", /):
         """FixedBytes can be initialized with a Python bytes literal, or bytes variable
         declared at the module level. The length must match the type parameter."""
 
