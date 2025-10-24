@@ -26,7 +26,7 @@ from puya.awst.nodes import (
     TupleExpression,
     UInt64Constant,
 )
-from puya.errors import CodeError
+from puya.errors import CodeError, InternalError
 from puya.parse import SourceLocation
 from puyapy import models
 from puyapy.awst_build import intrinsic_factory, pytypes
@@ -79,8 +79,12 @@ class FixedBytesTypeBuilder(BytesBackedTypeBuilder[pytypes.PyType]):
     """Handles parameterized FixedBytes types like FixedBytes[Literal[32]]."""
 
     def __init__(self, typ: pytypes.PyType, location: SourceLocation):
-        assert isinstance(typ, pytypes.FixedBytesType)
-        assert typ.length >= 0
+        if not isinstance(typ, pytypes.FixedBytesType):
+            raise InternalError("FixedBytesTypeBuilder requires a FixedBytesType", location)
+
+        if typ.length < 0:
+            raise CodeError("FixedBytes length must be non-negative", location)
+
         super().__init__(typ, location)
 
     @typing.override
@@ -88,7 +92,9 @@ class FixedBytesTypeBuilder(BytesBackedTypeBuilder[pytypes.PyType]):
         self, literal: LiteralBuilder, location: SourceLocation
     ) -> InstanceBuilder | None:
         pytype = self.produces()
-        assert isinstance(pytype, pytypes.FixedBytesType)
+
+        if not isinstance(pytype, pytypes.FixedBytesType):
+            raise InternalError("FixedBytesTypeBuilder requires a FixedBytesType", location)
 
         match literal.value:
             case bytes(literal_value):
@@ -153,7 +159,8 @@ class _FromEncodedStr(FunctionBuilder):
         encoding: typing.Literal[BytesEncoding.base16, BytesEncoding.base32, BytesEncoding.base64],
         pytype: pytypes.PyType,
     ):
-        assert isinstance(pytype, pytypes.FixedBytesType)
+        if not isinstance(pytype, pytypes.FixedBytesType):
+            raise InternalError("FixedBytesTypeBuilder requires a FixedBytesType", location)
 
         super().__init__(location=location)
         self.encoding = encoding
@@ -215,7 +222,11 @@ class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.F
     """Handles runtime operations on FixedBytes instances."""
 
     def __init__(self, expr: Expression, pytype: pytypes.PyType):
-        assert isinstance(pytype, pytypes.FixedBytesType)
+        if not isinstance(pytype, pytypes.FixedBytesType):
+            raise InternalError(
+                "FixedBytesExpressionBuilder requires a FixedBytesType", expr.source_location
+            )
+
         fixed_bytes_expr = CheckedMaybe(
             expr=TupleExpression(
                 items=[
@@ -377,12 +388,20 @@ class FixedBytesExpressionBuilder(BytesBackedInstanceExpressionBuilder[pytypes.F
 
         lhs = self.resolve()
         rhs = other.resolve()
+
+        # Maintain fixed length type if both operands match and operation is not concatenation
+        expr_type = (
+            lhs.wtype
+            if bytes_op != BytesBinaryOperator.add and lhs.wtype == rhs.wtype
+            else wtypes.bytes_wtype
+        )
+
         if reverse:
             (lhs, rhs) = (rhs, lhs)
         bin_op_expr = BytesBinaryOperation(
-            source_location=location, left=lhs, right=rhs, op=bytes_op
+            source_location=location, left=lhs, right=rhs, op=bytes_op, wtype=expr_type
         )
-        # Binary operations return Bytes type (not FixedBytes since length may change)
+
         return BytesExpressionBuilder(bin_op_expr)
 
     @typing.override

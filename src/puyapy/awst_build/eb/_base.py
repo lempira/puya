@@ -4,6 +4,7 @@ import typing
 import typing_extensions
 
 from puya import log
+from puya.awst import wtypes
 from puya.awst.nodes import (
     BinaryBooleanOperator,
     CompileTimeConstantExpression,
@@ -88,7 +89,12 @@ class InstanceExpressionBuilder(
 ):
     def __init__(self, pytype: _TPyType_co, expr: _TExpression_co):
         super().__init__(expr.source_location)
-        if expr.wtype != pytype.wtype:
+        expected_wtype_matches = (
+            isinstance(expr.wtype, wtypes.BytesWType)
+            if pytype == pytypes.BytesType
+            else expr.wtype == pytype.wtype
+        )
+        if not expected_wtype_matches:
             raise InternalError(
                 f"invalid expression wtype {str(expr.wtype)!r}"
                 f" for Python type {str(pytype)!r}"

@@ -632,12 +632,3 @@ class BigUInt(BytesBacked):
 
     def __pos__(self) -> BigUInt:
         """Supports unary + operator. Redundant given the type is unsigned"""
-
-# x = FixedBytes[typing.Literal[32]](b"")
-# x1 = FixedBytes[typing.Literal[32]](b"")
-# y = FixedBytes[typing.Literal[64]](b"")
-# z = Bytes()
-# a = x ^ y
-# b = x & x1
-# c = x + x1
-# d = x + y

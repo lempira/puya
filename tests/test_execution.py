@@ -729,6 +729,10 @@ def test_bytes_ops(harness: _TestHarness) -> None:
     harness.deploy(TEST_CASES_DIR / "bytes_ops")
 
 
+def test_fixed_bytes_ops(harness: _TestHarness) -> None:
+    harness.deploy(TEST_CASES_DIR / "fixed_bytes_ops")
+
+
 def test_simplish(harness: _TestHarness) -> None:
     nickname = "My Nicky Nick"
     harness.deploy(TEST_CASES_DIR / "simplish")
